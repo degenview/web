@@ -46,7 +46,7 @@ export const home: Dict['home'] = {
         '并排搜索 Binance、Coinbase、OKX、Kraken、Bybit、Gate.io、MEXC、CoinGecko 和 DEXScreener，添加美股，还能把 Polymarket 和 Kalshi 当作概率来画图。',
       bullets: [
         '来自 Binance、OKX、Kraken、Bybit、Gate.io、MEXC 和 Coinbase 的实时价格',
-        '通过 Alpaca 免费的 IEX 数据源获取美股行情',
+        '通过 Yahoo Finance 获取美股行情，无需密钥',
         '大多数数据源无需 API 密钥',
       ],
       alt: 'DegenView 在同一个多图表布局中显示 BTC、ETH、SOL 图表和一张 Polymarket 概率图',
@@ -124,7 +124,7 @@ export const home: Dict['home'] = {
       tag: '隐私',
       title: '无需账号，无需注册。*',
       text: '打开应用就能用。不用验证邮箱，不用开启试用，也没有需要关掉的“欢迎回来！”。',
-      note: 'Alpaca 是例外：它的免费美股数据需要 Alpaca 账号和你自己的 API 密钥。这是他们的规定，不是我们的。',
+      note: 'Alpaca 是可选的：如果想用它的美股数据源，可添加你自己的免费 API 密钥。没有它们，股票照样可用。',
     },
     watchlists: {
       tag: '列表',

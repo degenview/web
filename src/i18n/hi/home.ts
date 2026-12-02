@@ -46,7 +46,7 @@ export const home: Dict['home'] = {
         'Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, CoinGecko और DEXScreener को साथ-साथ खोजें, US स्टॉक जोड़ें, और Polymarket व Kalshi को प्रोबेबिलिटी के रूप में chart करें।',
       bullets: [
         'Binance, OKX, Kraken, Bybit, Gate.io, MEXC और Coinbase की लाइव कीमतें',
-        'Alpaca की फ्री IEX फ़ीड से US स्टॉक',
+        'Yahoo Finance से US स्टॉक, बिना key के',
         'ज़्यादातर सोर्स के लिए API key नहीं चाहिए',
       ],
       alt: 'एक multi-chart लेआउट में BTC, ETH और SOL के chart और Polymarket प्रोबेबिलिटी chart के साथ DegenView',
@@ -124,7 +124,7 @@ export const home: Dict['home'] = {
       tag: 'Privacy',
       title: 'कोई अकाउंट नहीं। कोई साइन-अप नहीं।*',
       text: 'ऐप खोलें और इस्तेमाल करें। न कोई ईमेल वेरिफ़ाई करना, न कोई ट्रायल शुरू करना, और न “वापसी पर स्वागत है!” को बंद करना।',
-      note: 'Alpaca अपवाद है: उसके फ्री US स्टॉक डेटा के लिए Alpaca अकाउंट और आपकी अपनी API key चाहिए। यह उनका नियम है, हमारा नहीं।',
+      note: 'Alpaca वैकल्पिक है: US स्टॉक के लिए उसकी फ़ीड चाहिए तो अपनी फ्री API key जोड़ें। स्टॉक उनके बिना भी चलते हैं।',
     },
     watchlists: {
       tag: 'Watchlist',

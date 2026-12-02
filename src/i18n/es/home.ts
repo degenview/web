@@ -46,7 +46,7 @@ export const home: Dict['home'] = {
         'Busca en Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, CoinGecko y DEXScreener a la vez, añade acciones de EE. UU. y grafica Polymarket y Kalshi como probabilidades.',
       bullets: [
         'Precios en vivo de Binance, OKX, Kraken, Bybit, Gate.io, MEXC y Coinbase',
-        'Acciones con el feed IEX gratuito de Alpaca',
+        'Acciones de EE. UU. con Yahoo Finance, sin clave',
         'Sin clave de API en casi todas las fuentes',
       ],
       alt: 'DegenView con gráficos de BTC, ETH y SOL y un gráfico de probabilidad de Polymarket en un mismo diseño multigráfico',
@@ -124,7 +124,7 @@ export const home: Dict['home'] = {
       tag: 'Privacidad',
       title: 'Sin cuenta. Sin registro.*',
       text: 'Abre la app y úsala. No hay correo que verificar, ni prueba que iniciar, ni un “¡bienvenido de nuevo!” que cerrar.',
-      note: 'Alpaca es la excepción: sus datos gratuitos de acciones de EE. UU. requieren una cuenta de Alpaca y tus propias claves de API. Esa es su regla, no la nuestra.',
+      note: 'Alpaca es opcional: añade tus propias claves de API gratuitas si quieres su feed de acciones de EE. UU. Las acciones ya funcionan sin ellas.',
     },
     watchlists: {
       tag: 'Listas',

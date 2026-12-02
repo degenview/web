@@ -80,7 +80,7 @@ export const faq: Dict['faq'] = {
     },
     stockData: {
       q: 'Comment obtenir des données boursières ?',
-      a: 'Les actions américaines viennent du flux IEX gratuit d’Alpaca. Ajoutez simplement vos clés API Alpaca gratuites dans les Paramètres. La crypto, les marchés de prédiction et les indices CoinMarketCap ne demandent aucune clé.',
+      a: 'Les actions et ETF américains fonctionnent directement via Yahoo Finance, sans clé. Ajoutez des clés API Alpaca gratuites dans les Paramètres si vous voulez le flux d’Alpaca et son historique intrajournalier plus long. La crypto, les marchés de prédiction et les indices CoinMarketCap ne demandent aucune clé.',
       links: ['Voir toutes les sources de données'],
     },
     dataCollection: {

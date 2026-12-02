@@ -45,7 +45,7 @@ export const home: Dict['home'] = {
         'Durchsuche Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, CoinGecko und DEXScreener nebeneinander, füge US-Aktien hinzu und zeige Polymarket und Kalshi als Wahrscheinlichkeiten im Chart.',
       bullets: [
         'Live-Kurse von Binance, OKX, Kraken, Bybit, Gate.io, MEXC und Coinbase',
-        'US-Aktien über Alpacas kostenlosen IEX-Feed',
+        'US-Aktien über Yahoo Finance, ohne Key',
         'Für die meisten Quellen kein API-Key nötig',
       ],
       alt: 'DegenView mit BTC-, ETH- und SOL-Charts und einem Polymarket-Wahrscheinlichkeitschart in einem Multi-Chart-Layout',
@@ -122,7 +122,7 @@ export const home: Dict['home'] = {
       tag: 'Privatsphäre',
       title: 'Kein Konto. Keine Anmeldung.*',
       text: 'App öffnen und loslegen. Keine E-Mail zu bestätigen, keine Testphase zu starten und kein „Willkommen zurück!“ wegzuklicken.',
-      note: 'Alpaca ist die Ausnahme: Die kostenlosen US-Aktiendaten brauchen ein Alpaca-Konto und deine eigenen API-Keys. Das ist deren Regel, nicht unsere.',
+      note: 'Alpaca ist optional: Trag deine eigenen kostenlosen API-Keys ein, wenn du dessen Feed für US-Aktien nutzen willst. Aktien funktionieren auch ohne.',
     },
     watchlists: {
       tag: 'Listen',

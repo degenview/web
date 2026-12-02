@@ -116,6 +116,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       polymarket: 'Marchés de prédiction',
       kalshi: 'Marchés de prédiction',
       alpaca: 'Actions américaines, avec vos propres clés API gratuites',
+      yahoo: 'Actions et ETF américains, sans clé',
       bitstamp: 'Historique du prix du bitcoin pour la conversion de devises',
       github: 'Recherche et téléchargement des mises à jour',
       x: 'Aperçus des publications X que vous ajoutez sous forme de cartes',

@@ -91,7 +91,7 @@ export const faq = {
     }),
     stockData: entry({
       q: 'How do I get stock data?',
-      a: 'US stocks come from Alpaca’s free IEX feed. Just add your free Alpaca API keys in Settings. Crypto, prediction markets and CoinMarketCap indices need no keys at all.',
+      a: 'US stocks and ETFs work out of the box through Yahoo Finance, with no key. Add free Alpaca API keys in Settings if you want Alpaca’s feed and its longer intraday history. Crypto, prediction markets and CoinMarketCap indices need no keys at all.',
       links: ['See every data source'],
     }),
     dataCollection: entry({

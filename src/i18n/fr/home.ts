@@ -44,7 +44,7 @@ export const home: Dict['home'] = {
         'Cherchez sur Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, CoinGecko et DEXScreener côte à côte, ajoutez des actions américaines et affichez Polymarket et Kalshi sous forme de probabilités.',
       bullets: [
         'Prix en direct de Binance, OKX, Kraken, Bybit, Gate.io, MEXC et Coinbase',
-        'Actions américaines via le flux IEX gratuit d’Alpaca',
+        'Actions américaines via Yahoo Finance, sans clé',
         'Pas de clé API pour la plupart des sources',
       ],
       alt: 'DegenView avec des graphiques BTC, ETH et SOL et un graphique de probabilité Polymarket dans une même mise en page multigraphique',
@@ -121,7 +121,7 @@ export const home: Dict['home'] = {
       tag: 'Vie privée',
       title: 'Pas de compte. Pas d’inscription.*',
       text: 'Ouvrez l’app et servez-vous. Pas d’e-mail à valider, pas d’essai à lancer, pas de « content de vous revoir ! » à fermer.',
-      note: 'Alpaca fait exception : ses données gratuites sur les actions américaines exigent un compte Alpaca et vos propres clés API. C’est leur règle, pas la nôtre.',
+      note: 'Alpaca est facultatif : ajoutez vos propres clés API gratuites si vous voulez son flux pour les actions américaines. Les actions fonctionnent déjà sans.',
     },
     watchlists: {
       tag: 'Listes',

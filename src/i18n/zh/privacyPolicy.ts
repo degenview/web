@@ -120,6 +120,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       polymarket: '预测市场',
       kalshi: '预测市场',
       alpaca: '美股，使用你自己的免费 API 密钥',
+      yahoo: '美股和 ETF，无需密钥',
       bitstamp: '用于货币换算的比特币价格历史',
       github: '检查和下载更新',
       x: '你添加为卡片的 X 帖子的预览',

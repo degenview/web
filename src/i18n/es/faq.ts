@@ -84,7 +84,7 @@ export const faq: Dict['faq'] = {
     },
     stockData: {
       q: '¿Cómo obtengo datos de acciones?',
-      a: 'Las acciones de EE. UU. vienen del feed IEX gratuito de Alpaca. Solo añade tus claves de API gratuitas de Alpaca en Ajustes. Cripto, mercados de predicción e índices de CoinMarketCap no necesitan ninguna clave.',
+      a: 'Las acciones y los ETF de EE. UU. funcionan directamente con Yahoo Finance, sin clave. Añade claves de API gratuitas de Alpaca en Ajustes si quieres el feed de Alpaca y su historial intradía más largo. Cripto, mercados de predicción e índices de CoinMarketCap no necesitan ninguna clave.',
       links: ['Ver todas las fuentes de datos'],
     },
     dataCollection: {

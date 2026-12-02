@@ -83,7 +83,7 @@ export const faq: Dict['faq'] = {
     },
     stockData: {
       q: '怎么获取股票数据？',
-      a: '美股数据来自 Alpaca 免费的 IEX 数据源。只需在设置中添加你的免费 Alpaca API 密钥即可。加密货币、预测市场和 CoinMarketCap 指数完全不需要密钥。',
+      a: '美股和 ETF 通过 Yahoo Finance 即开即用，无需密钥。如果想用 Alpaca 的数据源及其更长的日内历史，可在设置中添加免费的 Alpaca API 密钥。加密货币、预测市场和 CoinMarketCap 指数完全不需要密钥。',
       links: ['查看所有数据源'],
     },
     dataCollection: {
