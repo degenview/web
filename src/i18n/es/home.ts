@@ -29,7 +29,7 @@ export const home: Dict['home'] = {
     eyebrow: 'opiniones',
     heading: 'Lo que dice <span class="gradient-text">la gente</span>',
     author: 'Opinión de un usuario',
-    tags: { debugger: 'Depurador', pine: 'Pine Script', impression: 'Primera impresión', xUser: 'Usuario de X' },
+    tags: { debugger: 'Depurador', pine: 'Pine Script', impression: 'Primera impresión', xUser: 'Usuario de X', redditUser: 'Usuario de Reddit' },
   },
 
   sources: {
