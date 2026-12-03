@@ -5,6 +5,7 @@ import { getRelease } from '../data/release';
 import CookieConsent from '../components/CookieConsent.astro';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import displayLatin from '@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url';
+import { X_HANDLE } from '../data/platforms';
 import { SITE, alternates, getLang, localeMeta, localePath, useT } from '../i18n';
 
 interface Props {
@@ -23,7 +24,7 @@ const t = useT(lang);
 const meta = localeMeta[lang];
 const canonical = new URL(localePath(lang, path), SITE).href;
 const hreflangs = alternates(path);
-const ogImage = `${SITE}/og.png`;
+const ogImage = `${SITE}/og.png?v=2`;
 const ogAlt = t.common.ogAlt;
 const crumbs = breadcrumbs && {
   '@context': 'https://schema.org',
@@ -70,6 +71,7 @@ const revealInline = `try{var d=document.documentElement;if('IntersectionObserve
     <meta property="og:locale" content={meta.ogLocale} />
     {!noindex && hreflangs.filter((a) => a.lang !== lang).map((a) => <meta property="og:locale:alternate" content={localeMeta[a.lang].ogLocale} />)}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={X_HANDLE} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
