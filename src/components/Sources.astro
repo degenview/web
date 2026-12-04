@@ -14,6 +14,9 @@ import kalshi from '../assets/sources/kalshi.png';
 import cmc from '../assets/sources/coinmarketcap.svg';
 import alpaca from '../assets/sources/alpaca.png';
 import yahoo from '../assets/sources/yahoo.svg';
+import bitvavo from '../assets/sources/bitvavo.svg';
+import tiingo from '../assets/sources/tiingo.svg';
+import oanda from '../assets/sources/oanda.svg';
 import { getLang, useT } from '../i18n';
 
 const t = useT(getLang(Astro.url)).home.sources;
@@ -21,9 +24,10 @@ const t = useT(getLang(Astro.url)).home.sources;
 const sources = [
   { name: 'Binance', img: binance }, { name: 'Coinbase', img: coinbase }, { name: 'OKX', img: okx },
   { name: 'Kraken', img: kraken }, { name: 'Bybit', img: bybit }, { name: 'Gate.io', img: gateio },
-  { name: 'MEXC', img: mexc }, { name: 'CoinGecko', img: coingecko }, { name: 'DEXScreener', img: dexscreener },
+  { name: 'MEXC', img: mexc }, { name: 'Bitvavo', img: bitvavo }, { name: 'CoinGecko', img: coingecko }, { name: 'DEXScreener', img: dexscreener },
   { name: 'Polymarket', img: polymarket }, { name: 'Kalshi', img: kalshi }, { name: 'CoinMarketCap', img: cmc },
   { name: 'Alpaca', img: alpaca }, { name: 'Yahoo Finance', img: yahoo },
+  { name: 'Tiingo', img: tiingo }, { name: 'Oanda', img: oanda },
 ];
 ---
 
