@@ -191,8 +191,8 @@ export const pineStudio: Dict['pineStudio'] = {
     // Same order as the icons in the page: shield, user, code.
     items: [
       {
-        title: 'कुछ भी अपलोड नहीं होता',
-        body: 'Script लोकल चलती हैं। सोर्स टेक्स्ट सिर्फ़ तब आपके कंप्यूटर से बाहर जाता है जब आप AI असिस्टेंट से पूछते हैं, और तब आपके चुने प्रोवाइडर के पास।',
+        title: 'डिफ़ॉल्ट रूप से कुछ भी अपलोड नहीं होता',
+        body: 'Script लोकल चलती हैं। सोर्स टेक्स्ट आपके कंप्यूटर से तभी बाहर जाता है जब आप कोई AI असिस्टेंट इस्तेमाल करें, जो उसे अपने प्रोवाइडर तक पहुँचाता है, या Mac पर iCloud sync चालू करें।',
       },
       { title: 'कोई अकाउंट नहीं', body: 'साइन अप करने को कुछ नहीं। DegenView डाउनलोड करें, Pine Studio खोलें और लिखें।' },
       { title: 'ओपन सोर्स', body: 'GitHub पर GPL-3.0। इंजन कैसे काम करता है पढ़ें, या खुद बनाएँ।' },
@@ -266,12 +266,12 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'Script कहाँ चलती हैं',
         tradingView: 'TradingView के सर्वर पर, आपके अकाउंट से जुड़ी।',
-        degenView: 'आपके कंप्यूटर पर। सादी .pine फ़ाइलें, कोई अकाउंट नहीं, कुछ भी अपलोड नहीं।',
+        degenView: 'आपके कंप्यूटर पर, सादी .pine फ़ाइलों से, बिना किसी अकाउंट के। उनका सोर्स वहीं रहता है, जब तक आप कोई AI असिस्टेंट इस्तेमाल न करें या Mac पर iCloud sync चालू न करें।',
       },
       {
         area: 'मार्केट और timeframe',
         tradingView: 'स्टॉक, फ़्यूचर्स, फ़ॉरेक्स, बॉन्ड, क्रिप्टो और बहुत कुछ, इंट्राडे timeframe के साथ।',
-        degenView: 'क्रिप्टो, US स्टॉक और ETF, और prediction market, 1H, 1D, 1W, 1M, 3M और 1Y candle में। मिनट वाले timeframe नहीं।',
+        degenView: 'क्रिप्टो, US स्टॉक और ETF, और फ़ॉरेक्स के chart पर script चलती हैं; prediction market पर नहीं। Pine Studio के preview में क्रिप्टो, US स्टॉक और ETF मिलते हैं। Timeframe 1Y तक जाते हैं: मिनट, 22m या 3h जैसे custom, और कुछ एक्सचेंज पर सेकंड भी, डेटा स्रोत के हिसाब से।',
       },
       {
         area: 'Script में डेटा फ़ीड',
@@ -293,13 +293,13 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'टेक्स्ट स्टाइलिंग',
         tradingView: 'label, box और table पर फ़ॉन्ट फ़ैमिली, bold और italic चुनें।',
-        degenView: 'स्वीकार की जाती है, पर नज़रअंदाज़ होती है।',
+        degenView: 'monospace फ़ॉन्ट फ़ैमिली काम करती है। bold और italic को warning के साथ नज़रअंदाज़ किया जाता है।',
       },
       {
         area: 'शेयरिंग',
         tradingView: 'Script प्रकाशित करें और कम्युनिटी लाइब्रेरी ब्राउज़ करें।',
         degenView:
-          'न पब्लिश करना, न बिल्ट-इन लाइब्रेरी। Community scripts लिंक tradingview.com/scripts ब्राउज़र में खोलता है; जो चलाना हो वह पेस्ट करें।',
+          'न पब्लिश करना, न कम्युनिटी लाइब्रेरी। तैयार Pine indicator ऐप के साथ आते हैं, Indicators में। Community scripts लिंक tradingview.com/scripts ब्राउज़र में खोलता है; जो चलाना हो वह पेस्ट करें।',
       },
     ],
     cards: [

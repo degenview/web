@@ -191,8 +191,8 @@ export const pineStudio: Dict['pineStudio'] = {
     // Same order as the icons in the page: shield, user, code.
     items: [
       {
-        title: 'No se sube nada',
-        body: 'Los scripts se ejecutan en local. El texto del código solo sale de tu equipo si se lo pides al asistente de IA, y va al proveedor que elegiste.',
+        title: 'Por defecto no se sube nada',
+        body: 'Los scripts se ejecutan en local. El texto del código solo sale de tu equipo si usas un asistente de IA, que lo pasa a su proveedor, o si activas la sincronización de iCloud en un Mac.',
       },
       { title: 'Sin cuenta', body: 'Nada que registrar. Descarga DegenView, abre Pine Studio y escribe.' },
       { title: 'Código abierto', body: 'GPL-3.0 en GitHub. Lee cómo funciona el motor o compílalo tú mismo.' },
@@ -266,12 +266,12 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'Dónde se ejecutan los scripts',
         tradingView: 'En los servidores de TradingView, vinculados a tu cuenta.',
-        degenView: 'En tu equipo. Archivos .pine normales, sin cuenta, sin subir nada.',
+        degenView: 'En tu equipo, desde archivos .pine normales y sin cuenta. Su código no sale de ahí salvo que uses un asistente de IA o actives la sincronización de iCloud en un Mac.',
       },
       {
         area: 'Mercados y temporalidades',
         tradingView: 'Acciones, futuros, forex, bonos, cripto y más, con temporalidades intradía.',
-        degenView: 'Cripto, acciones y ETF de EE. UU. y mercados de predicción, en velas de 1H, 1D, 1W, 1M, 3M y 1Y. Sin temporalidades de minutos.',
+        degenView: 'Admiten scripts los gráficos de cripto, acciones y ETF de EE. UU. y forex; los mercados de predicción, no. La vista previa de Pine Studio cubre cripto, acciones y ETF de EE. UU. Las temporalidades llegan hasta 1Y, con minutos, personalizadas como 22m o 3h y, en algunos exchanges, segundos, según la fuente de datos.',
       },
       {
         area: 'Feeds de datos en scripts',
@@ -293,13 +293,13 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'Estilo de texto',
         tradingView: 'Elige familia tipográfica, negrita y cursiva en etiquetas, cajas y tablas.',
-        degenView: 'Se acepta, pero se ignora.',
+        degenView: 'La familia tipográfica monoespaciada funciona. La negrita y la cursiva se ignoran con una advertencia.',
       },
       {
         area: 'Compartir',
         tradingView: 'Publica scripts y explora una biblioteca de la comunidad.',
         degenView:
-          'Sin publicación ni biblioteca integrada. El enlace Community scripts abre tradingview.com/scripts en tu navegador; pega lo que quieras ejecutar.',
+          'Sin publicación ni biblioteca de la comunidad. La app incluye indicadores Pine listos para usar, en Indicators. El enlace Community scripts abre tradingview.com/scripts en tu navegador; pega lo que quieras ejecutar.',
       },
     ],
     cards: [

@@ -182,8 +182,8 @@ export const pineStudio: Dict['pineStudio'] = {
     lead: 'Pine Studio wertet Skripte im eigenen Prozess aus. Dein Quellcode ist eine einfache <span class="font-mono text-base">.pine</span>-Datei in einem Ordner, der dir gehört.',
     items: [
       {
-        title: 'Nichts wird hochgeladen',
-        body: 'Skripte laufen lokal. Quelltext verlässt deinen Computer nur, wenn du den KI-Assistenten fragst, und geht dann an deinen gewählten Anbieter.',
+        title: 'Standardmäßig wird nichts hochgeladen',
+        body: 'Skripte laufen lokal. Quelltext verlässt deinen Computer nur, wenn du einen KI-Assistenten nutzt, der ihn an seinen Anbieter weitergibt, oder auf einem Mac die iCloud-Synchronisation aktivierst.',
       },
       { title: 'Kein Konto', body: 'Nichts zum Anmelden. Lade DegenView herunter, öffne Pine Studio und schreib los.' },
       { title: 'Open Source', body: 'GPL-3.0 auf GitHub. Lies nach, wie die Engine funktioniert, oder bau sie selbst.' },
@@ -252,12 +252,12 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'Wo Skripte laufen',
         tradingView: 'Auf den Servern von TradingView, an dein Konto gebunden.',
-        degenView: 'Auf deinem Computer. Einfache .pine-Dateien, kein Konto, nichts wird hochgeladen.',
+        degenView: 'Auf deinem Computer, aus einfachen .pine-Dateien und ohne Konto. Ihr Quelltext bleibt dort, außer du nutzt einen KI-Assistenten oder aktivierst auf einem Mac die iCloud-Synchronisation.',
       },
       {
         area: 'Märkte und Zeitrahmen',
         tradingView: 'Aktien, Futures, Forex, Anleihen, Krypto und mehr, mit Intraday-Zeitrahmen.',
-        degenView: 'Krypto, US-Aktien und ETFs sowie Prognosemärkte, in Kerzen von 1H, 1D, 1W, 1M, 3M und 1Y. Keine Minuten-Zeitrahmen.',
+        degenView: 'Skripte laufen auf Charts von Krypto, US-Aktien und ETFs sowie Forex, nicht auf Prognosemärkten. Die Vorschau in Pine Studio deckt Krypto, US-Aktien und ETFs ab. Zeitrahmen reichen bis 1Y, mit Minuten, eigenen wie 22m oder 3h und an manchen Börsen Sekunden, je nach Datenquelle.',
       },
       {
         area: 'Datenfeeds in Skripten',
@@ -279,13 +279,13 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'Textformatierung',
         tradingView: 'Wähle Schriftfamilie, Fett und Kursiv für Labels, Boxen und Tabellen.',
-        degenView: 'Wird akzeptiert, aber ignoriert.',
+        degenView: 'Die Monospace-Schriftfamilie funktioniert. Fett und Kursiv werden mit einer Warnung ignoriert.',
       },
       {
         area: 'Teilen',
         tradingView: 'Veröffentliche Skripte und stöbere in einer Community-Bibliothek.',
         degenView:
-          'Kein Veröffentlichen und keine eingebaute Bibliothek. Der Link „Community scripts“ öffnet tradingview.com/scripts im Browser; füge ein, was du ausführen willst.',
+          'Kein Veröffentlichen und keine Community-Bibliothek. Fertige Pine-Indikatoren sind in der App unter „Indicators“ enthalten. Der Link „Community scripts“ öffnet tradingview.com/scripts im Browser; füge ein, was du ausführen willst.',
       },
     ],
     cards: [

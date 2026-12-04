@@ -182,8 +182,8 @@ export const pineStudio: Dict['pineStudio'] = {
     lead: 'Pine Studio évalue les scripts dans le processus de l’app. Votre code source est un simple fichier <span class="font-mono text-base">.pine</span> dans un dossier qui vous appartient.',
     items: [
       {
-        title: 'Rien n’est envoyé',
-        body: 'Les scripts s’exécutent en local. Le texte source ne quitte votre ordinateur que si vous sollicitez l’assistant IA, vers le fournisseur de votre choix.',
+        title: 'Rien n’est envoyé par défaut',
+        body: 'Les scripts s’exécutent en local. Le texte source ne quitte votre ordinateur que si vous utilisez un assistant IA, qui le transmet à son fournisseur, ou si vous activez la synchronisation iCloud sur un Mac.',
       },
       { title: 'Sans compte', body: 'Rien à créer. Téléchargez DegenView, ouvrez Pine Studio et écrivez.' },
       { title: 'Open source', body: 'GPL-3.0 sur GitHub. Lisez comment le moteur fonctionne, ou compilez-le vous-même.' },
@@ -252,12 +252,12 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'Où s’exécutent les scripts',
         tradingView: 'Sur les serveurs de TradingView, liés à votre compte.',
-        degenView: 'Sur votre ordinateur. De simples fichiers .pine, sans compte, rien n’est envoyé.',
+        degenView: 'Sur votre ordinateur, à partir de simples fichiers .pine et sans compte. Leur code source y reste, sauf si vous utilisez un assistant IA ou activez la synchronisation iCloud sur un Mac.',
       },
       {
         area: 'Marchés et unités de temps',
         tradingView: 'Actions, futures, forex, obligations, crypto et plus, avec des unités de temps intrajournalières.',
-        degenView: 'Crypto, actions et ETF américains, et marchés de prédiction, en bougies 1H, 1D, 1W, 1M, 3M et 1Y. Pas d’unités de temps en minutes.',
+        degenView: 'Les graphiques crypto, d’actions et ETF américains et de forex acceptent les scripts, pas les marchés de prédiction. L’aperçu de Pine Studio couvre la crypto, les actions et les ETF américains. Les unités de temps vont jusqu’à 1Y, avec des minutes, des durées personnalisées comme 22m ou 3h et, sur certains exchanges, des secondes, selon la source de données.',
       },
       {
         area: 'Flux de données dans les scripts',
@@ -279,13 +279,13 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: 'Style du texte',
         tradingView: 'Choix de la famille de police, du gras et de l’italique sur les étiquettes, boîtes et tableaux.',
-        degenView: 'Accepté, mais ignoré.',
+        degenView: 'La famille de police à chasse fixe fonctionne. Le gras et l’italique sont ignorés avec un avertissement.',
       },
       {
         area: 'Partage',
         tradingView: 'Publiez des scripts et parcourez une bibliothèque communautaire.',
         degenView:
-          'Ni publication ni bibliothèque intégrée. Le lien Community scripts ouvre tradingview.com/scripts dans votre navigateur ; collez ce que vous voulez exécuter.',
+          'Ni publication ni bibliothèque communautaire. L’application inclut des indicateurs Pine prêts à l’emploi, sous Indicators. Le lien Community scripts ouvre tradingview.com/scripts dans votre navigateur ; collez ce que vous voulez exécuter.',
       },
     ],
     cards: [
