@@ -5,7 +5,7 @@ export const download: Dict['download'] = {
     title: 'DegenView herunterladen – Kostenlose TradingView-Alternative',
     description:
       'Lade DegenView, die kostenlose Open-Source-TradingView-Alternative, für macOS, Windows oder Linux herunter. Ohne Konto, mit Anleitung und Prüfsummen.',
-    softwareRequirements: 'macOS 14 oder neuer; Windows auf x64 oder ARM64; Linux mit glibc 2.35 oder neuer, oder Flatpak',
+    softwareRequirements: 'macOS 14 oder neuer auf Apple Silicon; Windows auf x64 oder ARM64; Linux mit glibc 2.35 oder neuer, oder Flatpak',
   },
   breadcrumbs: { home: 'Startseite', download: 'Download' },
   status: {
@@ -26,13 +26,12 @@ export const download: Dict['download'] = {
     title: 'Wähle deine <span class="gradient-text">Plattform</span>',
     lead: 'Jeder Build kommt als Installer oder Archiv. Die Dateigrößen gelten für dieses Release.',
     needs: {
-      macOS: 'macOS 14 Sonoma oder neuer',
+      macOS: 'macOS 14 Sonoma oder neuer, auf Apple Silicon',
       Windows: 'Windows auf x64 oder ARM64',
       Linux: 'glibc 2.35 oder neuer (Ubuntu 22.04, Debian 12, Fedora 36+) oder nutze das Flatpak',
     },
     archHints: {
       'macos-arm64': 'Apple Silicon (M1 und neuer)',
-      'macos-x64': 'Intel',
       'windows-x64': 'x64 (Intel und AMD)',
       'windows-arm64': 'ARM64 (Snapdragon X, Windows on ARM)',
       'linux-x64': 'x64',
@@ -47,7 +46,7 @@ export const download: Dict['download'] = {
     title: 'In einer Minute <span class="gradient-text">startklar</span>',
     macos: {
       steps: [
-        'Lade die <code class="font-mono text-fg">.dmg</code> herunter, die zu deinem Mac passt.',
+        'Lade die <code class="font-mono text-fg">.dmg</code> herunter.',
         'Öffne sie und zieh <b class="text-fg">DegenView</b> auf die Verknüpfung zum Ordner „Programme“.',
         'Starte die App aus dem Ordner „Programme“.',
         'Lass sie im Ordner „Programme“. Sie aktualisiert sich selbst aus der App heraus.',

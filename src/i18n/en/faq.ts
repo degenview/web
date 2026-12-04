@@ -105,7 +105,7 @@ export const faq = {
     }),
     platforms: entry({
       q: 'Which platforms are supported?',
-      a: 'macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (x64 and ARM64, as a tarball or Flatpak). A few extras are macOS-only: native tabs and windows, and background alerts.',
+      a: 'macOS (Apple Silicon), Windows (x64 and ARM64) and Linux (x64 and ARM64, as a tarball or Flatpak). A few extras are macOS-only: native tabs and windows, and background alerts.',
       links: ['Go to downloads'],
     }),
     smartscreen: entry({
@@ -124,7 +124,7 @@ export const faq = {
     }),
     whichDownload: entry({
       q: 'Which download should I pick?',
-      a: 'On a Mac, Apple menu, About This Mac: “Apple M…” means Apple Silicon, “Intel” means Intel. On Windows, choose x64 unless you have a Windows on ARM machine. On Linux, the tarball suits most distros and the Flatpak suits older ones.',
+      a: 'On a Mac there is one download, for Apple Silicon (M1 and later); Intel Macs are not supported. On Windows, choose x64 unless you have a Windows on ARM machine. On Linux, the tarball suits most distros and the Flatpak suits older ones.',
       links: ['Go to downloads'],
     }),
   },

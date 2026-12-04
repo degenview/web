@@ -8,7 +8,7 @@ export const download: Dict['download'] = {
     description:
       'Descarga DegenView, la alternativa a TradingView gratuita y de código abierto, para macOS, Windows o Linux. Sin cuenta, con pasos de instalación y checksums.',
     /** Structured data (schema.org softwareRequirements). */
-    softwareRequirements: 'macOS 14 o posterior; Windows en x64 o ARM64; Linux con glibc 2.35 o posterior, o Flatpak',
+    softwareRequirements: 'macOS 14 o posterior en Apple Silicon; Windows en x64 o ARM64; Linux con glibc 2.35 o posterior, o Flatpak',
   },
   breadcrumbs: { home: 'Inicio', download: 'Descargar' },
   /** Label of the newest release next to its version. */
@@ -32,14 +32,13 @@ export const download: Dict['download'] = {
     lead: 'Cada compilación viene como instalador o archivo comprimido. Los tamaños de archivo corresponden a esta versión.',
     /** System requirements line on each OS card. */
     needs: {
-      macOS: 'macOS 14 Sonoma o posterior',
+      macOS: 'macOS 14 Sonoma o posterior, en Apple Silicon',
       Windows: 'Windows en x64 o ARM64',
       Linux: 'glibc 2.35 o superior (Ubuntu 22.04, Debian 12, Fedora 36+), o usa el Flatpak',
     },
     /** Architecture heading, by platform id. */
     archHints: {
       'macos-arm64': 'Apple Silicon (M1 y posteriores)',
-      'macos-x64': 'Intel',
       'windows-x64': 'x64 (Intel y AMD)',
       'windows-arm64': 'ARM64 (Snapdragon X, Windows en ARM)',
       'linux-x64': 'x64',
@@ -55,7 +54,7 @@ export const download: Dict['download'] = {
     title: 'Listo para usar <span class="gradient-text">en un minuto</span>',
     macos: {
       steps: [
-        'Descarga el <code class="font-mono text-fg">.dmg</code> que corresponda a tu Mac.',
+        'Descarga el <code class="font-mono text-fg">.dmg</code>.',
         'Ábrelo y arrastra <b class="text-fg">DegenView</b> al acceso directo de Aplicaciones.',
         'Ábrelo desde Aplicaciones.',
         'Déjalo en Aplicaciones. Se actualiza solo desde dentro de la app.',

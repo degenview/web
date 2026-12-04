@@ -6,7 +6,7 @@ export const download = {
     description:
       'Download DegenView, the free, open source TradingView alternative, for macOS, Windows or Linux. No account needed, with install steps and checksums.',
     /** Structured data (schema.org softwareRequirements). */
-    softwareRequirements: 'macOS 14 or later; Windows on x64 or ARM64; Linux with glibc 2.35 or later, or Flatpak',
+    softwareRequirements: 'macOS 14 or later on Apple Silicon; Windows on x64 or ARM64; Linux with glibc 2.35 or later, or Flatpak',
   },
   breadcrumbs: { home: 'Home', download: 'Download' },
   /** Label of the newest release next to its version. */
@@ -30,14 +30,13 @@ export const download = {
     lead: 'Every build comes as an installer or archive. File sizes are for this release.',
     /** System requirements line on each OS card. */
     needs: {
-      macOS: 'macOS 14 Sonoma or later',
+      macOS: 'macOS 14 Sonoma or later, on Apple Silicon',
       Windows: 'Windows on x64 or ARM64',
       Linux: 'glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36+), or use the Flatpak',
     },
     /** Architecture heading, by platform id. */
     archHints: {
       'macos-arm64': 'Apple Silicon (M1 and later)',
-      'macos-x64': 'Intel',
       'windows-x64': 'x64 (Intel and AMD)',
       'windows-arm64': 'ARM64 (Snapdragon X, Windows on ARM)',
       'linux-x64': 'x64',
@@ -53,7 +52,7 @@ export const download = {
     title: 'Up and running <span class="gradient-text">in a minute</span>',
     macos: {
       steps: [
-        'Download the <code class="font-mono text-fg">.dmg</code> that matches your Mac.',
+        'Download the <code class="font-mono text-fg">.dmg</code> file.',
         'Open it and drag <b class="text-fg">DegenView</b> onto the Applications shortcut.',
         'Launch it from Applications.',
         'Keep it in Applications. It updates itself from inside the app.',
