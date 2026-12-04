@@ -119,6 +119,8 @@ export const privacyPolicy = {
       kalshi: 'Prediction markets',
       alpaca: 'US stocks, with your own free API keys',
       yahoo: 'US stocks and ETFs, no key needed',
+      tiingo: 'Forex, metals, oil and index CFDs, with your own free API token',
+      oanda: 'Forex, metals and index CFDs, with your own Oanda account',
       bitstamp: 'Bitcoin price history for currency conversion',
       github: 'Checking for and downloading updates',
       x: 'Previews of X posts you add as cards',

@@ -121,6 +121,8 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       kalshi: '预测市场',
       alpaca: '美股，使用你自己的免费 API 密钥',
       yahoo: '美股和 ETF，无需密钥',
+      tiingo: '外汇、贵金属、原油和指数 CFD，使用你自己的免费 API 令牌',
+      oanda: '外汇、贵金属和指数 CFD，使用你自己的 Oanda 账户',
       bitstamp: '用于货币换算的比特币价格历史',
       github: '检查和下载更新',
       x: '你添加为卡片的 X 帖子的预览',
