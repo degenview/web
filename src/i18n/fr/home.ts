@@ -41,9 +41,9 @@ export const home: Dict['home'] = {
       eyebrow: 'Marchés et données en direct',
       title: 'Tous les marchés, un seul écran.',
       blurb:
-        'Cherchez sur Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, Bitvavo, CoinGecko et DEXScreener côte à côte, ajoutez des actions américaines et affichez Polymarket et Kalshi sous forme de probabilités.',
+        'Cherchez sur Binance, Coinbase, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo, CoinGecko et DEXScreener côte à côte, ajoutez des actions américaines et affichez Polymarket et Kalshi sous forme de probabilités.',
       bullets: [
-        'Prix en direct de Binance, OKX, Kraken, Bybit, Gate.io, MEXC, Bitvavo et Coinbase',
+        'Prix en direct de Binance, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo et Coinbase',
         'Actions américaines via Yahoo Finance, sans clé',
         'Forex, métaux et CFD sur indices via Tiingo ou Oanda, avec votre propre jeton',
         'Pas de clé API pour la plupart des sources',
