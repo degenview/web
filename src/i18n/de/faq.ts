@@ -79,7 +79,7 @@ export const faq: Dict['faq'] = {
     },
     stockData: {
       q: 'Wie bekomme ich Aktiendaten?',
-      a: 'US-Aktien kommen aus Alpacas kostenlosem IEX-Feed. Trag einfach deine kostenlosen Alpaca-API-Keys in den Einstellungen ein. Krypto, Prognosemärkte und CoinMarketCap-Indizes brauchen gar keine Keys.',
+      a: 'US-Aktien und ETFs funktionieren direkt über Yahoo Finance, ohne Key. Trag in den Einstellungen kostenlose Alpaca-API-Keys ein, wenn du Alpacas Feed und die längere Intraday-Historie willst. Krypto, Prognosemärkte und CoinMarketCap-Indizes brauchen gar keine Keys.',
       links: ['Alle Datenquellen ansehen'],
     },
     dataCollection: {

@@ -118,6 +118,7 @@ export const privacyPolicy = {
       polymarket: 'Prediction markets',
       kalshi: 'Prediction markets',
       alpaca: 'US stocks, with your own free API keys',
+      yahoo: 'US stocks and ETFs, no key needed',
       bitstamp: 'Bitcoin price history for currency conversion',
       github: 'Checking for and downloading updates',
       x: 'Previews of X posts you add as cards',

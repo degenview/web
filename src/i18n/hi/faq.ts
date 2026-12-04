@@ -93,7 +93,7 @@ export const faq: Dict['faq'] = {
     }),
     stockData: entry({
       q: 'स्टॉक डेटा कैसे मिलेगा?',
-      a: 'US स्टॉक Alpaca की फ्री IEX फ़ीड से आते हैं। बस Settings में अपनी फ्री Alpaca API key जोड़ दें। क्रिप्टो, prediction market और CoinMarketCap इंडेक्स के लिए किसी key की ज़रूरत ही नहीं।',
+      a: 'US स्टॉक और ETF Yahoo Finance से सीधे चलते हैं, बिना key के। Alpaca की फ़ीड और उसकी लंबी intraday हिस्ट्री चाहिए तो Settings में फ्री Alpaca API key जोड़ दें। क्रिप्टो, prediction market और CoinMarketCap इंडेक्स के लिए किसी key की ज़रूरत ही नहीं।',
       links: ['सभी डेटा सोर्स देखें'],
     }),
     dataCollection: entry({

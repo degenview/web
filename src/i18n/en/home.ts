@@ -44,7 +44,7 @@ export const home = {
         'Search Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, CoinGecko and DEXScreener side by side, add US stocks, and chart Polymarket and Kalshi as probabilities.',
       bullets: [
         'Live prices from Binance, OKX, Kraken, Bybit, Gate.io, MEXC and Coinbase',
-        'US stocks via Alpaca’s free IEX feed',
+        'US stocks via Yahoo Finance, no key needed',
         'No API key for most sources',
       ],
       alt: 'DegenView with BTC, ETH and SOL charts and a Polymarket probability chart in one multi-chart layout',
@@ -122,7 +122,7 @@ export const home = {
       tag: 'Privacy',
       title: 'No account. No signup.*',
       text: 'Open the app and use it. There’s no email to verify, no trial to start, and no “welcome back!” to dismiss.',
-      note: 'Alpaca is the exception: its free US stock data needs an Alpaca account and your own API keys. That’s their rule, not ours.',
+      note: 'Alpaca is optional: add your own free API keys if you want its feed for US stocks. Stocks already work without them.',
     },
     watchlists: {
       tag: 'Lists',

@@ -120,6 +120,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       polymarket: 'Prediction market',
       kalshi: 'Prediction market',
       alpaca: 'US स्टॉक, आपकी अपनी फ्री API key के साथ',
+      yahoo: 'US स्टॉक और ETF, बिना key के',
       bitstamp: 'मुद्रा रूपांतरण के लिए बिटकॉइन का कीमत इतिहास',
       github: 'अपडेट जाँचना और download करना',
       x: 'आपके कार्ड के रूप में जोड़े गए X पोस्ट के प्रीव्यू',
