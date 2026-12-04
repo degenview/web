@@ -191,8 +191,8 @@ export const pineStudio: Dict['pineStudio'] = {
     // Same order as the icons in the page: shield, user, code.
     items: [
       {
-        title: '不会上传任何内容',
-        body: '脚本在本地运行。只有当你使用 AI 助手时，源码才会离开你的电脑，并且只发给你选择的服务商。',
+        title: '默认不上传任何内容',
+        body: '脚本在本地运行。只有当你使用 AI 助手（它会把源码交给自己的服务商），或在 Mac 上开启 iCloud 同步时，源码才会离开你的电脑。',
       },
       { title: '无需账号', body: '无需注册。下载 DegenView，打开 Pine Studio，直接开写。' },
       { title: '开源', body: '在 GitHub 上以 GPL-3.0 开源。可以读引擎的工作原理，也可以自己构建。' },
@@ -266,12 +266,12 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: '脚本在哪里运行',
         tradingView: '在 TradingView 的服务器上，与你的账号绑定。',
-        degenView: '在你的电脑上。普通的 .pine 文件，无需账号，不上传任何内容。',
+        degenView: '在你的电脑上运行，使用普通的 .pine 文件，无需账号。除非你使用 AI 助手，或在 Mac 上开启 iCloud 同步，否则源码不会离开你的电脑。',
       },
       {
         area: '市场和时间周期',
         tradingView: '股票、期货、外汇、债券、加密货币等，支持日内时间周期。',
-        degenView: '加密货币、美股和 ETF，以及预测市场，提供 1H、1D、1W、1M、3M 和 1Y 的 K 线。不支持分钟级时间周期。',
+        degenView: '加密货币、美股和 ETF 以及外汇图表支持脚本，预测市场不支持。Pine Studio 的预览图表支持加密货币、美股和 ETF。时间周期最长到 1Y，包括分钟级、22m 或 3h 这样的自定义周期，部分交易所还支持秒级，具体取决于数据源。',
       },
       {
         area: '脚本中的数据源',
@@ -293,13 +293,13 @@ export const pineStudio: Dict['pineStudio'] = {
       {
         area: '文字样式',
         tradingView: '可为标签、方框和表格选择字体、粗体和斜体。',
-        degenView: '可接受，但会被忽略。',
+        degenView: '支持等宽字体族。粗体和斜体会被忽略并给出警告。',
       },
       {
         area: '分享',
         tradingView: '发布脚本，并浏览社区脚本库。',
         degenView:
-          '不支持发布，也没有内置脚本库。「社区脚本」链接会在浏览器中打开 tradingview.com/scripts；把想运行的内容粘贴进来即可。',
+          '不支持发布，也没有社区脚本库。应用自带现成的 Pine 指标，在「Indicators」中添加。「社区脚本」链接会在浏览器中打开 tradingview.com/scripts；把想运行的内容粘贴进来即可。',
       },
     ],
     cards: [

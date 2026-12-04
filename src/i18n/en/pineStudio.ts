@@ -189,8 +189,8 @@ export const pineStudio = {
     // Same order as the icons in the page: shield, user, code.
     items: [
       {
-        title: 'Nothing is uploaded',
-        body: 'Scripts run locally. Source text only leaves your computer if you ask the AI assistant, and then goes to your chosen provider.',
+        title: 'Nothing is uploaded by default',
+        body: 'Scripts run locally. Source text only leaves your computer if you use an AI assistant, which passes it to its provider, or turn on iCloud sync on a Mac.',
       },
       { title: 'No account', body: 'Nothing to sign up for. Download DegenView, open Pine Studio and write.' },
       { title: 'Open source', body: 'GPL-3.0 on GitHub. Read how the engine works, or build it yourself.' },
@@ -264,12 +264,12 @@ export const pineStudio = {
       {
         area: 'Where scripts run',
         tradingView: 'On TradingView’s servers, tied to your account.',
-        degenView: 'On your computer. Plain .pine files, no account, nothing uploaded.',
+        degenView: 'On your computer, from plain .pine files, with no account. Their source stays there unless you use an AI assistant or turn on iCloud sync on a Mac.',
       },
       {
         area: 'Markets and timeframes',
         tradingView: 'Stocks, futures, forex, bonds, crypto and more, with intraday timeframes.',
-        degenView: 'Crypto, US stocks and ETFs, and prediction markets, in 1H, 1D, 1W, 1M, 3M and 1Y candles. No minute timeframes.',
+        degenView: 'Charts of crypto, US stocks and ETFs, and forex take scripts; prediction markets don’t. The Pine Studio preview covers crypto, US stocks and ETFs. Timeframes go up to 1Y, with minutes, custom ones such as 22m or 3h and, on some exchanges, seconds, depending on the data source.',
       },
       {
         area: 'Data feeds in scripts',
@@ -291,13 +291,13 @@ export const pineStudio = {
       {
         area: 'Text styling',
         tradingView: 'Choose font family, bold and italic on labels, boxes and tables.',
-        degenView: 'Accepted, but ignored.',
+        degenView: 'The monospace font family works. Bold and italic are ignored with a warning.',
       },
       {
         area: 'Sharing',
         tradingView: 'Publish scripts and browse a community library.',
         degenView:
-          'No publishing and no built-in library. The Community scripts link opens tradingview.com/scripts in your browser; paste what you want to run.',
+          'No publishing and no community library. Ready-made Pine indicators come with the app, under Indicators. The Community scripts link opens tradingview.com/scripts in your browser; paste what you want to run.',
       },
     ],
     cards: [
