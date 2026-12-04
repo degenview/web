@@ -40,8 +40,9 @@ export async function detectPlatform(strings: Strings = readStrings()): Promise<
   const plat = uaData?.platform ?? navigator.platform ?? '';
 
   if (/mac/i.test(plat) || /Mac OS X|Macintosh/.test(ua)) {
-    // Safari/Firefox hide the CPU; every Mac since late 2020 is Apple Silicon. Intel users pick it in the menu.
-    return { id: arch === 'x86' ? 'macos-x64' : 'macos-arm64', note: null };
+    // There is no Intel build, so a Mac that says it is x86 is offered the list, not a file it cannot run.
+    // Safari/Firefox hide the CPU; every Mac since late 2020 is Apple Silicon.
+    return { id: arch === 'x86' ? null : 'macos-arm64', note: null };
   }
   if (/win/i.test(plat) || /Windows/.test(ua)) {
     return { id: arch === 'arm' ? 'windows-arm64' : 'windows-x64', note: null };

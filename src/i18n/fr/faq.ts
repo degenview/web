@@ -94,7 +94,7 @@ export const faq: Dict['faq'] = {
     },
     platforms: {
       q: 'Quelles plateformes sont prises en charge ?',
-      a: 'macOS (Apple Silicon et Intel), Windows (x64 et ARM64) et Linux (x64 et ARM64, en archive tar ou Flatpak). Quelques extras sont réservés à macOS : onglets et fenêtres natifs, et alertes en arrière-plan.',
+      a: 'macOS (Apple Silicon), Windows (x64 et ARM64) et Linux (x64 et ARM64, en archive tar ou Flatpak). Quelques extras sont réservés à macOS : onglets et fenêtres natifs, et alertes en arrière-plan.',
       links: ['Aller aux téléchargements'],
     },
     smartscreen: {
@@ -113,7 +113,7 @@ export const faq: Dict['faq'] = {
     },
     whichDownload: {
       q: 'Quel téléchargement choisir ?',
-      a: 'Sur un Mac, menu Pomme, « À propos de ce Mac » : « Apple M… » signifie Apple Silicon, « Intel » signifie Intel. Sous Windows, choisissez x64 sauf si vous avez une machine Windows sur ARM. Sous Linux, l’archive tar convient à la plupart des distributions et le Flatpak aux plus anciennes.',
+      a: 'Sur Mac, il n’y a qu’un téléchargement, pour Apple Silicon (M1 et ultérieurs) ; les Mac Intel ne sont pas pris en charge. Sous Windows, choisissez x64 sauf si vous avez une machine Windows sur ARM. Sous Linux, l’archive tar convient à la plupart des distributions et le Flatpak aux plus anciennes.',
       links: ['Aller aux téléchargements'],
     },
   },

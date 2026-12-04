@@ -5,7 +5,7 @@ export const download: Dict['download'] = {
     title: 'Télécharger DegenView – Alternative à TradingView gratuite',
     description:
       'Téléchargez DegenView, l’alternative à TradingView gratuite et open source, pour macOS, Windows ou Linux. Sans compte, avec étapes d’installation et checksums.',
-    softwareRequirements: 'macOS 14 ou ultérieur ; Windows sur x64 ou ARM64 ; Linux avec glibc 2.35 ou ultérieure, ou Flatpak',
+    softwareRequirements: 'macOS 14 ou ultérieur sur Apple Silicon ; Windows sur x64 ou ARM64 ; Linux avec glibc 2.35 ou ultérieure, ou Flatpak',
   },
   breadcrumbs: { home: 'Accueil', download: 'Télécharger' },
   status: {
@@ -26,13 +26,12 @@ export const download: Dict['download'] = {
     title: 'Choisissez votre <span class="gradient-text">plateforme</span>',
     lead: 'Chaque build est disponible sous forme d’installeur ou d’archive. Les tailles de fichier sont celles de cette version.',
     needs: {
-      macOS: 'macOS 14 Sonoma ou ultérieur',
+      macOS: 'macOS 14 Sonoma ou ultérieur, sur Apple Silicon',
       Windows: 'Windows sur x64 ou ARM64',
       Linux: 'glibc 2.35 ou plus récente (Ubuntu 22.04, Debian 12, Fedora 36+), ou utilisez le Flatpak',
     },
     archHints: {
       'macos-arm64': 'Apple Silicon (M1 et ultérieurs)',
-      'macos-x64': 'Intel',
       'windows-x64': 'x64 (Intel et AMD)',
       'windows-arm64': 'ARM64 (Snapdragon X, Windows sur ARM)',
       'linux-x64': 'x64',
@@ -47,7 +46,7 @@ export const download: Dict['download'] = {
     title: 'Opérationnel <span class="gradient-text">en une minute</span>',
     macos: {
       steps: [
-        'Téléchargez le <code class="font-mono text-fg">.dmg</code> qui correspond à votre Mac.',
+        'Téléchargez le <code class="font-mono text-fg">.dmg</code>.',
         'Ouvrez-le et faites glisser <b class="text-fg">DegenView</b> sur le raccourci Applications.',
         'Lancez-le depuis Applications.',
         'Laissez-le dans Applications. Il se met à jour tout seul depuis l’application.',

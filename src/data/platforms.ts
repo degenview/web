@@ -17,7 +17,7 @@ export const LATEST_URL = RELEASES_URL;
 
 export type OsName = 'macOS' | 'Windows' | 'Linux';
 export type Arch = 'arm64' | 'x64';
-export type PlatformId = 'macos-arm64' | 'macos-x64' | 'windows-x64' | 'windows-arm64' | 'linux-x64' | 'linux-arm64';
+export type PlatformId = 'macos-arm64' | 'windows-x64' | 'windows-arm64' | 'linux-x64' | 'linux-arm64';
 
 /** One downloadable file kind. The first format of an OS is its default. */
 export type FormatKind = 'diskImage' | 'installer' | 'tarball' | 'flatpak';
@@ -67,7 +67,6 @@ const platform = (id: PlatformId, os: OsName, arch: Arch, short: string): Platfo
 
 export const PLATFORMS: Platform[] = [
   platform('macos-arm64', 'macOS', 'arm64', 'Apple Silicon'),
-  platform('macos-x64', 'macOS', 'x64', 'Intel'),
   platform('windows-x64', 'Windows', 'x64', 'x64'),
   platform('windows-arm64', 'Windows', 'arm64', 'ARM64'),
   platform('linux-x64', 'Linux', 'x64', 'x64'),

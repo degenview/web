@@ -8,7 +8,7 @@ export const download: Dict['download'] = {
     description:
       '下载 DegenView，免费开源的 TradingView 替代品，支持 macOS、Windows 和 Linux。无需账号，附安装步骤和校验和。',
     /** Structured data (schema.org softwareRequirements). */
-    softwareRequirements: 'macOS 14 或更高版本；x64 或 ARM64 的 Windows；glibc 2.35 或更高版本的 Linux，或 Flatpak',
+    softwareRequirements: 'Apple 芯片上的 macOS 14 或更高版本；x64 或 ARM64 的 Windows；glibc 2.35 或更高版本的 Linux，或 Flatpak',
   },
   breadcrumbs: { home: '首页', download: '下载' },
   /** Label of the newest release next to its version. */
@@ -32,14 +32,13 @@ export const download: Dict['download'] = {
     lead: '每个构建都提供安装程序或压缩包。文件大小对应当前版本。',
     /** System requirements line on each OS card. */
     needs: {
-      macOS: 'macOS 14 Sonoma 或更高版本',
+      macOS: 'macOS 14 Sonoma 或更高版本，需 Apple 芯片',
       Windows: 'x64 或 ARM64 的 Windows',
       Linux: 'glibc 2.35 或更高版本（Ubuntu 22.04、Debian 12、Fedora 36+），也可以使用 Flatpak',
     },
     /** Architecture heading, by platform id. */
     archHints: {
       'macos-arm64': 'Apple 芯片（M1 及更新）',
-      'macos-x64': 'Intel',
       'windows-x64': 'x64（Intel 和 AMD）',
       'windows-arm64': 'ARM64（Snapdragon X、Windows on ARM）',
       'linux-x64': 'x64',
@@ -55,7 +54,7 @@ export const download: Dict['download'] = {
     title: '一分钟<span class="gradient-text">即可上手</span>',
     macos: {
       steps: [
-        '下载与你的 Mac 对应的 <code class="font-mono text-fg">.dmg</code> 文件。',
+        '下载 <code class="font-mono text-fg">.dmg</code> 文件。',
         '打开它，把 <b class="text-fg">DegenView</b> 拖到“应用程序”快捷方式上。',
         '从“应用程序”中启动。',
         '请保留在“应用程序”中。它会在应用内自动更新。',

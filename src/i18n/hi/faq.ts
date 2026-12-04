@@ -107,7 +107,7 @@ export const faq: Dict['faq'] = {
     }),
     platforms: entry({
       q: 'कौन-से प्लेटफ़ॉर्म सपोर्टेड हैं?',
-      a: 'macOS (Apple Silicon और Intel), Windows (x64 और ARM64) और Linux (x64 और ARM64, tarball या Flatpak के रूप में)। कुछ अतिरिक्त चीज़ें सिर्फ़ macOS पर हैं: नेटिव टैब और विंडो, और बैकग्राउंड alert।',
+      a: 'macOS (Apple Silicon), Windows (x64 और ARM64) और Linux (x64 और ARM64, tarball या Flatpak के रूप में)। कुछ अतिरिक्त चीज़ें सिर्फ़ macOS पर हैं: नेटिव टैब और विंडो, और बैकग्राउंड alert।',
       links: ['Downloads पर जाएँ'],
     }),
     smartscreen: entry({
@@ -126,7 +126,7 @@ export const faq: Dict['faq'] = {
     }),
     whichDownload: entry({
       q: 'मुझे कौन-सा download चुनना चाहिए?',
-      a: 'Mac पर Apple मेन्यू, About This Mac: “Apple M…” का मतलब Apple Silicon, “Intel” का मतलब Intel। Windows पर x64 चुनें, जब तक आपके पास Windows on ARM मशीन न हो। Linux पर tarball ज़्यादातर distro के लिए ठीक है और Flatpak पुराने distro के लिए।',
+      a: 'Mac के लिए एक ही download है, Apple Silicon (M1 और बाद के) के लिए; Intel Mac सपोर्टेड नहीं हैं। Windows पर x64 चुनें, जब तक आपके पास Windows on ARM मशीन न हो। Linux पर tarball ज़्यादातर distro के लिए ठीक है और Flatpak पुराने distro के लिए।',
       links: ['Downloads पर जाएँ'],
     }),
   },

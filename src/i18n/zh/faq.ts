@@ -97,7 +97,7 @@ export const faq: Dict['faq'] = {
     },
     platforms: {
       q: '支持哪些平台？',
-      a: 'macOS（Apple 芯片和 Intel）、Windows（x64 和 ARM64）以及 Linux（x64 和 ARM64，提供 tarball 或 Flatpak）。少数功能仅限 macOS：原生标签页和窗口，以及后台警报。',
+      a: 'macOS（Apple 芯片）、Windows（x64 和 ARM64）以及 Linux（x64 和 ARM64，提供 tarball 或 Flatpak）。少数功能仅限 macOS：原生标签页和窗口，以及后台警报。',
       links: ['前往下载'],
     },
     smartscreen: {
@@ -116,7 +116,7 @@ export const faq: Dict['faq'] = {
     },
     whichDownload: {
       q: '我该选哪个下载项？',
-      a: '在 Mac 上，点击苹果菜单，选择“关于本机”：显示“Apple M…”表示 Apple 芯片，显示“Intel”表示 Intel。在 Windows 上，除非你用的是 Windows on ARM 设备，否则选择 x64。在 Linux 上，tarball 适合大多数发行版，Flatpak 适合较旧的发行版。',
+      a: 'Mac 只有一个下载项，适用于 Apple 芯片（M1 及更新机型）；不支持 Intel Mac。在 Windows 上，除非你用的是 Windows on ARM 设备，否则选择 x64。在 Linux 上，tarball 适合大多数发行版，Flatpak 适合较旧的发行版。',
       links: ['前往下载'],
     },
   },
