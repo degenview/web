@@ -18,9 +18,8 @@
  * reads as atmosphere instead of just fading out. A few bodies "breathe" inside their wicks like a candle that is still
  * forming, and the camera leans a little towards the pointer.
  * The frame itself is driven by the shared scroll loop (./scroll-loop): one rAF for the whole page, one scrollY read per frame.
- * It is a decoration, so it is paced by attention: 60 fps while someone is at the page (the window has the focus, the
- * pointer moves over it or it scrolls), 30 fps while another window has the focus, and the drawing buffer never
- * exceeds MAX_PIXELS.
+ * It runs at 60 fps whenever the tab is visible (anything less reads as sluggish, also in a window that is in view but
+ * not focused); the cost is kept down by the size of the drawing buffer (MAX_PIXELS) and the number of candles (FILL).
  */
 
 import { subscribe } from './scroll-loop';
@@ -296,13 +295,10 @@ const TILT = 28; // look-at point drops this far below the eye at the bottom...
 const AIM_Z = 12; // ...and moves this much closer (LOOK -> LOOK - 12 ahead): about 57 degrees down
 const YAW = Math.PI / 6; // view swings 30 degrees around the vertical axis
 
-// Pacing. The thresholds sit a little under a whole number of 60 Hz frames, so timer jitter never skips one.
-// The flight only reads as smooth at the full rate (30 fps looked sluggish), so that is what anyone at the page gets;
-// the lower rate is for a window that is visible but not in use.
-const FRAME_MS_WATCHED = 15; // ~60 fps: the window has the focus, the pointer moved over it, or the page is scrolling
-const FRAME_MS_AWAY = 30; // ~30 fps: another window has the focus and the pointer is elsewhere
-const SCROLL_HOLD_MS = 250; // a scroll counts for this long after its last movement
-const POINTER_HOLD_MS = 4000; // a pointer moving over an unfocused window counts as someone looking, for this long
+// Cap at ~60 fps: on 120/144 Hz displays this renders every other (or third) vsync. Lower rates were tried to save
+// work (30 fps for a still page, and for a window without the focus) and both looked sluggish: a window that is in
+// view next to the one being typed in is still being watched.
+const MIN_FRAME_MS = 15;
 const MAX_STEP = 0.1; // seconds of flight per frame at most (a stalled tab must not jump ahead)
 // Upper bound of the drawing buffer. The fill cost (every candle is blended twice, with 4x MSAA) grows with the pixel
 // count, and the canvas sits blurred by distance behind the content, so a 5K window gets the same buffer as a laptop.
@@ -671,22 +667,14 @@ export function initCandleCity(canvas: HTMLCanvasElement): void {
   // (reduced motion) it only runs when the scroll position (or the page size) changed.
   let running = false;
   let last = 0;
-  let lastScroll = -Infinity; // time of the last scroll movement
-  let lastPointer = -Infinity; // time of the last pointer movement over the page
-  let focused = document.hasFocus();
   const frame = (y: number, now: number): void => {
-    const p = clamp01(y / maxScroll);
-    if (p !== progress) lastScroll = now;
-    progress = p;
+    progress = clamp01(y / maxScroll);
     if (!running) {
       eased = progress; // no animation loop (reduced motion): follow scroll directly
       render();
       return;
     }
-    // Full rate while someone is at the page; a scroll counts until the eased camera has caught up with it.
-    const watched =
-      focused || now - lastPointer < POINTER_HOLD_MS || now - lastScroll < SCROLL_HOLD_MS || Math.abs(progress - eased) > 0.002;
-    if (now - last < (watched ? FRAME_MS_WATCHED : FRAME_MS_AWAY)) return;
+    if (now - last < MIN_FRAME_MS) return;
     const dt = Math.min((now - last) / 1000, MAX_STEP);
     time += dt * PACE;
     step = dt;
@@ -719,19 +707,16 @@ export function initCandleCity(canvas: HTMLCanvasElement): void {
   render();
 
   addEventListener('resize', measure, { passive: true });
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  addEventListener(
-    'pointermove',
-    (e) => {
-      lastPointer = e.timeStamp;
-      if (!fine) return;
-      pointerX = (e.clientX / innerWidth) * 2 - 1;
-      pointerY = (e.clientY / innerHeight) * 2 - 1;
-    },
-    { passive: true },
-  );
-  addEventListener('focus', () => (focused = true));
-  addEventListener('blur', () => (focused = false));
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    addEventListener(
+      'pointermove',
+      (e) => {
+        pointerX = (e.clientX / innerWidth) * 2 - 1;
+        pointerY = (e.clientY / innerHeight) * 2 - 1;
+      },
+      { passive: true },
+    );
+  }
   new ResizeObserver(resize).observe(canvas);
   new ResizeObserver(measure).observe(document.body); // page height changes (images, fonts, accordions)
   document.addEventListener('visibilitychange', sync);
