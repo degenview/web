@@ -1,0 +1,25 @@
+---
+// Single-colour network glyphs (currentColor, 24px box), in the manner of PlatformIcon: the page's own palette does
+// the colouring. Decorative: the network name is always written next to them.
+// `bare` returns only the shapes, to nest inside another <svg> (the centre of a QR code).
+import type { Wallet } from '../data/support';
+
+interface Props {
+  id: Wallet['id'];
+  class?: string;
+  bare?: boolean;
+}
+const { id, class: className = 'size-6', bare = false } = Astro.props;
+
+const line = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const glyphs: Record<Wallet['id'], string> = {
+  btc: `<path ${line} transform="rotate(12 12 12)" d="M8 4.5v15M6 4.5h7a3.5 3.5 0 0 1 0 7H8m0 0h6a4 4 0 0 1 0 8H6M10 2.5v2M13 2.5v2M10 19.5v2M13 19.5v2"/>`,
+  eth: `<g fill="currentColor"><path d="M12 1.5 5.4 12.4l6.6-3z" opacity=".6"/><path d="m12 1.5 6.6 10.9-6.6-3z"/><path d="m12 9.4-6.6 3 6.6 3.9z" opacity=".35"/><path d="m12 9.4 6.6 3-6.6 3.9z" opacity=".6"/><path d="M5.4 13.7 12 22.5v-4.9z" opacity=".6"/><path d="M18.6 13.7 12 22.5v-4.9z"/></g>`,
+  sol: `<path fill="currentColor" d="M6.5 4.5h14l-3 3.6h-14zM3.5 10.2h14l3 3.6h-14zM6.5 15.9h14l-3 3.6h-14z"/>`,
+  // Lucide "feather" (ISC).
+  robinhood: `<path ${line} d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/>`,
+};
+const shapes = glyphs[id];
+---
+
+{bare ? <Fragment set:html={shapes} /> : <svg viewBox="0 0 24 24" class:list={['shrink-0', className]} aria-hidden="true" set:html={shapes} />}

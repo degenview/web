@@ -41,15 +41,22 @@ export const support: Dict['support'] = {
   crypto: {
     eyebrow: '加密货币',
     title: '链上的<span class="gradient-text">谢意</span>',
-    lead: '请复制对应网络的地址。转到错误网络的资金无法找回，发送前请务必确认。',
+    lead: '选择网络，然后扫描二维码或复制地址。转到错误网络的资金无法找回，发送前请务必确认。',
     list: '加密货币地址',
-    copy: '复制',
+    copy: '复制地址',
     copyAria: '复制 {name} 地址',
     copied: '已复制',
     copyFailed: '请按 ⌘/Ctrl+C',
     network: '仅通过 {network} 网络发送 {ticker}。',
     addressLabel: '{name} 地址',
     safety: '只从本页面复制地址，粘贴后请核对开头和结尾的几个字符。',
+    choose: '选择网络',
+    scan: '用钱包应用扫码',
+    qrAlt: '{name} 地址二维码',
+    notes: {
+      eth: '仅限 Ethereum 主网：请勿使用 Robinhood Chain、Arbitrum、Base 或其他二层网络。',
+      robinhood: 'Robinhood Chain 是独立网络，请勿通过 Ethereum 主网发送。',
+    },
   },
 
   free: {
