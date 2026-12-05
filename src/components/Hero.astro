@@ -5,89 +5,110 @@ import Screenshot from './Screenshot.astro';
 import { getLang, useT, localePath } from '../i18n';
 
 const lang = getLang(Astro.url);
-const h = useT(lang).home.hero;
+const t = useT(lang);
+const h = t.home.hero;
 
 // Features TradingView paywalls (see the comparison page). First one is the static, no-JS headline.
 const phrases = h.phrases;
 // All phrases share one font size, fitted so the widest one still fits on a line. `--w` is that phrase's width in em.
-// Latin phrases are set in uppercase Big Shoulders Display 800, so the width comes from the font's real advance widths
-// (units per em, uppercase + digits), plus the .012em tracking per character. Devanagari (hi) uses the sans stack, where
-// a flat 0.54 em per character is close enough. Chinese (zh) glyphs are full-width: 1 em per character.
-const ADV: Record<string, number> = {
-  A: .443, B: .441, C: .455, D: .461, E: .382, F: .378, G: .457, H: .455, I: .215, J: .421, K: .459, L: .374, M: .691,
-  N: .508, O: .462, P: .436, Q: .462, R: .445, S: .441, T: .385, U: .453, V: .457, W: .733, X: .435, Y: .43, Z: .388,
-  '0': .473, '1': .256, '2': .457, '3': .47, '4': .479, '5': .48, '6': .466, '7': .447, '8': .467, '9': .466,
-  ' ': .217, '-': .413, '&': .582, '.': .238, ',': .239,
-};
-const emWidth = (p: string) =>
-  [...p.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')].reduce((n, c) => n + (ADV[c] ?? 0.46) + 0.012, 0);
-const fit = lang === 'zh' ? Math.max(...phrases.map((p) => [...p].length)) * 1.04 : lang === 'hi' ? Math.max(...phrases.map((p) => [...p].length)) * 0.54 : Math.max(...phrases.map(emWidth)) * 1.04;
+// Latin phrases are set in Inter (display cut) 700 with -.045em tracking: the width is estimated from glyph classes
+// (narrow, regular, wide, capitals, digits), which lands within a few percent of the real advance widths; the 6% margin
+// covers the rest. Devanagari (hi) is close to a flat 0.54 em per character. Chinese (zh) glyphs are full-width: 1 em each.
+const adv = (c: string) =>
+  c === ' ' ? 0.25
+  : /[iljI.,:;'’!|]/.test(c) ? 0.29
+  : /[ftr\-]/.test(c) ? 0.38
+  : /[mw]/.test(c) ? 0.86
+  : /[MW]/.test(c) ? 0.92
+  : /[A-Z]/.test(c) ? 0.68
+  : /[0-9]/.test(c) ? 0.62
+  : 0.58;
+const emWidth = (p: string) => [...p.normalize('NFD').replace(/[̀-ͯ]/g, '')].reduce((n, c) => n + adv(c) - 0.045, 0);
+const fit = lang === 'zh' ? Math.max(...phrases.map((p) => [...p].length)) * 1.04 : lang === 'hi' ? Math.max(...phrases.map((p) => [...p].length)) * 0.54 : Math.max(...phrases.map(emWidth)) * 1.06;
+const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z';
 ---
 
-<section class="relative overflow-hidden pt-12 sm:pt-20">
+<section class="relative overflow-x-clip pt-10 sm:pt-16">
   <div class="hero-bg" aria-hidden="true"></div>
 
   <div class="container-x relative z-10">
-    <div class="scrim max-w-6xl">
+    <div class="scrim mx-auto max-w-5xl text-center">
       <span class="hero-scrim" aria-hidden="true"></span>
-      <p class="kicker" data-reveal="fade">
-        <span>{h.eyebrow}</span>
-        <span aria-hidden="true" class="opacity-50">/</span>
-        <a href={localePath(lang, '/tradingview-alternative/')} class="-my-2 py-2 text-fg transition-colors hover:text-accent-text">{h.eyebrowLink}</a>
+      <p class="flex justify-center" data-reveal="fade">
+        <a href={localePath(lang, '/tradingview-alternative/')} class="hero-pill group">
+          <span class="hero-pill-badge">{h.eyebrow}</span>
+          <span>{h.eyebrowLink}</span>
+          <svg viewBox="0 0 24 24" class="size-3.5 shrink-0 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
       </p>
-      <h1 class="display hero-h1 mt-6" style={`--w:${fit.toFixed(2)};--i:1`} data-reveal>
-        <span class="text-fg/55">{h.headlineBefore}</span>
+      <h1 class="display hero-h1 mt-7" style={`--w:${fit.toFixed(2)};--i:1`} data-reveal>
+        <span class="hero-dim">{h.headlineBefore}</span>
         <span class="rotator" data-rotator>
           <span class="sr-only">{phrases[0]}</span>
           {phrases.map((p, i) => <span class:list={['rotator-item', 'gradient-text', i === 0 && 'is-active']} aria-hidden="true">{p}</span>)}
         </span>
-        <span class="text-fg/55">{h.headlineMiddle}</span> {h.headlineEmphasis}
+        <span class="hero-dim">{h.headlineMiddle}</span> {h.headlineEmphasis}
       </h1>
-      <p class="mt-8 max-w-2xl text-balance text-lg text-muted sm:text-xl" data-reveal style="--i:2">
+      <p class="mx-auto mt-7 max-w-2xl text-balance text-lg text-muted sm:text-xl" data-reveal style="--i:2">
         {h.lead}
       </p>
-      <div class="mt-8 flex flex-col items-start gap-4 sm:mt-10" data-reveal style="--i:3">
-        <DownloadButton showNote github align="start" />
-        <PreReleaseNote variant="inline" class="mx-0!" />
+      <div class="mt-9 flex flex-col items-center gap-4" data-reveal style="--i:3">
+        <DownloadButton showNote github />
+        <PreReleaseNote variant="inline" />
       </div>
+      <p class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2" data-reveal="fade" style="--i:4">
+        <span class="mono-label">GPL-3.0 · macOS · Windows · Linux</span>
+        <a href={localePath(lang, '/support/')} class="group inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-fg/90 transition-colors hover:text-fg">
+          <svg viewBox="0 0 24 24" class="heart size-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>
+          <span class="underline decoration-[color-mix(in_oklab,var(--heart)_60%,transparent)] decoration-2 underline-offset-4 group-hover:decoration-[var(--heart)]">{t.common.nav.supportDegenView}</span>
+        </a>
+      </p>
     </div>
   </div>
 
-  <div class="container-x mt-12 sm:mt-16">
-    {/* The window shot sits in a lit glass frame, like a device on a stage. Not revealed: it is the LCP element. */}
-    <div class="glass stage relative p-3 sm:p-4 lg:p-5">
-      <span class="glow-line absolute inset-x-10 top-0" aria-hidden="true"></span>
-      <Screenshot slug="hero" alt={h.screenshotAlt} priority framed sizes="(min-width: 1152px) 1100px, calc(100vw - 3.5rem)" />
+  <div class="container-x hero-shot-view mt-14 sm:mt-20">
+    {/*
+      The window shot on a stage: a pool of brand light under it, a rim with a light running round it, and a slight
+      lean back that flattens as it scrolls into view (CSS scroll timeline, where supported). Not revealed: it is the LCP element.
+    */}
+    <div class="hero-shot">
+      <span class="hero-shot-glow" aria-hidden="true"></span>
+      <div class="hero-shot-frame">
+        <div class="hero-shot-inner">
+          <Screenshot slug="hero" alt={h.screenshotAlt} priority framed sizes="(min-width: 1152px) 1100px, calc(100vw - 3.5rem)" />
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style is:global>
-  /*
-   * Readability scrim behind the text column (headline, lead, download buttons) so the neon candles stay vivid on the right
-   * but never fight the copy: a static radial wash of the page colour, strongest on the left, fading out well inside its box
-   * and at the top edge. Painted once, no filters. Sits at z-index -1 inside `.scrim`, which isolates it from the canvas.
-   */
-  .hero-scrim {
-    position: absolute; z-index: -1; pointer-events: none;
-    top: -5rem; bottom: -4rem; left: -3rem; width: min(calc(100% + 6rem), 60rem);
-    background: radial-gradient(ellipse 72% 70% at 32% 52%,
-      color-mix(in oklab, var(--bg) 84%, transparent) 0%,
-      color-mix(in oklab, var(--bg) 62%, transparent) 42%,
-      color-mix(in oklab, var(--bg) 24%, transparent) 72%,
-      transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%);
-    mask-image: linear-gradient(to bottom, transparent, #000 14%);
+  /* Announcement pill above the headline: a filled badge and a link. */
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: .65rem; max-width: 100%;
+    padding: .3rem .9rem .3rem .3rem; border-radius: 9999px; border: 1px solid var(--hair);
+    font-size: .875rem; font-weight: 500; color: color-mix(in oklab, var(--fg) 88%, transparent);
+    background: linear-gradient(var(--tile), var(--tile)), color-mix(in oklab, var(--bg) 70%, transparent);
+    box-shadow: inset 0 1px 0 var(--hl), 0 10px 30px -18px var(--g2);
+    transition: border-color .25s, color .25s, box-shadow .25s;
   }
+  .hero-pill:hover { border-color: var(--hair-hi); color: var(--fg); box-shadow: inset 0 1px 0 var(--hl), 0 12px 34px -14px var(--g2); }
+  .hero-pill-badge {
+    padding: .32rem .7rem; border-radius: 9999px; white-space: nowrap;
+    font-family: var(--font-mono); font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+    background: var(--grad-solid);
+  }
+  html:lang(hi) .hero-pill-badge, html:lang(zh) .hero-pill-badge { letter-spacing: .02em; text-transform: none; }
+
   /*
-   * Headline: condensed caps, big. The changing phrase always stays on ONE line, so the headline never grows or shrinks:
-   * a long phrase (or a narrow screen) shrinks the phrases' font size to fit the width instead of wrapping.
-   * `--w` is the widest phrase in em (see the frontmatter), 100cqw is the headline's width.
+   * Headline: three centered lines, the middle one changes. The changing phrase always stays on ONE line, so the
+   * headline never grows or shrinks: a long phrase (or a narrow screen) shrinks the phrases' font size to fit the width
+   * instead of wrapping. `--w` is the widest phrase in em (see the frontmatter), 100cqw is the headline's width.
    */
-  .hero-h1 { container-type: inline-size; font-size: clamp(3.5rem, 1.6rem + 8vw, 8.5rem); line-height: .92; }
-  html:lang(zh) .hero-h1 { font-size: clamp(2.5rem, 1.3rem + 5.2vw, 5.5rem); line-height: 1.25; }
-  html:lang(hi) .hero-h1 { font-size: clamp(2.5rem, 1.3rem + 5.2vw, 5.5rem); line-height: 1.25; }
-  .rotator { display: grid; justify-items: start; align-items: center; height: 1lh; }
+  .hero-h1 { container-type: inline-size; font-size: clamp(2.6rem, 1.1rem + 6.4vw, 5.5rem); line-height: 1.04; letter-spacing: -.045em; }
+  html:lang(zh) .hero-h1, html:lang(hi) .hero-h1 { font-size: clamp(2.3rem, 1.2rem + 4.6vw, 4.75rem); line-height: 1.3; letter-spacing: 0; }
+  .hero-dim { color: color-mix(in oklab, var(--fg) 58%, transparent); }
+  .rotator { display: grid; justify-items: center; align-items: center; height: 1lh; }
   .rotator-item {
     grid-area: 1 / 1; opacity: 0; white-space: nowrap; will-change: transform, opacity;
     font-size: min(1em, calc(100cqw / var(--w)));
@@ -97,12 +118,47 @@ const fit = lang === 'zh' ? Math.max(...phrases.map((p) => [...p].length)) * 1.0
   /* First paint: no entrance animation, the headline is just there. */
   .rotator:not(.is-running) .rotator-item.is-active { animation: none; }
   @keyframes rot-in {
-    from { opacity: 0; transform: translateY(.4em); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translateY(.45em) scale(.98); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
   }
   @keyframes rot-out {
-    from { opacity: 1; transform: none; }
-    to { opacity: 0; transform: translateY(-.4em); }
+    from { opacity: 1; transform: none; filter: blur(0); }
+    to { opacity: 0; transform: translateY(-.45em) scale(.98); filter: blur(6px); }
+  }
+
+  /* The app window on its stage. */
+  .hero-shot-view { perspective: 1800px; }
+  .hero-shot { position: relative; transform-origin: 50% 0; }
+  .hero-shot-glow {
+    position: absolute; inset: -9% -11% -16%; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(closest-side at 18% 50%, rgb(41 98 255 / .5), transparent),
+      radial-gradient(closest-side at 82% 46%, rgb(200 31 180 / .4), transparent),
+      radial-gradient(50% 42% at 50% 78%, rgb(122 60 240 / .55), transparent 78%);
+  }
+  :root:not(.dark) .hero-shot-glow { opacity: .55; }
+  /* Rim: a square conic gradient spins behind an opaque inner panel, so only a 1px ring of it shows (transform only). */
+  .hero-shot-frame { position: relative; overflow: hidden; padding: 1px; border-radius: 1.5rem; background: var(--hair); box-shadow: var(--shadow); }
+  .hero-shot-frame::before {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; margin: -75% 0 0 -75%;
+    background: conic-gradient(transparent 0 58%, var(--g1) 72%, var(--g2) 82%, var(--g3) 92%, transparent 100%);
+    animation: hero-rim 9s linear infinite;
+  }
+  @keyframes hero-rim { to { transform: rotate(1turn); } }
+  .hero-shot-inner {
+    position: relative; padding: .625rem; border-radius: calc(1.5rem - 1px);
+    background:
+      radial-gradient(70% 60% at 50% 0%, var(--glow-a), transparent 72%),
+      radial-gradient(50% 60% at 100% 100%, var(--glow-b), transparent 72%),
+      var(--surface);
+  }
+  @media (min-width: 640px) { .hero-shot-inner { padding: 1rem; } }
+  @media (max-width: 639px) { .hero-shot-frame { border-radius: 1.125rem; } .hero-shot-inner { border-radius: calc(1.125rem - 1px); } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .hero-shot { animation: hero-lean linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+      @keyframes hero-lean { from { transform: rotateX(16deg) scale(.93); } to { transform: none; } }
+    }
   }
 </style>
 

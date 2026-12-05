@@ -33,8 +33,8 @@ const warn = 'M12 9v4m0 4h.01M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 
 
 {
   pre && variant === 'block' && (
-    <aside class:list={['mx-auto flex max-w-2xl items-start gap-4 rounded-xl border border-[#f5a524]/40 bg-[color-mix(in_oklab,#f5a524_8%,color-mix(in_oklab,var(--bg)_58%,transparent))] p-5 text-left sm:p-6', className]} aria-label={t.preRelease.ariaLabel}>
-      <svg viewBox="0 0 24 24" class="mt-0.5 size-5 shrink-0 text-[#f5a524]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={warn} /></svg>
+    <aside class:list={['mx-auto flex max-w-2xl items-start gap-4 rounded-xl border border-warn/40 bg-[color-mix(in_oklab,var(--warn)_8%,color-mix(in_oklab,var(--bg)_58%,transparent))] p-5 text-left sm:p-6', className]} aria-label={t.preRelease.ariaLabel}>
+      <svg viewBox="0 0 24 24" class="mt-0.5 size-5 shrink-0 text-warn" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={warn} /></svg>
       <div>
         <p class="font-semibold">{block.title}</p>
         <p class="mt-1 text-sm text-fg/70">
@@ -48,8 +48,8 @@ const warn = 'M12 9v4m0 4h.01M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 
 {
   pre && variant === 'inline' && (
     <div class:list={['w-full [container-type:inline-size]', wrapClass]}>
-    <p class:list={['mx-auto flex w-fit max-w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#f5a524]/30 bg-[color-mix(in_oklab,#f5a524_8%,color-mix(in_oklab,var(--bg)_65%,transparent))] px-3 py-2.5 text-left text-fg/70 sm:gap-2 sm:px-4', className]} style={inlineFit}>
-      <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-[#f5a524]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={warn} /></svg>
+    <p class:list={['mx-auto flex w-fit max-w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-warn/30 bg-[color-mix(in_oklab,var(--warn)_8%,color-mix(in_oklab,var(--bg)_65%,transparent))] px-3 py-2.5 text-left text-fg/70 sm:gap-2 sm:px-4', className]} style={inlineFit}>
+      <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-warn" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={warn} /></svg>
       <span>
         <Fragment set:html={inlineBody} />
       </span>

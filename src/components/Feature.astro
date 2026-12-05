@@ -17,7 +17,7 @@ const parts = (text: string) => text.split(FACT).map((t, i) => ({ t, fact: i % 2
   when stacked: text first, media below; a flipped panel puts the media left). Reveal on enter: the panel rises, the
   screenshot scales in from the side and the text items follow in a stagger (global.css "Reveal on enter").
 */}
-<article id={f.slug} data-reveal="fade" class:list={['glass relative grid overflow-hidden', flip ? 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]' : 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]']}>
+<article id={f.slug} data-reveal="fade" class:list={[`hue-${((index - 1) % 6) + 1}`, 'glass relative grid overflow-hidden', flip ? 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]' : 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]']}>
   <div class:list={['flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:p-10', flip && 'lg:order-2']}>
     <div class="flex items-center justify-between gap-3" data-reveal="fade">
       <span class="card-index">{num}</span>
@@ -40,9 +40,9 @@ const parts = (text: string) => text.split(FACT).map((t, i) => ({ t, fact: i % 2
     }
     {f.link && (
       <p class="mt-8" data-reveal style={`--i:${3 + f.bullets.length}`}>
-        <a href={localePath(lang, f.link.href)} class="btn btn-primary">
+        <a href={localePath(lang, f.link.href)} class="btn btn-primary group">
           {f.link.label}
-          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          <svg viewBox="0 0 24 24" class="size-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </a>
       </p>
     )}

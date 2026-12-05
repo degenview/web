@@ -16,62 +16,89 @@ const links = [
   item('/tradingview-alternative/', t.nav.tradingviewAlternative),
   { href: DOCS_URL, label: t.nav.docs, current: false },
 ];
+const socials = [
+  { os: 'GitHub', href: REPO_URL },
+  { os: 'Reddit', href: REDDIT_URL },
+  { os: 'Discord', href: DISCORD_URL },
+  { os: 'X', href: X_URL },
+] as const;
 const download = item('/download/', t.nav.download);
 const support = item('/support/', t.nav.support);
 const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z';
 ---
 
-<header data-site-header class="sticky top-0 z-40 border-b border-[var(--hair)] bg-bg/90">
-  <div class="container-x flex h-16 items-center justify-between gap-4">
-    <a href={localePath(lang, '/')} class="flex items-center gap-2.5" aria-label={t.nav.homeAria}>
-      <Logo class="h-5 w-auto shrink-0" width="40" height="20" aria-hidden="true" />
-      <span class="font-display text-[1.7rem] font-extrabold leading-none tracking-[0.03em]">DegenView</span>
+<header data-site-header class="sticky top-0 z-40 pt-2.5 sm:pt-3">
+  <div class="site-bar container-x flex h-14 items-center justify-between gap-3 pl-4 pr-2 sm:pl-5">
+    <a href={localePath(lang, '/')} class="site-logo flex shrink-0 items-center gap-2.5" aria-label={t.nav.homeAria}>
+      <Logo class="site-logo-mark h-[1.15rem] w-auto shrink-0" width="40" height="20" aria-hidden="true" />
+      <span class="text-[1.15rem] font-bold leading-none tracking-[-0.035em]">DegenView</span>
     </a>
     <nav aria-label={t.nav.primary} class="hidden items-center gap-0.5 whitespace-nowrap text-sm font-medium lg:flex">
       {links.map((l) => (
-        <a class="rounded-lg px-1.5 py-2 text-fg/75 transition-colors hover:bg-fg/[0.06] hover:text-fg aria-[current=page]:bg-fg/[0.08] aria-[current=page]:text-fg xl:px-3.5" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
+        <a class="nav-link" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a class="inline-flex items-center gap-2 rounded-lg px-1.5 py-2 text-fg/75 transition-colors hover:bg-fg/[0.06] hover:text-fg xl:px-3.5" href={REPO_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="GitHub" class="size-4" /><span class="sr-only">GitHub {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-1.5 py-2 text-fg/75 transition-colors hover:bg-fg/[0.06] hover:text-fg xl:px-3.5" href={REDDIT_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="Reddit" class="size-4" /><span class="sr-only">Reddit {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-1.5 py-2 text-fg/75 transition-colors hover:bg-fg/[0.06] hover:text-fg xl:px-3.5" href={DISCORD_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="Discord" class="size-4" /><span class="sr-only">Discord {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-1.5 py-2 text-fg/75 transition-colors hover:bg-fg/[0.06] hover:text-fg xl:px-3.5" href={X_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="X" class="size-4" /><span class="sr-only">X {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-1.5 py-2 text-fg/75 transition-colors hover:bg-fg/[0.06] hover:text-fg aria-[current=page]:bg-fg/[0.08] aria-[current=page]:text-fg xl:px-3.5" href={support.href} aria-current={support.current ? 'page' : undefined}><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg><span class="sr-only">{support.label}</span></a>
+      {/* Community links only where the bar has room for them; below that they live in the footer. */}
+      <div class="hidden items-center xl:flex">
+        <span class="mx-1.5 h-5 w-px bg-[var(--hair)]" aria-hidden="true"></span>
+        {socials.map((s) => (
+          <a class="nav-link px-2!" href={s.href} target="_blank" rel="noopener noreferrer"><PlatformIcon os={s.os} class="size-4" /><span class="sr-only">{s.os} {t.opensInNewTab}</span></a>
+        ))}
+      </div>
       <LanguageSwitcher />
-      <a class="btn btn-primary ml-2 rounded-lg! px-4! py-2! text-sm" href={download.href} aria-current={download.current ? 'page' : undefined}>{download.label}</a>
+      {/* Support: the one coloured item in the bar, so it is found without looking for it. */}
+      <a class="btn btn-support ml-1 gap-1.5! px-3.5! py-2! text-sm" href={support.href} aria-current={support.current ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" class="heart size-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>
+        {support.label}
+      </a>
+      <a class="btn btn-primary ml-1.5 px-4! py-2! text-sm" href={download.href} aria-current={download.current ? 'page' : undefined}>{download.label}</a>
     </nav>
-    <button
-      type="button"
-      data-menu-button
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      aria-label={t.nav.openMenu}
-      data-label-open={t.nav.openMenu}
-      data-label-close={t.nav.closeMenu}
-      class="grid size-10 place-items-center rounded-lg text-fg/80 transition-colors hover:bg-fg/[0.06] hover:text-fg lg:hidden"
-    >
-      <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path data-icon-open d="M4 7h16M4 12h16M4 17h16" />
-        <path data-icon-close class="hidden" d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    </button>
+    <div class="flex items-center gap-1 lg:hidden">
+      {/* Phones and tablets: the heart stays in the bar next to the menu button. */}
+      <a class="btn btn-support size-10 p-0!" href={support.href} aria-label={t.nav.supportDegenView}>
+        <svg viewBox="0 0 24 24" class="heart size-[1.1rem]" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>
+      </a>
+      <button
+        type="button"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.nav.openMenu}
+        data-label-open={t.nav.openMenu}
+        data-label-close={t.nav.closeMenu}
+        class="grid size-10 place-items-center rounded-full text-fg/80 transition-colors hover:bg-fg/[0.06] hover:text-fg"
+      >
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path data-icon-open d="M4 7h16M4 12h16M4 17h16" />
+          <path data-icon-close class="hidden" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <nav id="mobile-menu" aria-label={t.nav.mobile} hidden class="absolute inset-x-0 top-full px-4 pt-2 lg:hidden">
     <div class="glass mx-auto flex max-h-[calc(100dvh-5rem)] max-w-xl flex-col gap-1 overflow-y-auto bg-bg! p-2 text-base font-medium shadow-2xl">
       {links.map((l) => (
-        <a class="rounded-lg px-3.5 py-3 text-fg/90 transition-colors hover:bg-fg/[0.06] hover:text-fg aria-[current=page]:bg-fg/[0.08]" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
+        <a class="rounded-xl px-3.5 py-3 text-fg/90 transition-colors hover:bg-fg/[0.06] hover:text-fg aria-[current=page]:bg-fg/[0.08]" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a class="inline-flex items-center gap-2 rounded-lg px-3.5 py-3 text-fg/90 transition-colors hover:bg-fg/[0.06] hover:text-fg" href={REPO_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="GitHub" class="size-5" />GitHub<span class="sr-only"> {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-3.5 py-3 text-fg/90 transition-colors hover:bg-fg/[0.06] hover:text-fg" href={REDDIT_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="Reddit" class="size-5" />Reddit<span class="sr-only"> {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-3.5 py-3 text-fg/90 transition-colors hover:bg-fg/[0.06] hover:text-fg" href={DISCORD_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="Discord" class="size-5" />Discord<span class="sr-only"> {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-3.5 py-3 text-fg/90 transition-colors hover:bg-fg/[0.06] hover:text-fg" href={X_URL} target="_blank" rel="noopener noreferrer"><PlatformIcon os="X" class="size-5" />X<span class="sr-only"> {t.opensInNewTab}</span></a>
-      <a class="inline-flex items-center gap-2 rounded-lg px-3.5 py-3 text-fg/90 transition-colors hover:bg-fg/[0.06] hover:text-fg aria-[current=page]:bg-fg/[0.08]" href={support.href} aria-current={support.current ? 'page' : undefined}><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>{support.label}</a>
+      <a class="inline-flex items-center gap-2.5 rounded-xl px-3.5 py-3 text-fg transition-colors hover:bg-fg/[0.06] aria-[current=page]:bg-fg/[0.08]" href={support.href} aria-current={support.current ? 'page' : undefined}><svg viewBox="0 0 24 24" class="heart size-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>{t.nav.supportDegenView}</a>
+      <div class="my-1 border-t border-[var(--hair)]"></div>
+      <div class="grid grid-cols-4 gap-1">
+        {socials.map((s) => (
+          <a class="inline-flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 text-xs text-fg/80 transition-colors hover:bg-fg/[0.06] hover:text-fg" href={s.href} target="_blank" rel="noopener noreferrer"><PlatformIcon os={s.os} class="size-5" />{s.os}<span class="sr-only"> {t.opensInNewTab}</span></a>
+        ))}
+      </div>
       <div class="my-1 border-t border-[var(--hair)]"></div>
       <LanguageSwitcher variant="list" />
-      <a class="btn btn-primary mx-1 mb-1 mt-1" href={download.href}>{download.label}</a>
+      <a class="btn btn-gradient mx-1 mb-1 mt-1" href={download.href}>{download.label}</a>
     </div>
   </nav>
 </header>
+
+<style is:global>
+  /* The mark picks up the brand gradient; the wordmark stays in the text colour. */
+  .site-logo-mark { color: var(--g1); filter: drop-shadow(0 0 10px color-mix(in oklab, var(--g2) 60%, transparent)); transition: color .3s; }
+  .site-logo:hover .site-logo-mark { color: var(--g3); }
+</style>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-site-header]');

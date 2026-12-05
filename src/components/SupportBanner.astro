@@ -1,0 +1,48 @@
+---
+// Support call-out for the home page and the download page: what keeps the app free and a button to /support/.
+// The copy is the support page's own hero, so it reads the same in every language.
+import { getLang, useT, localePath } from '../i18n';
+interface Props { class?: string }
+const { class: className = 'py-8 sm:py-12' } = Astro.props;
+const lang = getLang(Astro.url);
+const t = useT(lang);
+const s = t.support.hero;
+const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z';
+---
+
+<section aria-labelledby="support-cta-h" class={className}>
+  <div class="container-x">
+    <div class="support-banner hue-heart glass stage relative overflow-hidden" data-reveal>
+      <span class="glow-line support-line absolute inset-x-10 top-0" aria-hidden="true"></span>
+      <div class="grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:p-10">
+        <div class="flex flex-col gap-5 sm:flex-row sm:gap-6">
+          <span class="support-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="heart size-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={heart} /></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="kicker">{s.eyebrow}</p>
+            <h2 id="support-cta-h" class="display mt-3 text-4xl sm:text-5xl" set:html={s.title} />
+            <p class="mt-3 max-w-xl text-fg/75 sm:text-lg">{s.lead}</p>
+          </div>
+        </div>
+        <div class="flex">
+          <a href={localePath(lang, '/support/')} class="btn btn-heart group w-full px-6 py-3.5 text-base sm:w-auto">
+            <svg viewBox="0 0 24 24" class="heart size-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>
+            {t.common.nav.supportDegenView}
+            <svg viewBox="0 0 24 24" class="size-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .support-badge {
+    display: grid; place-items: center; flex: none; width: 3.75rem; height: 3.75rem; border-radius: 1.25rem;
+    border: 1px solid color-mix(in oklab, var(--heart) 45%, transparent);
+    background: radial-gradient(circle at 30% 20%, color-mix(in oklab, var(--heart) 34%, transparent), color-mix(in oklab, var(--heart) 10%, transparent));
+    box-shadow: inset 0 1px 0 var(--hl), 0 14px 40px -12px color-mix(in oklab, var(--heart) 75%, transparent);
+  }
+  .support-line { background: linear-gradient(90deg, transparent, var(--heart) 30%, var(--g3) 70%, transparent); box-shadow: 0 0 16px 0 color-mix(in oklab, var(--heart) 65%, transparent); }
+</style>

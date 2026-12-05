@@ -9,6 +9,7 @@ import CodeBlock from '../../components/CodeBlock.astro';
 import PreReleaseNote from '../../components/PreReleaseNote.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
+import SupportBanner from '../../components/SupportBanner.astro';
 import { getRelease } from '../../data/release';
 import { OS_NAMES, PLATFORMS, REPO_URL, RELEASES_URL, assetUrl, formatName, type Platform } from '../../data/platforms';
 import { SITE, fmt, getLang, localeMeta, localePath, useT } from '../../i18n';
@@ -76,6 +77,7 @@ const arrow = 'M12 4v12m0 0 5-5m-5 5-5-5M5 20h14';
 const archLabel = { arm64: 'ARM64', x64: 'x64' } as const;
 const osArchs = (os: string) => [...new Set(PLATFORMS.filter((p) => p.os === os).map((p) => archLabel[p.arch]))].join(' · ');
 const two = (n: number) => String(n).padStart(2, '0');
+const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z';
 ---
 
 <Base
@@ -89,10 +91,17 @@ const two = (n: number) => String(n).padStart(2, '0');
 
   <PageHero eyebrow={t.hero.eyebrow} title={t.hero.title} lead={t.hero.lead} align="left">
     <div class="mt-8 flex flex-col items-start gap-3">
-      <a href="#all" data-dl-primary class="btn btn-gradient gap-3 px-9 py-4 text-lg">
-        {OS_NAMES.map((os) => <span data-os-icon={os} hidden><PlatformIcon os={os} class="size-6" /></span>)}
-        <span data-dl-primary-label>{t.hero.choose}</span>
-      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#all" data-dl-primary class="btn btn-gradient gap-3 px-9 py-4 text-lg">
+          {OS_NAMES.map((os) => <span data-os-icon={os} hidden><PlatformIcon os={os} class="size-6" /></span>)}
+          <span data-dl-primary-label>{t.hero.choose}</span>
+        </a>
+        {/* Free to download, so the way to give something back sits right next to the button. */}
+        <a href={localePath(lang, '/support/')} class="btn btn-support px-6 py-4 text-base">
+          <svg viewBox="0 0 24 24" class="heart size-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>
+          {useT(lang).common.nav.supportDegenView}
+        </a>
+      </div>
       <p class="mono-label min-h-4" data-dl-primary-meta></p>
       <p class="text-sm text-muted" data-dl-note hidden></p>
       <a href="#all" class="inline-block py-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-text underline-offset-4 hover:underline">{t.hero.other}</a>
@@ -102,7 +111,7 @@ const two = (n: number) => String(n).padStart(2, '0');
       {tag && (
         <li class="tag gap-2">
           <span class="!text-fg" data-dl-version>{tag}</span>
-          {status && <span class:list={[statusKey === 'stable' ? 'text-up' : 'text-[#f5a524]']}>{status}</span>}
+          {status && <span class:list={[statusKey === 'stable' ? 'text-up' : 'text-warn']}>{status}</span>}
         </li>
       )}
       {published && <li class="tag" data-dl-static>{fmt(t.hero.released, { date: published })}</li>}
@@ -115,63 +124,66 @@ const two = (n: number) => String(n).padStart(2, '0');
     <div class="container-x">
       <SectionHead id="all-h" align="left" eyebrow={t.all.eyebrow} title={t.all.title} lead={t.all.lead} />
 
-      <ul class="mt-10 grid gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-3">
+      {/*
+        One panel, a group per OS: who it is for on the left, one line per architecture on the right with its files as
+        buttons. src/scripts/platform.ts marks the visitor's OS group and architecture ([data-selected]).
+      */}
+      <div class="dl-table glass mt-10 overflow-hidden sm:mt-12" data-reveal="fade">
         {
           OS_NAMES.map((os, n) => (
-            <li data-reveal style={`--i:${n}`} class="flex min-w-0">
-              <div data-dl-os-card={os} class="card os-card flex w-full min-w-0 flex-col p-5 sm:p-6">
-                <div class="flex items-center justify-between gap-3">
+            <section data-dl-os-card={os} aria-labelledby={`os-${n}`} class="os-group relative grid gap-x-12 gap-y-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:p-10">
+              <div class="min-w-0">
+                <div class="flex items-center gap-3">
                   <span class="card-index">{two(n + 1)}</span>
                   <span class="tag">{osArchs(os)}</span>
                 </div>
-                <div class="mt-5 flex items-center gap-3">
-                  <PlatformIcon os={os} class="size-8 shrink-0" />
-                  <h3 class="display text-3xl sm:text-4xl">{os}</h3>
-                </div>
-                <p class="mt-3 text-sm text-muted lg:min-h-10">{t.all.needs[os]}</p>
-                <div class="mt-4 space-y-2">
-                  {
-                    PLATFORMS.filter((p) => p.os === os).map((p) => (
-                      <div data-dl-arch data-platform={p.id} class="rounded-xl border border-transparent p-3 transition-colors data-[selected]:border-[var(--hair-hi)] data-[selected]:bg-[var(--tile)]">
-                        <div class="flex items-center justify-between gap-3">
-                          <p class="text-sm font-semibold">{t.all.archHints[p.id]}</p>
-                          <span data-dl-recommended hidden class="tag shrink-0 !text-accent-text">{t.all.recommended}</span>
-                        </div>
-                        <ul class="mt-3 space-y-2">
-                          {
-                            p.formats.map((f, i) => (
-                              <li>
-                                <a
-                                  href={assetUrl(tag, p, f)}
-                                  data-dl-file
-                                  data-platform={p.id}
-                                  data-suffix={f.suffix}
-                                  data-default={i === 0 ? '' : undefined}
-                                  data-meta={[p.short, f.ext && `.${f.ext}`, size(asset(p, i)?.size)].filter(Boolean).join(' · ')}
-                                  class="group flex items-center justify-between gap-4 rounded-lg border border-[var(--hair)] bg-[var(--tile)] px-4 py-3 transition-colors hover:border-[var(--hair-hi)]"
-                                >
-                                  <span class="min-w-0">
-                                    <span class="block font-medium">{formatName(useT(lang).common, f)}</span>
-                                    <span class="mono-label block normal-case tracking-normal">{f.ext ?`.${f.ext}` : ''}<span data-dl-static>{size(asset(p, i)?.size) ? `${f.ext ? ' · ' : ''}${size(asset(p, i)?.size)}` : ''}</span></span>
-                                  </span>
-                                  <svg viewBox="0 0 24 24" class="size-5 shrink-0 text-muted transition-transform group-hover:translate-y-0.5 group-hover:text-fg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
-                                </a>
-                              </li>
-                            ))
-                          }
-                        </ul>
-                      </div>
-                    ))
-                  }
-                </div>
+                <h3 id={`os-${n}`} class="display mt-4 flex items-center gap-3 text-4xl sm:text-5xl">
+                  <PlatformIcon os={os} class="os-mark size-8 shrink-0 sm:size-9" />{os}
+                </h3>
+                <p class="mt-3 max-w-sm text-sm text-muted">{t.all.needs[os]}</p>
               </div>
-            </li>
+              <ul class="min-w-0 divide-y divide-[var(--hair)]">
+                {
+                  PLATFORMS.filter((p) => p.os === os).map((p) => (
+                    <li data-dl-arch data-platform={p.id} class="arch flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                      <p class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 font-semibold">
+                        <span>{t.all.archHints[p.id]}</span>
+                        <span data-dl-recommended hidden class="tag !text-accent-text">{t.all.recommended}</span>
+                      </p>
+                      <ul class="flex shrink-0 flex-wrap gap-2">
+                        {
+                          p.formats.map((f, i) => (
+                            <li class="min-w-0 flex-1 sm:flex-none">
+                              <a
+                                href={assetUrl(tag, p, f)}
+                                data-dl-file
+                                data-platform={p.id}
+                                data-suffix={f.suffix}
+                                data-default={i === 0 ? '' : undefined}
+                                data-meta={[p.short, f.ext && `.${f.ext}`, size(asset(p, i)?.size)].filter(Boolean).join(' · ')}
+                                class="file group"
+                              >
+                                <svg viewBox="0 0 24 24" class="size-[1.125rem] shrink-0 opacity-70 transition group-hover:translate-y-0.5 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
+                                <span class="font-semibold">{formatName(useT(lang).common, f)}</span>
+                                <span class="file-meta" data-dl-static>{size(asset(p, i)?.size)}</span>
+                              </a>
+                            </li>
+                          ))
+                        }
+                      </ul>
+                    </li>
+                  ))
+                }
+              </ul>
+            </section>
           ))
         }
-      </ul>
+      </div>
       <p class="mt-6 text-sm text-muted" data-reveal="fade" set:html={fmt(t.all.older, { url: RELEASES_URL })} />
     </div>
   </section>
+
+  <SupportBanner class="pb-4 sm:pb-6" />
 
   <!-- Install -->
   <section id="install" aria-labelledby="install-h" class="py-16 sm:py-24">
@@ -183,7 +195,7 @@ const two = (n: number) => String(n).padStart(2, '0');
           <h3 class="os-title display flex items-center gap-3 text-3xl sm:text-4xl"><PlatformIcon os="macOS" class="size-7 shrink-0" />macOS</h3>
           <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
             <ol class="grid content-start gap-6">
-              {t.install.macos.steps.map((step, i) => <li class="grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4" set:html={`<span class="big-num text-[3.5rem]!" aria-hidden="true">${two(i + 1)}</span><span class="min-w-0 pt-1 text-muted">${step}</span>`} />)}
+              {t.install.macos.steps.map((step, i) => <li class="grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4" set:html={`<span class="big-num text-[2.75rem]!" aria-hidden="true">${two(i + 1)}</span><span class="min-w-0 pt-1 text-muted">${step}</span>`} />)}
             </ol>
             <div class="min-w-0">
               <p class="mono-label">{t.install.macos.brewTitle}</p>
@@ -196,7 +208,7 @@ const two = (n: number) => String(n).padStart(2, '0');
         <div data-dl-os-card="Windows" class="os-row min-w-0 py-8 sm:py-10">
           <h3 class="os-title display flex items-center gap-3 text-3xl sm:text-4xl"><PlatformIcon os="Windows" class="size-7 shrink-0" />Windows</h3>
           <ol class="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-x-12">
-            {t.install.windows.steps.map((step, i) => <li class="grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4" set:html={`<span class="big-num text-[3.5rem]!" aria-hidden="true">${two(i + 1)}</span><span class="min-w-0 pt-1 text-muted">${step}</span>`} />)}
+            {t.install.windows.steps.map((step, i) => <li class="grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4" set:html={`<span class="big-num text-[2.75rem]!" aria-hidden="true">${two(i + 1)}</span><span class="min-w-0 pt-1 text-muted">${step}</span>`} />)}
           </ol>
         </div>
 
@@ -285,7 +297,7 @@ const two = (n: number) => String(n).padStart(2, '0');
             <div class="glass flex min-w-0 flex-col p-6 sm:p-8 lg:p-10" data-reveal>
               <div class="flex items-center justify-between gap-3">
                 <span class="card-index">01</span>
-                {status && <span class:list={['tag', statusKey === 'stable' ? '!text-up' : '!text-[#f5a524]']}>{status}</span>}
+                {status && <span class:list={['tag', statusKey === 'stable' ? '!text-up' : '!text-warn']}>{status}</span>}
               </div>
               <h3 class="display mt-6 text-3xl sm:text-4xl">{t.release.thisRelease.title}</h3>
               <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -344,8 +356,31 @@ const two = (n: number) => String(n).padStart(2, '0');
   </script>
 
   <style>
-    /* The visitor's own OS gets an accent outline (set by src/scripts/platform.ts). Plain CSS: .card/.glass paint their own border. */
-    .os-card[data-selected] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 50px -30px var(--accent); }
+    /* Download table. The visitor's own OS group (set by src/scripts/platform.ts) gets an accent rail and a lit side. */
+    .os-group + .os-group { border-top: 1px solid var(--hair); }
+    .os-group::before {
+      content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; opacity: 0; transition: opacity .3s;
+      background: linear-gradient(var(--accent), var(--purple)); box-shadow: 0 0 18px 1px color-mix(in oklab, var(--accent) 70%, transparent);
+    }
+    .os-group[data-selected] { background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 11%, transparent), transparent 62%); }
+    .os-group[data-selected]::before { opacity: 1; }
+    .os-group[data-selected] .os-mark { color: var(--accent-text); }
+
+    /* A file: outlined button; the default file of the visitor's own architecture is the filled one. */
+    .file {
+      display: flex; align-items: center; gap: .625rem; min-height: 2.875rem; padding: .625rem 1.15rem; white-space: nowrap;
+      border: 1px solid var(--hair); border-radius: 9999px; background: var(--tile); box-shadow: inset 0 1px 0 var(--hl);
+      transition: border-color .2s, background-color .2s, color .2s, transform .2s, box-shadow .2s;
+    }
+    .file:hover { border-color: var(--hair-hi); transform: translateY(-1px); box-shadow: 0 10px 28px -16px var(--accent); }
+    .file-meta { margin-inline-start: auto; padding-inline-start: .25rem; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .file-meta:empty, .file-meta[hidden] { display: none; }
+    .arch[data-selected] .file[data-default] {
+      border-color: transparent; color: var(--inverse-ink);
+      background: linear-gradient(180deg, var(--inverse), color-mix(in oklab, var(--inverse) 88%, var(--bg)));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 12px 30px -16px color-mix(in oklab, var(--inverse) 60%, transparent);
+    }
+    .arch[data-selected] .file[data-default] .file-meta { color: inherit; opacity: .65; }
     .os-row[data-selected] .os-title { color: var(--accent-text); }
   </style>
 </Base>

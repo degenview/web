@@ -19,18 +19,18 @@ const notes = extras.filter((e) => e.note).map((e) => e.note as string);
     <ul class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
       {
         extras.map((e, i) => (
-          <li data-reveal style={`--i:${i % 4}`} class="flex">
+          <li data-reveal style={`--i:${i % 4}`} class:list={['flex', `hue-${(i % 6) + 1}`]}>
             <div class="card card-hover flex w-full flex-col overflow-hidden">
               <div class="flex items-center justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
                 <span class="card-index">{String(i + 1).padStart(2, '0')}</span>
                 <span class="tag">{e.tag}</span>
               </div>
               <div class="relative mt-4 aspect-[16/10] border-y border-[var(--hair)] bg-bg/50">
-                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--glow-a),transparent_70%)]"></div>
+                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,color-mix(in_oklab,var(--f)_26%,transparent),transparent_70%)]"></div>
                 <svg viewBox="0 0 320 200" class="absolute inset-0 size-full" role="img" aria-label={fmt(t.illustrationAria, { title: e.title.replace(/\*$/, '') })} set:html={art[e.slug]} />
               </div>
               <div class="p-5 sm:p-6">
-                <h3 class="display text-2xl sm:text-[1.7rem]">{e.title}</h3>
+                <h3 class="display text-2xl">{e.title}</h3>
                 <p class="mt-3 text-sm text-fg/70 sm:text-base">{e.text}</p>
               </div>
             </div>

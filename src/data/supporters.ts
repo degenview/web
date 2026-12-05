@@ -114,12 +114,25 @@ async function fetchSupporters(token: string): Promise<Supporter[]> {
     .map(([, { name, photo, amount, currency }]) => ({ name, photo, amount, currency }));
 }
 
+/**
+ * `astro dev` without a token: placeholder rows, so the section can be seen and styled locally.
+ * Never part of a build: there the list comes from the API or is left out.
+ */
+const DEV_SAMPLE: Supporter[] = [
+  { name: 'Sample supporter', amount: 25, currency: 'USD' },
+  { name: 'Local preview', amount: 10, currency: 'EUR' },
+  { amount: 5, currency: 'USD' },
+  { name: 'Placeholder name', amount: 15, currency: 'USD' },
+  { name: 'Dev only', amount: 5, currency: 'GBP' },
+  { amount: 50, currency: 'USD' },
+];
+
 let supporters: Promise<Supporter[]> | undefined;
 
 /** Share one build-time snapshot across all support page locales. */
 export function getSupporters(): Promise<Supporter[]> {
   const token = process.env.BUY_ME_A_COFFEE_API_TOKEN?.trim();
-  if (!token) return Promise.resolve([]);
+  if (!token) return Promise.resolve(import.meta.env.DEV ? DEV_SAMPLE : []);
 
   supporters ??= fetchSupporters(token).catch(() => {
     console.warn('[supporters] Could not fetch Buy Me a Coffee supporters. The supporter list will be omitted.');

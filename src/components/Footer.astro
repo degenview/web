@@ -3,6 +3,7 @@ import { DISCORD_URL, DOCS_URL, REDDIT_URL, REPO_URL, X_URL, YOUTUBE_URL } from 
 import ThemeToggle from './ThemeToggle.astro';
 import CoffeeButton from './CoffeeButton.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from '../assets/brand/logo.svg';
 import { getRelease } from '../data/release';
 import { fmt, getLang, useT, localePath } from '../i18n';
 const lang = getLang(Astro.url);
@@ -22,7 +23,7 @@ const year = new Date().getFullYear();
     <div class="glass p-6 sm:p-8 lg:p-10">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
         <div class="max-w-md space-y-3">
-          <p class="font-display text-3xl font-extrabold uppercase leading-none tracking-[0.03em] text-fg">DegenView</p>
+          <p class="flex items-center gap-2.5 text-2xl font-bold leading-none tracking-[-0.035em] text-fg"><Logo class="site-logo-mark h-5 w-auto shrink-0" width="40" height="20" aria-hidden="true" />DegenView</p>
           <p>{fmt(t.footer.tagline, { year })}</p>
           <p class="text-xs leading-relaxed text-muted/80">{t.footer.trademark}</p>
         </div>
@@ -57,7 +58,22 @@ const year = new Date().getFullYear();
           <CoffeeButton />
         </div>
       </div>
+      {/* Oversized wordmark that sinks into the bottom edge of the panel. Decorative. */}
+      <div class="footer-mark -mx-6 -mb-6 mt-8 overflow-hidden rounded-b-[inherit] sm:-mx-8 sm:-mb-8 lg:-mx-10 lg:-mb-10" aria-hidden="true">
+        <p>DegenView</p>
+      </div>
     </div>
   </div>
 </footer>
 <script is:inline type="application/json" id="dv-i18n" set:html={dlStrings}></script>
+
+<style>
+  .footer-mark { container-type: inline-size; user-select: none; }
+  .footer-mark p {
+    margin-bottom: -.17em; text-align: center; white-space: nowrap;
+    font-family: var(--font-display); font-weight: 800; letter-spacing: -.055em;
+    font-size: 19.5cqw; line-height: .8;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--g2) 34%, transparent), color-mix(in oklab, var(--g1) 6%, transparent) 88%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+</style>
