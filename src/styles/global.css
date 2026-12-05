@@ -35,10 +35,9 @@
  *   .stage           Lit backdrop (coloured glows + faint grid) for media/CTA areas. Combine with .glass or use inside a panel.
  *   .glow-line       1px gradient line (hr-like), fades out at both ends. Put it on top of a panel or between blocks.
  *   .beam            A point of light travelling round the rim of a call-to-action `.glass`.
- *   .scrim           Soft wash of the page colour behind a heading block that sits directly on the candle canvas, so the
- *                    copy never fights the candles. `.scrim-wide` is the variant for left-aligned, full-width blocks.
- *                    `.hero-scrim` is a <span> inside a `.scrim` page hero: stronger, shaped to the text column.
- *   .aurora          Fixed, slowly drifting colour fields behind the candle canvas (one per page, in Base.astro).
+ *   .halo            For a block of text that sits directly on the candle canvas (heroes, section headings): a soft
+ *                    halo of the page colour around the letters keeps it readable. No panel, no wash.
+ *   .aurora          Fixed colour fields behind the candle canvas (one per page, in Base.astro).
  * Lists
  *   .rows / .row     "Reasons" panel: one bordered panel, each .row = claim left + text right, hairline dividers, stacks on
  *                    mobile. Children: `.row-claim` (headline claim; may start with a .card-index) and `.row-text`.
@@ -70,7 +69,7 @@
   --inverse-hover: #262a38;
   --purple: #b600d6;
   --up: #06997f;
-  --down: #ec2f4b;
+  --down: #e8323f;
   --warn: #b86e00; /* caution: pre-release notes, plan limits */
   --coffee: #a87f00; /* Buy Me a Coffee yellow, darkened to read on white */
   --heart: #e0245e; /* support / donate accents */
@@ -95,12 +94,18 @@
   --hair: rgb(10 12 20 / 0.11);
   --hair-hi: rgb(41 98 255 / 0.5);
   --hl: rgb(255 255 255 / 0.9);
-  --rim-a: rgb(255 255 255 / 0.95); /* panel rim: lit corner ... */
-  --rim-b: rgb(10 12 20 / 0.08); /* ... flat middle ... */
-  --rim-c: rgb(122 60 240 / 0.3); /* ... tinted far corner */
+  --rim-a: rgb(255 255 255 / 0.9); /* panel rim: light on the top and left edge ... */
+  --rim-b: rgb(10 12 20 / 0.09); /* ... a hairline all round ... */
+  --rim-c: rgb(122 60 240 / 0.16); /* ... a tint on the bottom and right edge */
   --shadow: 0 30px 70px -40px rgb(30 40 90 / 0.35);
   --city-alpha: 0.4; /* candle-city canvas opacity, applied inside the WebGL blend (src/scripts/candle-city.ts) */
-  --aurora-alpha: 0.55;
+  /* Aurora fields (see .aurora): core and halo of the blue, violet and teal light. */
+  --aurora-1: rgb(41 98 255 / 0.19);
+  --aurora-1b: rgb(41 98 255 / 0.055);
+  --aurora-2: rgb(168 70 255 / 0.155);
+  --aurora-2b: rgb(200 31 180 / 0.045);
+  --aurora-3: rgb(31 214 168 / 0.09);
+  --aurora-3b: rgb(41 98 255 / 0.033);
 }
 :root.dark {
   color-scheme: dark;
@@ -118,7 +123,7 @@
   --inverse-hover: #dfe3ee;
   --purple: #d500f9;
   --up: #1fd6a8;
-  --down: #ff5470;
+  --down: #ff4651;
   --warn: #f5a524;
   --coffee: #ffdd00;
   --heart: #ff5c8a;
@@ -141,12 +146,17 @@
   --hair: rgb(255 255 255 / 0.09);
   --hair-hi: rgb(127 176 255 / 0.55);
   --hl: rgb(255 255 255 / 0.1);
-  --rim-a: rgb(255 255 255 / 0.26);
-  --rim-b: rgb(255 255 255 / 0.06);
-  --rim-c: rgb(165 131 255 / 0.34);
+  --rim-a: rgb(255 255 255 / 0.1);
+  --rim-b: rgb(255 255 255 / 0.07);
+  --rim-c: rgb(165 131 255 / 0.2);
   --shadow: 0 40px 90px -50px rgb(0 0 0 / 0.85);
   --city-alpha: 0.62;
-  --aurora-alpha: 1;
+  --aurora-1: rgb(41 98 255 / 0.34);
+  --aurora-1b: rgb(41 98 255 / 0.1);
+  --aurora-2: rgb(168 70 255 / 0.28);
+  --aurora-2b: rgb(200 31 180 / 0.08);
+  --aurora-3: rgb(31 214 168 / 0.16);
+  --aurora-3b: rgb(41 98 255 / 0.06);
 }
 :root {
   --grad: linear-gradient(100deg, var(--g1) 5%, var(--g2) 50%, var(--g3) 95%);
@@ -197,7 +207,7 @@ body {
   overflow-x: clip;
 }
 
-/* Scrims and glows are wider than the gutters. Clipping them here (not only on body, whose overflow is handed to the
+/* Glows and stage lights are wider than the gutters. Clipping them here (not only on body, whose overflow is handed to the
    viewport) keeps them out of the page's scrollable width; `clip` makes no scroll container, so sticky still works. */
 main { overflow-x: clip; }
 
@@ -385,23 +395,16 @@ html:lang(zh) :is(.kicker, .mono-label, .tag, .card-index) { letter-spacing: .02
  * Big panels are `.glass` with `p-6 sm:p-8 lg:p-10`, cards inside or beside them are `.card` with `p-5 sm:p-6`.
  * They sit over the candle-city canvas, which repaints every frame. A `backdrop-filter` there would make the compositor
  * re-blur every visible panel every frame (the main scroll cost), so the "glass" is a plain, mostly opaque tint.
- * The rim is a gradient ring on ::after (lit top-left corner, tinted bottom-right), painted once.
+ * The rim is three inset shadows (a hairline all round, light on the top and left edge, a tint on the bottom and
+ * right one): no pseudo-element and no mask, so a panel costs nothing beyond its own fill.
  */
 @layer components { .glass, .card { position: relative; } }
 .glass {
-  background-color: var(--panel); background-clip: padding-box;
-  border: 1px solid transparent;
+  background-color: var(--panel);
+  border: 0;
   border-radius: 1.5rem;
-  box-shadow: var(--shadow);
+  box-shadow: inset 0 0 0 1px var(--rim-b), inset 1px 1px 0 0 var(--rim-a), inset -1px -1px 0 0 var(--rim-c), var(--shadow);
 }
-.glass::after {
-  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: linear-gradient(140deg, var(--rim-a), var(--rim-b) 26%, var(--rim-b) 68%, var(--rim-c));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-/* A clipping panel would cut a rim that sits on its border: pull it inside. */
-.glass.overflow-hidden::after { inset: 0; }
 /* Lit from above: a faint sheen that dies out a little way down (.stage panels have their own light). */
 .glass:not(.stage) { background-image: linear-gradient(180deg, color-mix(in oklab, var(--fg) 4.5%, transparent), transparent 11rem); }
 :root:not(.dark) .glass:not(.stage) { background-image: none; }
@@ -430,53 +433,23 @@ html:lang(zh) :is(.kicker, .mono-label, .tag, .card-index) { letter-spacing: .02
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
 }
 
-/* Centered section heading block with no panel: a soft radial darkening behind the text keeps it legible over the candles, without a visible box. */
-.scrim { position: relative; isolation: isolate; }
-.scrim::before {
-  content: ''; position: absolute; inset: -2rem -1rem; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--bg) 84%, transparent) 45%, transparent);
-}
-@media (min-width: 640px) { .scrim::before { inset: -3rem -4rem; } }
-/* A hero brings its own wash (.hero-scrim below): one layer, not two. */
-.scrim:has(> .hero-scrim)::before { content: none; }
 /*
- * Left-aligned blocks that span the container (SectionHead align="left"): the text starts at the left edge and the lead
- * ends at the right one, exactly where an ellipse has faded out. So this one is a band that holds its strength edge to
- * edge and only feathers at the rim (two masks, intersected).
+ * Text that sits directly on the candle canvas (page heroes, section headings, labels): put `.halo` on the block. There
+ * is no panel or wash behind it. Each letter gets a soft halo of the page colour instead (stacked text shadows), so the
+ * darkening follows the shape of the words and stops just beyond them, and the candles run right up to the text.
+ * Headlines get a wider, softer one. Painted once with the text, no filters.
  */
-.scrim-wide::before {
-  inset: -2rem -1.25rem;
-  background: color-mix(in oklab, var(--bg) 76%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+.halo {
+  --halo: color-mix(in oklab, var(--bg) 92%, transparent);
+  --halo-far: color-mix(in oklab, var(--bg) 62%, transparent);
+  text-shadow: 0 0 5px var(--bg), 0 0 12px var(--halo), 0 0 26px var(--halo), 0 0 52px var(--halo-far);
 }
-@media (min-width: 640px) { .scrim-wide::before { inset: -2.5rem -3rem; } }
+.halo :is(h1, h2) { text-shadow: 0 0 22px var(--halo), 0 0 64px var(--halo-far); }
 /*
- * Page heroes (Hero, PageHero): readability wash behind the text column (headline, lead, buttons) so the neon candles
- * stay vivid around it but never fight the copy. A static radial of the page colour that fades out well inside its box
- * and at the top edge. Painted once, no filters. A <span> at z-index -1 inside `.scrim`, which isolates it from the
- * canvas. Centered by default; `.hero-scrim-left` anchors it on a left-aligned column.
+ * Not on gradient text (a text shadow is painted over a clipped background and would dull the gradient), and not
+ * inside anything that brings a surface of its own.
  */
-.hero-scrim {
-  position: absolute; z-index: -1; pointer-events: none;
-  inset: -5rem -4rem -4rem;
-  background: radial-gradient(ellipse 62% 64% at 50% 50%,
-    color-mix(in oklab, var(--bg) 88%, transparent) 0%,
-    color-mix(in oklab, var(--bg) 76%, transparent) 48%,
-    color-mix(in oklab, var(--bg) 30%, transparent) 76%,
-    transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%);
-  mask-image: linear-gradient(to bottom, transparent, #000 14%);
-}
-.hero-scrim-left {
-  inset: -5rem auto -4rem -3rem; width: min(calc(100% + 6rem), 60rem);
-  background: radial-gradient(ellipse 72% 70% at 32% 52%,
-    color-mix(in oklab, var(--bg) 88%, transparent) 0%,
-    color-mix(in oklab, var(--bg) 76%, transparent) 46%,
-    color-mix(in oklab, var(--bg) 30%, transparent) 74%,
-    transparent 100%);
-}
+.halo :is(.gradient-text, .btn, .tag, .fact-key, .dl-os, .dl-panel, .hero-pill, .card, .glass, aside, input, [data-dl-note], [class*='border-warn']) { text-shadow: none; }
 
 .card {
   background-color: var(--card);
@@ -519,35 +492,35 @@ html:lang(zh) :is(.kicker, .mono-label, .tag, .card-index) { letter-spacing: .02
 }
 
 /*
- * `.beam`: a point of light that travels round the border of a call-to-action panel. Add it to a `.glass`; it takes
- * over the panel's rim (::after) and keeps the static rim underneath. The angle is a registered property so it can be
- * animated; browsers without @property show a still highlight.
+ * `.beam`: a point of light that travels round the border of a call-to-action panel. Add it to a `.glass`. The angle
+ * is a registered property so it can be animated; browsers without @property show a still highlight. Animating it
+ * repaints the ring on every frame, so it only runs while the panel is on screen (`.is-live`, src/scripts/live.ts).
  */
 @property --beam { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .glass.beam::after {
-  background:
-    conic-gradient(from var(--beam), transparent 0 70%, var(--g1) 82%, var(--g2) 90%, var(--g3) 96%, transparent 100%),
-    linear-gradient(140deg, var(--rim-a), var(--rim-b) 26%, var(--rim-b) 68%, var(--rim-c));
-  animation: beam 7s linear infinite;
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--beam), transparent 0 70%, var(--g1) 82%, var(--g2) 90%, var(--g3) 96%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam 7s linear infinite paused;
 }
+.glass.beam.is-live::after { animation-play-state: running; }
 @keyframes beam { to { --beam: 360deg; } }
 
-/* ---------- Site header (src/components/Header.astro): a floating frosted pill ---------- */
+/* ---------- Site header (src/components/Header.astro) and section nav: floating pills ---------- */
 
 /*
- * The one place with a backdrop-filter: the bar is 56px tall, so re-blurring it over the candle canvas every frame is
- * cheap, unlike the page's big panels (see "Surfaces").
+ * No backdrop-filter, not even on these two small bars. The candle canvas under them changes on every frame, and a
+ * backdrop blur makes the browser render everything behind the bar into a buffer and blur it again each time. In
+ * Firefox that alone halved the frame rate of the whole page. A mostly opaque tint reads the same at this size.
  */
-.site-bar {
+.site-bar, .section-bar {
   position: relative;
   border: 1px solid var(--hair); border-radius: 9999px;
-  background-color: color-mix(in oklab, var(--bg) 64%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7);
+  background-color: color-mix(in oklab, color-mix(in oklab, var(--bg) 94%, var(--fg)) 90%, transparent);
   box-shadow: inset 0 1px 0 var(--hl), 0 18px 44px -22px rgb(0 0 0 / .85);
-  transition: background-color .3s, box-shadow .3s;
 }
-:root:not(.dark) .site-bar { box-shadow: inset 0 1px 0 var(--hl), 0 14px 36px -22px rgb(30 40 90 / .4); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-bar { background-color: color-mix(in oklab, var(--bg) 94%, transparent); } }
+:root:not(.dark) :is(.site-bar, .section-bar) { box-shadow: inset 0 1px 0 var(--hl), 0 14px 36px -22px rgb(30 40 90 / .4); }
 /* Header links: a pill that fades in under the label. */
 .nav-link {
   display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px; padding: .5rem .7rem;
@@ -588,30 +561,19 @@ html:lang(zh) .row-claim { letter-spacing: 0; line-height: 1.3; }
 /* ---------- Page backdrop: aurora, hero grid, candle canvas ---------- */
 
 /*
- * Aurora: three big colour fields fixed behind everything (and behind the candle canvas, which is transparent). Each is a
- * plain radial gradient on its own layer that drifts with a transform, so the compositor moves cached textures and
- * nothing repaints. One <div class="aurora"> with three <i> children, in Base.astro.
+ * Aurora: three big colour fields (blue top left, violet top right, teal from below) fixed behind everything, also
+ * behind the candle canvas, which is transparent. One element, painted once, and opaque (the page colour is its last
+ * background layer): the candle canvas above it changes every frame, so every frame this layer is drawn again under
+ * it, and an opaque layer is a plain copy where translucent, moving ones were full-screen blends.
  */
-.aurora { position: fixed; inset: 0; z-index: -20; overflow: hidden; pointer-events: none; opacity: var(--aurora-alpha); }
-.aurora i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
-.aurora i:nth-child(1) {
-  left: -22vmax; top: -34vmax; width: 78vmax; height: 78vmax;
-  background: radial-gradient(closest-side, rgb(41 98 255 / .34), rgb(41 98 255 / .1) 55%, transparent);
-  animation: aurora-a 38s ease-in-out infinite alternate;
+.aurora {
+  position: fixed; inset: 0 0 auto; z-index: -20; height: 100vh; height: 100lvh; pointer-events: none;
+  background:
+    radial-gradient(circle 41vmax at 23vmax 9vmax, var(--aurora-1), var(--aurora-1b) 55%, transparent),
+    radial-gradient(circle 35vmax at calc(100% - 17vmax) 20vmax, var(--aurora-2), var(--aurora-2b) 55%, transparent),
+    radial-gradient(circle 45vmax at 55vmax calc(100% - 2vmax), var(--aurora-3), var(--aurora-3b) 55%, transparent),
+    var(--bg);
 }
-.aurora i:nth-child(2) {
-  right: -26vmax; top: -22vmax; width: 72vmax; height: 72vmax;
-  background: radial-gradient(closest-side, rgb(168 70 255 / .28), rgb(200 31 180 / .08) 55%, transparent);
-  animation: aurora-b 46s ease-in-out infinite alternate;
-}
-.aurora i:nth-child(3) {
-  left: 18vmax; bottom: -46vmax; width: 84vmax; height: 84vmax;
-  background: radial-gradient(closest-side, rgb(31 214 168 / .16), rgb(41 98 255 / .06) 55%, transparent);
-  animation: aurora-c 54s ease-in-out infinite alternate;
-}
-@keyframes aurora-a { to { transform: translate3d(16vmax, 10vmax, 0) scale(1.15); } }
-@keyframes aurora-b { to { transform: translate3d(-18vmax, 14vmax, 0) scale(.9); } }
-@keyframes aurora-c { to { transform: translate3d(-12vmax, -16vmax, 0) scale(1.2); } }
 
 /* Hero backdrop: a spotlight from above and a 56px grid that fades out down the first screen. */
 .hero-bg {

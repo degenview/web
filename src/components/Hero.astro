@@ -32,8 +32,7 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
   <div class="hero-bg" aria-hidden="true"></div>
 
   <div class="container-x relative z-10">
-    <div class="scrim mx-auto max-w-5xl text-center">
-      <span class="hero-scrim" aria-hidden="true"></span>
+    <div class="halo relative mx-auto max-w-5xl text-center">
       <p class="flex justify-center" data-reveal="fade">
         <a href={localePath(lang, '/tradingview-alternative/')} class="hero-pill group">
           <span class="hero-pill-badge">{h.eyebrow}</span>
@@ -49,7 +48,7 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
         </span>
         <span class="hero-dim">{h.headlineMiddle}</span> {h.headlineEmphasis}
       </h1>
-      <p class="mx-auto mt-7 max-w-2xl text-balance text-lg text-muted sm:text-xl" data-reveal style="--i:2">
+      <p class="mx-auto mt-7 max-w-2xl text-balance text-lg text-fg/85 sm:text-xl" data-reveal style="--i:2">
         {h.lead}
       </p>
       <div class="mt-9 flex flex-col items-center gap-4" data-reveal style="--i:3">
@@ -109,22 +108,18 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
   html:lang(zh) .hero-h1, html:lang(hi) .hero-h1 { font-size: clamp(2.3rem, 1.2rem + 4.6vw, 4.75rem); line-height: 1.3; letter-spacing: 0; }
   .hero-dim { color: color-mix(in oklab, var(--fg) 58%, transparent); }
   .rotator { display: grid; justify-items: center; align-items: center; height: 1lh; }
+  /*
+   * The phrases swap with plain transitions on opacity and transform: waiting below, in place, gone upwards. Nothing
+   * is animating between two swaps, and there is no filter and no will-change: six stacked layers of large gradient
+   * text with a blur on them were the second biggest cost of the page in Firefox.
+   */
   .rotator-item {
-    grid-area: 1 / 1; opacity: 0; white-space: nowrap; will-change: transform, opacity;
+    grid-area: 1 / 1; opacity: 0; white-space: nowrap; transform: translateY(.45em);
     font-size: min(1em, calc(100cqw / var(--w)));
   }
-  .rotator-item.is-active { opacity: 1; animation: rot-in .7s cubic-bezier(.2, .8, .2, 1) both; }
-  .rotator-item.is-leaving { animation: rot-out .5s cubic-bezier(.5, 0, 1, .6) both; }
-  /* First paint: no entrance animation, the headline is just there. */
-  .rotator:not(.is-running) .rotator-item.is-active { animation: none; }
-  @keyframes rot-in {
-    from { opacity: 0; transform: translateY(.45em) scale(.98); filter: blur(6px); }
-    to { opacity: 1; transform: none; filter: blur(0); }
-  }
-  @keyframes rot-out {
-    from { opacity: 1; transform: none; filter: blur(0); }
-    to { opacity: 0; transform: translateY(-.45em) scale(.98); filter: blur(6px); }
-  }
+  .rotator.is-running .rotator-item { transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .rotator-item.is-active { opacity: 1; transform: none; }
+  .rotator-item.is-leaving { transform: translateY(-.45em); }
 
   /* The app window on its stage. */
   .hero-shot-view { perspective: 1800px; }
@@ -142,8 +137,9 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
   .hero-shot-frame::before {
     content: ''; position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; margin: -75% 0 0 -75%;
     background: conic-gradient(transparent 0 58%, var(--g1) 72%, var(--g2) 82%, var(--g3) 92%, transparent 100%);
-    animation: hero-rim 9s linear infinite;
+    animation: hero-rim 9s linear infinite paused; /* runs while the frame is on screen: .is-live, src/scripts/live.ts */
   }
+  .hero-shot-frame.is-live::before { animation-play-state: running; }
   @keyframes hero-rim { to { transform: rotate(1turn); } }
   .hero-shot-inner {
     position: relative; padding: .625rem; border-radius: calc(1.5rem - 1px);
@@ -175,7 +171,7 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
       prev.classList.remove('is-active');
       prev.classList.add('is-leaving');
       items[i].classList.add('is-active');
-      setTimeout(() => prev.classList.remove('is-leaving'), 500);
+      setTimeout(() => prev.classList.remove('is-leaving'), 700); // after its transition: it drops back below, unseen
     }, 2800);
   }
 </script>
