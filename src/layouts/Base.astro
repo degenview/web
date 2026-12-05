@@ -84,7 +84,7 @@ const revealInline = `try{var d=document.documentElement;if('IntersectionObserve
   </head>
   <body class="min-h-screen antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white">{t.common.skipToContent}</a>
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="aurora" aria-hidden="true"></div>
     <canvas class="candle-city" aria-hidden="true" data-candle-city></canvas>
     <slot name="header" />
     <main id="main"><slot /></main>
@@ -96,9 +96,11 @@ const revealInline = `try{var d=document.documentElement;if('IntersectionObserve
       import { initDownloads } from '../scripts/platform';
       import { initCandleCity } from '../scripts/candle-city';
       import { initSpotlight } from '../scripts/spotlight';
+      import { initLive } from '../scripts/live';
       initThemeToggle();
       initDownloads();
       initSpotlight();
+      initLive();
       const cityCanvas = document.querySelector<HTMLCanvasElement>('[data-candle-city]');
       if (cityCanvas) initCandleCity(cityCanvas);
     </script>

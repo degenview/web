@@ -18,6 +18,9 @@
  * reads as atmosphere instead of just fading out. A few bodies "breathe" inside their wicks like a candle that is still
  * forming, and the camera leans a little towards the pointer.
  * The frame itself is driven by the shared scroll loop (./scroll-loop): one rAF for the whole page, one scrollY read per frame.
+ * It is a decoration, so it is paced by attention: 60 fps while someone is at the page (the window has the focus, the
+ * pointer moves over it or it scrolls), 30 fps while another window has the focus, and the drawing buffer never
+ * exceeds MAX_PIXELS.
  */
 
 import { subscribe } from './scroll-loop';
@@ -180,6 +183,7 @@ const float HAZE = 0.6;     // share of the distance tint far candles take
 const vec3 RIB_A = vec3(0.3, 0.58, 1.0);
 const vec3 RIB_B = vec3(1.0, 0.42, 0.86);
 void main() {
+  if (vFade < 0.004) discard;                                            // lost in the fog or right at the lens: no shading, no blending
   bool front = gl_FrontFacing;
   if (vRib > 0.5) {
     vec3 rc = vRib < 1.5 ? RIB_A : RIB_B;
@@ -237,25 +241,30 @@ uniform vec3 uEye, uGridA, uGridB;
 uniform float uTrack, uRoadCam, uDepth, uBehind, uTime, uDark;
 out vec4 outColor;
 float road(float s) { return ${ROAD_GLSL}; }
-// A line every whole unit of x, w pixels wide, antialiased; it dissolves before neighbouring lines could alias.
-float gridLine(float x, float w) {
-  float f = fwidth(x);
+// Lines every whole unit of x, antialiased: x = a thin line (1.3 px), y = its soft band (7 px). f is fwidth(x), taken
+// once per axis. Both dissolve before neighbouring lines could alias.
+vec2 gridLine(float x, float f) {
   float d = abs(fract(x - 0.5) - 0.5);
-  return (1.0 - smoothstep(0.0, f * w, d)) * (1.0 - smoothstep(0.22, 0.55, f));
+  return (1.0 - smoothstep(vec2(0.0), f * vec2(1.3, 7.0), vec2(d))) * (1.0 - smoothstep(0.22, 0.55, f));
 }
 void main() {
   float s = uTrack - vWorld.z;
   float u = abs(vWorld.x - (road(s) - uRoadCam));
   float gx = (u - ${(LANE0 - LANE_PITCH / 2).toFixed(2)}) / ${LANE_PITCH.toFixed(2)};
   float gz = s / ${CROSS_PITCH.toFixed(2)};
-  float line = max(gridLine(gx, 1.3), gridLine(gz, 1.3));
-  float glow = max(gridLine(gx, 7.0), gridLine(gz, 7.0));
-  // A band of light that runs up the avenue, twice per loop.
-  float ph = fract((s - uTime * 24.0) / (uDepth * 0.5));
-  float pulse = exp(-pow((ph - 0.5) * 9.0, 2.0));
+  // Derivatives are taken before the early out below: after a discard they are undefined for the neighbours.
+  float fx = fwidth(gx);
+  float fz = fwidth(gz);
   float d = distance(vWorld, uEye);
   float fade = (1.0 - smoothstep(uDepth * 0.22 + uEye.y, uDepth - uBehind - 30.0, d)) * smoothstep(1.0, 6.0, d);
   fade *= 1.0 - smoothstep(24.0, 60.0, u);
+  if (fade < 0.004) discard;                                             // most of the quad: beyond the fog or far off to the side
+  vec2 g = max(gridLine(gx, fx), gridLine(gz, fz));
+  float line = g.x;
+  float glow = g.y;
+  // A band of light that runs up the avenue, twice per loop.
+  float ph = fract((s - uTime * 24.0) / (uDepth * 0.5));
+  float pulse = exp(-pow((ph - 0.5) * 9.0, 2.0));
   vec3 col = mix(uGridA, uGridB, smoothstep(2.0, 28.0, u));
   col = mix(col, vec3(1.0), pulse * 0.45 * uDark);
   float a = (line * 0.5 + glow * 0.14) * (0.5 + pulse) * fade;
@@ -273,6 +282,18 @@ const GLIDE_DAMP = 0.6; // share of the 30 s height glide removed at the bottom
 const TILT = 28; // look-at point drops this far below the eye at the bottom...
 const AIM_Z = 12; // ...and moves this much closer (LOOK -> LOOK - 12 ahead): about 57 degrees down
 const YAW = Math.PI / 6; // view swings 30 degrees around the vertical axis
+
+// Pacing. The thresholds sit a little under a whole number of 60 Hz frames, so timer jitter never skips one.
+// The flight only reads as smooth at the full rate (30 fps looked sluggish), so that is what anyone at the page gets;
+// the lower rate is for a window that is visible but not in use.
+const FRAME_MS_WATCHED = 15; // ~60 fps: the window has the focus, the pointer moved over it, or the page is scrolling
+const FRAME_MS_AWAY = 30; // ~30 fps: another window has the focus and the pointer is elsewhere
+const SCROLL_HOLD_MS = 250; // a scroll counts for this long after its last movement
+const POINTER_HOLD_MS = 4000; // a pointer moving over an unfocused window counts as someone looking, for this long
+const MAX_STEP = 0.1; // seconds of flight per frame at most (a stalled tab must not jump ahead)
+// Upper bound of the drawing buffer. The fill cost (every candle is blended twice, with 4x MSAA) grows with the pixel
+// count, and the canvas sits blurred by distance behind the content, so a 5K window gets the same buffer as a laptop.
+const MAX_PIXELS = 1.3e6;
 
 // Pointer parallax (fine pointers only): the camera leans towards the cursor. Small enough to keep the clearances above.
 const POINTER_EASE = 2.2; // 1/s
@@ -598,9 +619,10 @@ export function initCandleCity(canvas: HTMLCanvasElement): void {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
-    // The canvas is shown at 30-50% opacity behind the content and stretched by CSS, so it never needs more than CSS
-    // pixels (DPR capped at 1), and on wide screens (the most pixels to fill) a quarter fewer per axis.
-    const scale = w >= 1440 ? 0.75 : 1;
+    // The canvas is shown at 40-60% opacity behind the content and stretched by CSS, so it never needs more than CSS
+    // pixels (DPR capped at 1), on wide screens (the most pixels to fill) a quarter fewer per axis, and never more
+    // than MAX_PIXELS in total.
+    const scale = Math.min(w >= 1440 ? 0.75 : 1, Math.sqrt(MAX_PIXELS / (w * h)));
     const cw = Math.round(w * scale);
     const ch = Math.round(h * scale);
     if (canvas.width !== cw || canvas.height !== ch) {
@@ -631,16 +653,23 @@ export function initCandleCity(canvas: HTMLCanvasElement): void {
   // (reduced motion) it only runs when the scroll position (or the page size) changed.
   let running = false;
   let last = 0;
-  const MIN_FRAME_MS = 15; // cap at ~60 fps: on 120/144 Hz displays this renders every other (or third) vsync
+  let lastScroll = -Infinity; // time of the last scroll movement
+  let lastPointer = -Infinity; // time of the last pointer movement over the page
+  let focused = document.hasFocus();
   const frame = (y: number, now: number): void => {
-    progress = clamp01(y / maxScroll);
+    const p = clamp01(y / maxScroll);
+    if (p !== progress) lastScroll = now;
+    progress = p;
     if (!running) {
       eased = progress; // no animation loop (reduced motion): follow scroll directly
       render();
       return;
     }
-    if (now - last < MIN_FRAME_MS) return;
-    const dt = Math.min((now - last) / 1000, 0.1);
+    // Full rate while someone is at the page; a scroll counts until the eased camera has caught up with it.
+    const watched =
+      focused || now - lastPointer < POINTER_HOLD_MS || now - lastScroll < SCROLL_HOLD_MS || Math.abs(progress - eased) > 0.002;
+    if (now - last < (watched ? FRAME_MS_WATCHED : FRAME_MS_AWAY)) return;
+    const dt = Math.min((now - last) / 1000, MAX_STEP);
     time += dt;
     step = dt;
     eased += (progress - eased) * (1 - Math.exp(-dt * SCROLL_EASE));
@@ -672,16 +701,19 @@ export function initCandleCity(canvas: HTMLCanvasElement): void {
   render();
 
   addEventListener('resize', measure, { passive: true });
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    addEventListener(
-      'pointermove',
-      (e) => {
-        pointerX = (e.clientX / innerWidth) * 2 - 1;
-        pointerY = (e.clientY / innerHeight) * 2 - 1;
-      },
-      { passive: true },
-    );
-  }
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  addEventListener(
+    'pointermove',
+    (e) => {
+      lastPointer = e.timeStamp;
+      if (!fine) return;
+      pointerX = (e.clientX / innerWidth) * 2 - 1;
+      pointerY = (e.clientY / innerHeight) * 2 - 1;
+    },
+    { passive: true },
+  );
+  addEventListener('focus', () => (focused = true));
+  addEventListener('blur', () => (focused = false));
   new ResizeObserver(resize).observe(canvas);
   new ResizeObserver(measure).observe(document.body); // page height changes (images, fonts, accordions)
   document.addEventListener('visibilitychange', sync);
