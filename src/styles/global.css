@@ -538,29 +538,20 @@ html:lang(zh) :is(.kicker, .mono-label, .tag, .card-index) { letter-spacing: .02
 .glass.beam.is-live::after { animation-play-state: running; }
 @keyframes beam { to { --beam: 360deg; } }
 
-/* ---------- Site header (src/components/Header.astro): a floating frosted pill ---------- */
+/* ---------- Site header (src/components/Header.astro) and section nav: floating pills ---------- */
 
 /*
- * The one place with a backdrop-filter: the bar is 56px tall, so re-blurring it over the candle canvas every frame is
- * cheap, unlike the page's big panels (see "Surfaces").
+ * No backdrop-filter, not even on these two small bars. The candle canvas under them changes on every frame, and a
+ * backdrop blur makes the browser render everything behind the bar into a buffer and blur it again each time. In
+ * Firefox that alone halved the frame rate of the whole page. A mostly opaque tint reads the same at this size.
  */
-.site-bar {
+.site-bar, .section-bar {
   position: relative;
   border: 1px solid var(--hair); border-radius: 9999px;
-  background-color: color-mix(in oklab, var(--bg) 64%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7);
-  box-shadow: inset 0 1px 0 var(--hl), 0 18px 44px -22px rgb(0 0 0 / .85);
-  transition: background-color .3s, box-shadow .3s;
-}
-:root:not(.dark) .site-bar { box-shadow: inset 0 1px 0 var(--hl), 0 14px 36px -22px rgb(30 40 90 / .4); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-bar { background-color: color-mix(in oklab, var(--bg) 94%, transparent); } }
-/* The section nav under it (src/components/SectionNav.astro): same shape, but opaque, so only one bar is ever blurred. */
-.section-bar {
-  border: 1px solid var(--hair); border-radius: 9999px;
-  background-color: color-mix(in oklab, var(--bg) 93%, var(--fg));
+  background-color: color-mix(in oklab, color-mix(in oklab, var(--bg) 94%, var(--fg)) 90%, transparent);
   box-shadow: inset 0 1px 0 var(--hl), 0 18px 44px -22px rgb(0 0 0 / .85);
 }
-:root:not(.dark) .section-bar { box-shadow: inset 0 1px 0 var(--hl), 0 14px 36px -22px rgb(30 40 90 / .4); }
+:root:not(.dark) :is(.site-bar, .section-bar) { box-shadow: inset 0 1px 0 var(--hl), 0 14px 36px -22px rgb(30 40 90 / .4); }
 /* Header links: a pill that fades in under the label. */
 .nav-link {
   display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px; padding: .5rem .7rem;

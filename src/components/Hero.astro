@@ -109,22 +109,18 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
   html:lang(zh) .hero-h1, html:lang(hi) .hero-h1 { font-size: clamp(2.3rem, 1.2rem + 4.6vw, 4.75rem); line-height: 1.3; letter-spacing: 0; }
   .hero-dim { color: color-mix(in oklab, var(--fg) 58%, transparent); }
   .rotator { display: grid; justify-items: center; align-items: center; height: 1lh; }
+  /*
+   * The phrases swap with plain transitions on opacity and transform: waiting below, in place, gone upwards. Nothing
+   * is animating between two swaps, and there is no filter and no will-change: six stacked layers of large gradient
+   * text with a blur on them were the second biggest cost of the page in Firefox.
+   */
   .rotator-item {
-    grid-area: 1 / 1; opacity: 0; white-space: nowrap; will-change: transform, opacity;
+    grid-area: 1 / 1; opacity: 0; white-space: nowrap; transform: translateY(.45em);
     font-size: min(1em, calc(100cqw / var(--w)));
   }
-  .rotator-item.is-active { opacity: 1; animation: rot-in .7s cubic-bezier(.2, .8, .2, 1) both; }
-  .rotator-item.is-leaving { animation: rot-out .5s cubic-bezier(.5, 0, 1, .6) both; }
-  /* First paint: no entrance animation, the headline is just there. */
-  .rotator:not(.is-running) .rotator-item.is-active { animation: none; }
-  @keyframes rot-in {
-    from { opacity: 0; transform: translateY(.45em) scale(.98); filter: blur(6px); }
-    to { opacity: 1; transform: none; filter: blur(0); }
-  }
-  @keyframes rot-out {
-    from { opacity: 1; transform: none; filter: blur(0); }
-    to { opacity: 0; transform: translateY(-.45em) scale(.98); filter: blur(6px); }
-  }
+  .rotator.is-running .rotator-item { transition: opacity .5s cubic-bezier(.2, .8, .2, 1), transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .rotator-item.is-active { opacity: 1; transform: none; }
+  .rotator-item.is-leaving { transform: translateY(-.45em); }
 
   /* The app window on its stage. */
   .hero-shot-view { perspective: 1800px; }
@@ -176,7 +172,7 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
       prev.classList.remove('is-active');
       prev.classList.add('is-leaving');
       items[i].classList.add('is-active');
-      setTimeout(() => prev.classList.remove('is-leaving'), 500);
+      setTimeout(() => prev.classList.remove('is-leaving'), 700); // after its transition: it drops back below, unseen
     }, 2800);
   }
 </script>
