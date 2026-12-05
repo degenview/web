@@ -32,8 +32,7 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
   <div class="hero-bg" aria-hidden="true"></div>
 
   <div class="container-x relative z-10">
-    <div class="scrim mx-auto max-w-5xl text-center">
-      <span class="hero-scrim" aria-hidden="true"></span>
+    <div class="hero-copy relative mx-auto max-w-5xl text-center">
       <p class="flex justify-center" data-reveal="fade">
         <a href={localePath(lang, '/tradingview-alternative/')} class="hero-pill group">
           <span class="hero-pill-badge">{h.eyebrow}</span>
@@ -49,14 +48,14 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
         </span>
         <span class="hero-dim">{h.headlineMiddle}</span> {h.headlineEmphasis}
       </h1>
-      <p class="mx-auto mt-7 max-w-2xl text-balance text-lg text-muted sm:text-xl" data-reveal style="--i:2">
+      <p class="hero-halo mx-auto mt-7 max-w-2xl text-balance text-lg text-fg/85 sm:text-xl" data-reveal style="--i:2">
         {h.lead}
       </p>
       <div class="mt-9 flex flex-col items-center gap-4" data-reveal style="--i:3">
         <DownloadButton showNote github />
         <PreReleaseNote variant="inline" />
       </div>
-      <p class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2" data-reveal="fade" style="--i:4">
+      <p class="hero-halo mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2" data-reveal="fade" style="--i:4">
         <span class="mono-label">GPL-3.0 · macOS · Windows · Linux</span>
         <a href={localePath(lang, '/support/')} class="group inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-fg/90 transition-colors hover:text-fg">
           <svg viewBox="0 0 24 24" class="heart size-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={heart} /></svg>
@@ -83,6 +82,17 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
 </section>
 
 <style is:global>
+  /*
+   * No dark panel behind the copy: the candles run right up to the headline. What keeps the text readable is a halo of
+   * the page colour around the letters themselves (two soft text shadows), so the darkening follows the shape of the
+   * words and is gone an inch away from them. Gradient text is left out: a text shadow is painted over a clipped
+   * background, so it would dull the gradient instead of framing it.
+   */
+  .hero-copy { --halo: color-mix(in oklab, var(--bg) 92%, transparent); --halo-far: color-mix(in oklab, var(--bg) 62%, transparent); }
+  .hero-copy h1 { text-shadow: 0 0 22px var(--halo), 0 0 64px var(--halo-far); }
+  .hero-halo { text-shadow: 0 0 5px var(--bg), 0 0 12px var(--halo), 0 0 26px var(--halo), 0 0 52px var(--halo-far); }
+  .hero-copy .gradient-text { text-shadow: none; }
+
   /* Announcement pill above the headline: a filled badge and a link. */
   .hero-pill {
     display: inline-flex; align-items: center; gap: .65rem; max-width: 100%;
