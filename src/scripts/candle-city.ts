@@ -35,6 +35,10 @@ const SPEED = 7; // units per second of scene time along the track
 // The camera's response to scrolling and to the pointer stays in real time.
 const PACE = 0.8;
 const FLOATS = 7; // offset(3) + scale(3) + isUp(1)
+// Share of the lots along the street that carry a candle. The rest stay empty, at random, so the city thins out into
+// loose clusters with gaps between them (fewer candles on an even grid would read as rows). Each candle less is also
+// two blended boxes less to fill.
+const FILL = 0.27;
 const UP_SHARE = 0.72; // share of green (up) candles: a mostly green city with red as the accent, not an even mix
 const TAU = Math.PI * 2;
 
@@ -347,9 +351,12 @@ function cubeVertices(): Float32Array {
   return new Float32Array(out);
 }
 
-/** Streets along -z with an empty central avenue (x relative to the road) and slalom medians on it. */
-function buildCity(candles: number, lanes: number, ribbonStep: number): { data: Float32Array; count: number } {
-  const rows = Math.max(1, Math.round(candles / (lanes * 2)));
+/**
+ * Streets along -z with an empty central avenue (x relative to the road) and slalom medians on it. `lots` is the number
+ * of places for a candle per loop of the street; FILL of them are built on.
+ */
+function buildCity(lots: number, lanes: number, ribbonStep: number): { data: Float32Array; count: number } {
+  const rows = Math.max(1, Math.round(lots / (lanes * 2)));
   const rowGap = DEPTH / rows;
   const medians = 2 * SLALOM.waves;
   const segments = Math.round(DEPTH / ribbonStep);
@@ -372,6 +379,7 @@ function buildCity(candles: number, lanes: number, ribbonStep: number): { data: 
   for (let r = 0; r < rows; r++) {
     for (let l = 0; l < lanes; l++) {
       for (const side of [-1, 1]) {
+        if (Math.random() >= FILL) continue;
         lot(side * (LANE0 + l * 3.2) + (Math.random() - 0.5) * 0.5, r * rowGap + (Math.random() - 0.5) * rowGap * 0.5, 1.6);
       }
     }
@@ -643,6 +651,7 @@ export function initCandleCity(canvas: HTMLCanvasElement): void {
     const next = w < 640 ? 'sm' : w < 1024 ? 'md' : 'lg';
     if (next !== tier) {
       tier = next;
+      // Lots per loop of the street, by viewport width (FILL of them carry a candle: about 40, 65 and 90).
       const city = buildCity(next === 'sm' ? 140 : next === 'md' ? 240 : 340, next === 'sm' ? 4 : 6, next === 'sm' ? 1 : 0.75);
       gl.bindBuffer(gl.ARRAY_BUFFER, inst);
       gl.bufferData(gl.ARRAY_BUFFER, city.data, gl.STATIC_DRAW);
