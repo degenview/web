@@ -50,6 +50,12 @@ export const support = {
     copyFailed: 'Press ⌘/Ctrl+C',
     /** `{ticker}` and `{network}` are replaced by the asset's ticker and network. */
     network: 'Send {ticker} on the {network} network only.',
+    /** Replaces `network` for a wallet whose address takes more than one network or asset (same placeholders). */
+    networkLines: {
+      eth: 'Send {ticker} or any other token on {network} or a layer 2 such as Base, Arbitrum or Optimism.',
+      sol: 'Send {ticker} or any other token on the {network} network.',
+      robinhood: 'Send {ticker} or any other token on the {network} network.',
+    },
     /** `{name}` = asset name. Screen-reader label of the address text. */
     addressLabel: '{name} address',
     safety: 'Only copy addresses from this page, and compare the first and last characters after you paste.',
@@ -58,10 +64,11 @@ export const support = {
     scan: 'Scan with your wallet app',
     /** `{name}` = asset name. Alternative text of the QR image. */
     qrAlt: 'QR code of the {name} address',
-    /** Extra warning for the two networks that are easy to mix up (both take ETH). */
+    /** Optional second line per wallet: what else the address takes, and which of the two ETH addresses is for what. */
     notes: {
-      eth: 'Ethereum mainnet only: not Robinhood Chain, Arbitrum, Base or another layer 2.',
-      robinhood: 'Robinhood Chain is its own network. Don’t send over Ethereum mainnet.',
+      eth: 'USDC, USDT and other tokens arrive at the same address on each of them. For Robinhood Chain, use its own address instead.',
+      sol: 'USDC, USDT and other SPL tokens arrive at the same address.',
+      robinhood: 'Tokens arrive at the same address. For Ethereum or another layer 2, use the Ethereum address instead.',
     },
   },
 

@@ -49,14 +49,20 @@ export const support: Dict['support'] = {
     copied: 'Kopiert',
     copyFailed: 'Strg+C drücken',
     network: 'Sende {ticker} nur über das Netzwerk {network}.',
+    networkLines: {
+      eth: 'Sende {ticker} oder jeden anderen Token über {network} oder ein Layer 2 wie Base, Arbitrum oder Optimism.',
+      sol: 'Sende {ticker} oder jeden anderen Token über das Netzwerk {network}.',
+      robinhood: 'Sende {ticker} oder jeden anderen Token über das Netzwerk {network}.',
+    },
     addressLabel: '{name}-Adresse',
     safety: 'Kopiere Adressen nur von dieser Seite und vergleiche nach dem Einfügen die ersten und letzten Zeichen.',
     choose: 'Netzwerk wählen',
     scan: 'Mit deiner Wallet-App scannen',
     qrAlt: 'QR-Code der {name}-Adresse',
     notes: {
-      eth: 'Nur Ethereum-Mainnet: nicht Robinhood Chain, Arbitrum, Base oder ein anderes Layer 2.',
-      robinhood: 'Robinhood Chain ist ein eigenes Netzwerk. Sende nicht über das Ethereum-Mainnet.',
+      eth: 'USDC, USDT und andere Token kommen auf allen an derselben Adresse an. Für Robinhood Chain nimm stattdessen die eigene Adresse.',
+      sol: 'USDC, USDT und andere SPL-Token kommen an derselben Adresse an.',
+      robinhood: 'Token kommen an derselben Adresse an. Für Ethereum oder ein anderes Layer 2 nimm stattdessen die Ethereum-Adresse.',
     },
   },
 

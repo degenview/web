@@ -11,6 +11,9 @@ import { fmt, getLang, useT } from '../i18n';
 
 const t = useT(getLang(Astro.url)).support.crypto;
 const notes: Partial<Record<Wallet['id'], string>> = t.notes;
+// A wallet whose address takes more than the one asset on the one network (an EVM address: mainnet and its layer 2s;
+// a Solana address: every SPL token) has its own first line.
+const networkLines: Partial<Record<Wallet['id'], string>> = t.networkLines;
 
 // The address is set in short groups, like an IBAN, with the first and last group emphasised: those are what people
 // compare after pasting. The gaps are margins, not characters, so selecting the text still copies the plain address.
@@ -55,7 +58,7 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
                   <h3 translate="no" class="display text-3xl sm:text-4xl">{w.name}</h3>
                 </div>
 
-                <p class="mt-4 font-medium sm:text-lg" set:html={fmt(t.network, { ticker: chip(w.ticker), network: chip(w.network) })} />
+                <p class="mt-4 font-medium sm:text-lg" set:html={fmt(networkLines[w.id] ?? t.network, { ticker: chip(w.ticker), network: chip(w.network) })} />
                 {notes[w.id] && <p class="mt-1.5 text-sm text-muted">{notes[w.id]}</p>}
 
                 <div class="mt-6 overflow-hidden rounded-lg border border-[var(--hair)] bg-bg">
