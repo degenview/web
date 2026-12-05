@@ -179,7 +179,8 @@ const float GLOW_A = 0.34;  // soft band next to the lines
 const float WICK_A = 0.85;  // wicks are thin lines themselves
 const float BACK_A = 0.8;   // far walls, relative to front faces
 const float BACK_DIM = 0.7; // far walls, colour
-const float HAZE = 0.6;     // share of the distance tint far candles take
+const float HAZE = 0.6;     // share of the distance tint far up candles take
+const float HAZE_DOWN = 0.3; // ...and down candles, relative to that: red plus the violet haze turns pink
 const vec3 RIB_A = vec3(0.3, 0.58, 1.0);
 const vec3 RIB_B = vec3(1.0, 0.42, 0.86);
 void main() {
@@ -193,11 +194,14 @@ void main() {
     return;
   }
   vec3 n = normalize(vNormal) * (front ? 1.0 : -1.0);                    // inside of a far wall faces the viewer
-  vec3 base = mix(mix(uDown, uUp, vUp), uHaze, vHaze * HAZE);            // far candles drift into the haze colour
+  vec3 base = mix(mix(uDown, uUp, vUp), uHaze, vHaze * HAZE * mix(HAZE_DOWN, 1.0, vUp)); // far candles drift into the haze colour
   float lambert = max(dot(n, normalize(vec3(-0.35, 0.75, 0.55))), 0.0);
   float roof = step(0.5, vNormal.y);                                     // the roof face, seen from either side
   vec3 face = base * (0.5 + 0.6 * lambert);
-  vec3 neon = mix(base * 0.85, mix(base, vec3(1.0), 0.3) * 1.3, uDark);
+  // Dark theme: up lines are lifted towards white and overdriven, which reads as neon on green. The same on red
+  // washes it out to pink (white takes the saturation, and overdriving clips the red channel only), so down lines
+  // keep their colour as it is.
+  vec3 neon = mix(base * 0.85, mix(base, mix(base, vec3(1.0), 0.3) * 1.3, vUp), uDark);
   // Distance (world units) to the nearest edge of this face, normal axis excluded; px = world size of one pixel here.
   vec3 d = (0.5 - abs(vLocal)) * vScale + abs(vNormal) * 1000.0;
   float dm = min(d.x, min(d.y, d.z));
