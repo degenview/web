@@ -41,9 +41,9 @@ export const support = {
   crypto: {
     eyebrow: 'crypto',
     title: 'On-chain <span class="gradient-text">thanks</span>',
-    lead: 'Copy the address for your network. Funds sent on the wrong network can’t be recovered, so check it before you send.',
+    lead: 'Pick a network, then scan the code or copy the address. Funds sent on the wrong network can’t be recovered, so check it before you send.',
     list: 'Crypto addresses',
-    copy: 'Copy',
+    copy: 'Copy address',
     /** {name} = asset name, e.g. "Bitcoin". */
     copyAria: 'Copy {name} address',
     copied: 'Copied',
@@ -53,6 +53,16 @@ export const support = {
     /** `{name}` = asset name. Screen-reader label of the address text. */
     addressLabel: '{name} address',
     safety: 'Only copy addresses from this page, and compare the first and last characters after you paste.',
+    /** Legend of the network picker. */
+    choose: 'Choose a network',
+    scan: 'Scan with your wallet app',
+    /** `{name}` = asset name. Alternative text of the QR image. */
+    qrAlt: 'QR code of the {name} address',
+    /** Extra warning for the two networks that are easy to mix up (both take ETH). */
+    notes: {
+      eth: 'Ethereum mainnet only: not Robinhood Chain, Arbitrum, Base or another layer 2.',
+      robinhood: 'Robinhood Chain is its own network. Don’t send over Ethereum mainnet.',
+    },
   },
 
   /** Free ways. */

@@ -10,6 +10,7 @@ import { COFFEE_URL, REDDIT_URL, REPO_URL } from '../../data/platforms';
 import { DOCS_REPO_URL, ISSUES_URL, WALLETS, WEB_REPO_URL, getStars } from '../../data/support';
 import { getSupporters } from '../../data/supporters';
 import PlatformIcon from '../../components/PlatformIcon.astro';
+import CryptoWallets from '../../components/CryptoWallets.astro';
 import { SITE, fmt, getLang, localeMeta, localePath, useT } from '../../i18n';
 
 const lang = getLang(Astro.url);
@@ -66,6 +67,12 @@ const free: { icon: Icon; title: string; body: string; links: [string, string, (
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons.coffee} /></svg>
         {dict.common.coffee}<span class="sr-only">{sr}</span>
       </a>
+      {hasWallets && (
+        <a href="#crypto" class="btn btn-ghost px-7 py-3.5">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons.wallet} /></svg>
+          {t.chipIn.crypto.title}
+        </a>
+      )}
       <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="btn btn-ghost px-7 py-3.5">
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons.star} /></svg>
         {t.hero.star}<span class="sr-only">{sr}</span>
@@ -142,37 +149,7 @@ const free: { icon: Icon; title: string; body: string; links: [string, string, (
           <h2 id="crypto-h" class="display mt-4 text-5xl sm:text-6xl" set:html={t.crypto.title} />
           <p class="mt-4 max-w-2xl text-lg text-muted">{t.crypto.lead}</p>
 
-          <ul aria-label={t.crypto.list} class="mt-8 space-y-3 sm:space-y-4">
-            {
-              WALLETS.map((w) => (
-                <li class="card flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:gap-6">
-                  <div class="flex items-center gap-4 lg:w-60 lg:shrink-0">
-                    <span aria-hidden="true" class="grid size-12 shrink-0 place-items-center rounded-full border border-[var(--hair)] bg-[var(--tile)] font-mono text-[0.7rem] font-semibold tracking-wide">{w.ticker}</span>
-                    <div class="min-w-0">
-                      <h3 class="font-semibold">{w.name}</h3>
-                      <p class="mono-label mt-1">{w.network}</p>
-                    </div>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex flex-col gap-2 sm:flex-row sm:items-stretch">
-                      <code
-                        id={`addr-${w.id}`}
-                        aria-label={fmt(t.crypto.addressLabel, { name: w.name })}
-                        class="block min-w-0 flex-1 break-all rounded-lg border border-[var(--hair)] bg-bg px-3.5 py-3 font-mono text-[13px] leading-relaxed [-webkit-user-select:all] select-all"
-                      >{w.address}</code>
-                      <button
-                        type="button"
-                        data-copy={w.address}
-                        class="shrink-0 rounded-lg border border-[var(--hair)] px-5 py-3 font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-fg transition-colors hover:border-[var(--hair-hi)] hover:bg-[var(--tile)] sm:min-w-28"
-                        aria-label={fmt(t.crypto.copyAria, { name: w.name })}
-                      >{t.crypto.copy}</button>
-                    </div>
-                    <p class="mt-2 text-sm text-muted">{fmt(t.crypto.network, { ticker: w.ticker, network: w.network })}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ul>
+          <CryptoWallets />
 
           <p class="card mt-6 flex items-start gap-3 px-4 py-3 text-sm text-muted" role="note">
             <svg viewBox="0 0 24 24" class="mt-0.5 size-5 shrink-0 text-accent-text" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" /><path d="m9 12 2 2 4-4" /></svg>

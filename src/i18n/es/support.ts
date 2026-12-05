@@ -42,15 +42,22 @@ export const support: Dict['support'] = {
   crypto: {
     eyebrow: 'cripto',
     title: 'Gracias <span class="gradient-text">on-chain</span>',
-    lead: 'Copia la dirección de tu red. Los fondos enviados a una red equivocada no se pueden recuperar, así que compruébalo antes de enviar.',
+    lead: 'Elige una red y escanea el código o copia la dirección. Los fondos enviados a una red equivocada no se pueden recuperar, así que compruébalo antes de enviar.',
     list: 'Direcciones de cripto',
-    copy: 'Copiar',
+    copy: 'Copiar dirección',
     copyAria: 'Copiar la dirección de {name}',
     copied: 'Copiado',
     copyFailed: 'Pulsa ⌘/Ctrl+C',
     network: 'Envía {ticker} solo por la red {network}.',
     addressLabel: 'Dirección de {name}',
     safety: 'Copia las direcciones solo de esta página y compara los primeros y los últimos caracteres después de pegar.',
+    choose: 'Elige una red',
+    scan: 'Escanéalo con tu wallet',
+    qrAlt: 'Código QR de la dirección de {name}',
+    notes: {
+      eth: 'Solo la red principal de Ethereum: ni Robinhood Chain, ni Arbitrum, ni Base u otra capa 2.',
+      robinhood: 'Robinhood Chain es una red aparte. No envíes por la red principal de Ethereum.',
+    },
   },
 
   free: {
