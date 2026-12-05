@@ -1,0 +1,49 @@
+---
+// QR code drawn as inline SVG at build time: no client script, no request to a QR service.
+// Always dark on white with the 4-module quiet zone scanners expect, in both themes.
+// Default slot (optional): a logo for the centre, drawn in a 24×24 box in black. The modules under it are left out
+// and the code switches to the highest error correction (H, 30%), which covers the gap several times over.
+import qrcode from 'qrcode-generator';
+
+interface Props {
+  value: string;
+  /** Accessible name of the image. */
+  label: string;
+  class?: string;
+}
+const { value, label, class: className } = Astro.props;
+const hasLogo = Astro.slots.has('default');
+
+const qr = qrcode(0, hasLogo ? 'H' : 'Q');
+qr.addData(value, 'Byte');
+qr.make();
+const count = qr.getModuleCount();
+const quiet = 4;
+const size = count + quiet * 2;
+
+// Cleared square in the middle: about a fifth of the width, an odd number of modules so it centres on the grid.
+const hole = hasLogo ? Math.round(count * 0.2) | 1 : 0;
+const from = (count - hole) / 2;
+const inHole = (n: number) => n >= from && n < from + hole;
+const dark = (row: number, col: number) => qr.isDark(row, col) && !(inHole(row) && inHole(col));
+
+// One path, with each horizontal run of dark modules as a single rectangle.
+let d = '';
+for (let row = 0; row < count; row++) {
+  for (let col = 0; col < count; col++) {
+    if (!dark(row, col)) continue;
+    let end = col + 1;
+    while (end < count && dark(row, end)) end++;
+    d += `M${col + quiet} ${row + quiet}h${end - col}v1h-${end - col}z`;
+    col = end;
+  }
+}
+---
+
+<svg viewBox={`0 0 ${size} ${size}`} class={className} role="img" aria-label={label}>
+  <rect width={size} height={size} fill="#fff"></rect>
+  <path d={d} fill="#000" shape-rendering="crispEdges"></path>
+  {hasLogo && (
+    <svg x={quiet + from + 1} y={quiet + from + 1} width={hole - 2} height={hole - 2} viewBox="0 0 24 24" style="color:#000"><slot /></svg>
+  )}
+</svg>
