@@ -35,6 +35,7 @@ const SPEED = 7; // units per second of scene time along the track
 // The camera's response to scrolling and to the pointer stays in real time.
 const PACE = 0.8;
 const FLOATS = 7; // offset(3) + scale(3) + isUp(1)
+const UP_SHARE = 0.72; // share of green (up) candles: a mostly green city with red as the accent, not an even mix
 const TAU = Math.PI * 2;
 
 // Flight path. S is the absolute track position (forward distance, wraps every DEPTH). Every harmonic fits a whole
@@ -360,7 +361,7 @@ function buildCity(candles: number, lanes: number, ribbonStep: number): { data: 
   };
   // One candle (body + wick) on a lot.
   const lot = (x: number, z: number, width: number): void => {
-    const up = Math.random() < 0.55 ? 1 : 0;
+    const up = Math.random() < UP_SHARE ? 1 : 0;
     const bottom = Math.random() * 2;
     const height = 2 + Math.pow(Math.random(), 1.6) * 12;
     const wickLow = Math.max(0, bottom - Math.random() * 1.5);
