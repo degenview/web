@@ -18,7 +18,7 @@ const { eyebrow, title, lead, leadHtml, id, width = 'narrow', align = 'center' }
 
 {
   align === 'left' ? (
-    <div class="scrim scrim-wide grid items-end gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+    <div class="halo grid items-end gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
       <div>
         {eyebrow && <p class="kicker" data-reveal="fade">{eyebrow}</p>}
         <h2 id={id} class:list={['display text-5xl sm:text-6xl', eyebrow && 'mt-4']} set:html={title} data-reveal style="--i:1" />
@@ -30,7 +30,7 @@ const { eyebrow, title, lead, leadHtml, id, width = 'narrow', align = 'center' }
       )}
     </div>
   ) : (
-    <div class:list={['scrim mx-auto text-center', width === 'narrow' ? 'max-w-2xl' : 'max-w-3xl']}>
+    <div class:list={['halo mx-auto text-center', width === 'narrow' ? 'max-w-2xl' : 'max-w-3xl']}>
       {eyebrow && <p class="kicker kicker-c" data-reveal="fade">{eyebrow}</p>}
       <h2 id={id} class:list={['display text-5xl sm:text-6xl', eyebrow && 'mt-4']} set:html={title} data-reveal style="--i:1" />
       {leadHtml ? (

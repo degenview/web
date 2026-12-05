@@ -34,9 +34,9 @@ const sources = [
 
 <section aria-labelledby="sources-h" class="pt-14 sm:pt-20">
   <div class="container-x">
-    {/* No panel: the label sits on a scrim and the logo pills glide past on the candle canvas. */}
+    {/* No panel: the label and the logo pills sit straight on the candle canvas. */}
     <div class="flex flex-col items-center gap-6" data-reveal="fade">
-      <div class="scrim"><h2 id="sources-h" class="kicker kicker-c justify-center text-center">{t.heading}</h2></div>
+      <h2 id="sources-h" class="halo kicker kicker-c justify-center text-center">{t.heading}</h2>
       {/* Infinite marquee, right to left. The list is rendered twice and the track slides by exactly one copy
           (-50%), so the loop is seamless at any width. The second copy is hidden from assistive tech. */}
       <div class="marquee w-full min-w-0">

@@ -35,9 +35,8 @@
  *   .stage           Lit backdrop (coloured glows + faint grid) for media/CTA areas. Combine with .glass or use inside a panel.
  *   .glow-line       1px gradient line (hr-like), fades out at both ends. Put it on top of a panel or between blocks.
  *   .beam            A point of light travelling round the rim of a call-to-action `.glass`.
- *   .scrim           Soft wash of the page colour behind a heading block that sits directly on the candle canvas, so the
- *                    copy never fights the candles. `.scrim-wide` is the variant for left-aligned, full-width blocks.
- *                    `.hero-scrim` is a <span> inside a `.scrim` page hero: stronger, shaped to the text column.
+ *   .halo            For a block of text that sits directly on the candle canvas (heroes, section headings): a soft
+ *                    halo of the page colour around the letters keeps it readable. No panel, no wash.
  *   .aurora          Fixed colour fields behind the candle canvas (one per page, in Base.astro).
  * Lists
  *   .rows / .row     "Reasons" panel: one bordered panel, each .row = claim left + text right, hairline dividers, stacks on
@@ -208,7 +207,7 @@ body {
   overflow-x: clip;
 }
 
-/* Scrims and glows are wider than the gutters. Clipping them here (not only on body, whose overflow is handed to the
+/* Glows and stage lights are wider than the gutters. Clipping them here (not only on body, whose overflow is handed to the
    viewport) keeps them out of the page's scrollable width; `clip` makes no scroll container, so sticky still works. */
 main { overflow-x: clip; }
 
@@ -434,53 +433,23 @@ html:lang(zh) :is(.kicker, .mono-label, .tag, .card-index) { letter-spacing: .02
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
 }
 
-/* Centered section heading block with no panel: a soft radial darkening behind the text keeps it legible over the candles, without a visible box. */
-.scrim { position: relative; isolation: isolate; }
-.scrim::before {
-  content: ''; position: absolute; inset: -2rem -1rem; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--bg) 84%, transparent) 45%, transparent);
-}
-@media (min-width: 640px) { .scrim::before { inset: -3rem -4rem; } }
-/* A hero brings its own wash (.hero-scrim below): one layer, not two. */
-.scrim:has(> .hero-scrim)::before { content: none; }
 /*
- * Left-aligned blocks that span the container (SectionHead align="left"): the text starts at the left edge and the lead
- * ends at the right one, exactly where an ellipse has faded out. So this one is a band that holds its strength edge to
- * edge and only feathers at the rim (two masks, intersected).
+ * Text that sits directly on the candle canvas (page heroes, section headings, labels): put `.halo` on the block. There
+ * is no panel or wash behind it. Each letter gets a soft halo of the page colour instead (stacked text shadows), so the
+ * darkening follows the shape of the words and stops just beyond them, and the candles run right up to the text.
+ * Headlines get a wider, softer one. Painted once with the text, no filters.
  */
-.scrim-wide::before {
-  inset: -2rem -1.25rem;
-  background: color-mix(in oklab, var(--bg) 76%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+.halo {
+  --halo: color-mix(in oklab, var(--bg) 92%, transparent);
+  --halo-far: color-mix(in oklab, var(--bg) 62%, transparent);
+  text-shadow: 0 0 5px var(--bg), 0 0 12px var(--halo), 0 0 26px var(--halo), 0 0 52px var(--halo-far);
 }
-@media (min-width: 640px) { .scrim-wide::before { inset: -2.5rem -3rem; } }
+.halo :is(h1, h2) { text-shadow: 0 0 22px var(--halo), 0 0 64px var(--halo-far); }
 /*
- * Page heroes (Hero, PageHero): readability wash behind the text column (headline, lead, buttons) so the neon candles
- * stay vivid around it but never fight the copy. A static radial of the page colour that fades out well inside its box
- * and at the top edge. Painted once, no filters. A <span> at z-index -1 inside `.scrim`, which isolates it from the
- * canvas. Centered by default; `.hero-scrim-left` anchors it on a left-aligned column.
+ * Not on gradient text (a text shadow is painted over a clipped background and would dull the gradient), and not
+ * inside anything that brings a surface of its own.
  */
-.hero-scrim {
-  position: absolute; z-index: -1; pointer-events: none;
-  inset: -5rem -4rem -4rem;
-  background: radial-gradient(ellipse 62% 64% at 50% 50%,
-    color-mix(in oklab, var(--bg) 88%, transparent) 0%,
-    color-mix(in oklab, var(--bg) 76%, transparent) 48%,
-    color-mix(in oklab, var(--bg) 30%, transparent) 76%,
-    transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%);
-  mask-image: linear-gradient(to bottom, transparent, #000 14%);
-}
-.hero-scrim-left {
-  inset: -5rem auto -4rem -3rem; width: min(calc(100% + 6rem), 60rem);
-  background: radial-gradient(ellipse 72% 70% at 32% 52%,
-    color-mix(in oklab, var(--bg) 88%, transparent) 0%,
-    color-mix(in oklab, var(--bg) 76%, transparent) 46%,
-    color-mix(in oklab, var(--bg) 30%, transparent) 74%,
-    transparent 100%);
-}
+.halo :is(.gradient-text, .btn, .tag, .fact-key, .dl-os, .dl-panel, .hero-pill, .card, .glass, aside, input, [data-dl-note], [class*='border-warn']) { text-shadow: none; }
 
 .card {
   background-color: var(--card);
