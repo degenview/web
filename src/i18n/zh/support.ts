@@ -48,14 +48,20 @@ export const support: Dict['support'] = {
     copied: '已复制',
     copyFailed: '请按 ⌘/Ctrl+C',
     network: '仅通过 {network} 网络发送 {ticker}。',
+    networkLines: {
+      eth: '通过 {network} 或 Base、Arbitrum、Optimism 等二层网络发送 {ticker} 或其他任意代币。',
+      sol: '通过 {network} 网络发送 {ticker} 或其他任意代币。',
+      robinhood: '通过 {network} 网络发送 {ticker} 或其他任意代币。',
+    },
     addressLabel: '{name} 地址',
     safety: '只从本页面复制地址，粘贴后请核对开头和结尾的几个字符。',
     choose: '选择网络',
     scan: '用钱包应用扫码',
     qrAlt: '{name} 地址二维码',
     notes: {
-      eth: '仅限 Ethereum 主网：请勿使用 Robinhood Chain、Arbitrum、Base 或其他二层网络。',
-      robinhood: 'Robinhood Chain 是独立网络，请勿通过 Ethereum 主网发送。',
+      eth: 'USDC、USDT 等代币在这些网络上都会到达同一地址。Robinhood Chain 请使用它自己的地址。',
+      sol: 'USDC、USDT 等 SPL 代币都会到达同一地址。',
+      robinhood: '代币都会到达同一地址。Ethereum 或其他二层网络请使用 Ethereum 地址。',
     },
   },
 

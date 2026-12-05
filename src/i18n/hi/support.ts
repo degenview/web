@@ -49,14 +49,20 @@ export const support: Dict['support'] = {
     copied: 'कॉपी हो गया',
     copyFailed: '⌘/Ctrl+C दबाएँ',
     network: '{ticker} सिर्फ़ {network} नेटवर्क पर भेजें।',
+    networkLines: {
+      eth: '{ticker} या कोई भी दूसरा token {network} या Base, Arbitrum, Optimism जैसे layer 2 पर भेजें।',
+      sol: '{ticker} या कोई भी दूसरा token {network} नेटवर्क पर भेजें।',
+      robinhood: '{ticker} या कोई भी दूसरा token {network} नेटवर्क पर भेजें।',
+    },
     addressLabel: '{name} एड्रेस',
     safety: 'एड्रेस सिर्फ़ इसी पेज से कॉपी करें, और पेस्ट करने के बाद पहले और आख़िरी अक्षर मिलाकर देखें।',
     choose: 'नेटवर्क चुनें',
     scan: 'अपने वॉलेट ऐप से स्कैन करें',
     qrAlt: '{name} एड्रेस का QR कोड',
     notes: {
-      eth: 'सिर्फ़ Ethereum mainnet: Robinhood Chain, Arbitrum, Base या कोई और layer 2 नहीं।',
-      robinhood: 'Robinhood Chain एक अलग नेटवर्क है। Ethereum mainnet से न भेजें।',
+      eth: 'USDC, USDT और दूसरे token इन सभी पर इसी एड्रेस पर पहुँचते हैं। Robinhood Chain के लिए उसका अपना एड्रेस इस्तेमाल करें।',
+      sol: 'USDC, USDT और दूसरे SPL token इसी एड्रेस पर पहुँचते हैं।',
+      robinhood: 'token इसी एड्रेस पर पहुँचते हैं। Ethereum या किसी और layer 2 के लिए Ethereum एड्रेस इस्तेमाल करें।',
     },
   },
 

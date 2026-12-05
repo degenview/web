@@ -49,14 +49,20 @@ export const support: Dict['support'] = {
     copied: 'Copiado',
     copyFailed: 'Pulsa ⌘/Ctrl+C',
     network: 'Envía {ticker} solo por la red {network}.',
+    networkLines: {
+      eth: 'Envía {ticker} o cualquier otro token por {network} o por una capa 2 como Base, Arbitrum u Optimism.',
+      sol: 'Envía {ticker} o cualquier otro token por la red {network}.',
+      robinhood: 'Envía {ticker} o cualquier otro token por la red {network}.',
+    },
     addressLabel: 'Dirección de {name}',
     safety: 'Copia las direcciones solo de esta página y compara los primeros y los últimos caracteres después de pegar.',
     choose: 'Elige una red',
     scan: 'Escanéalo con tu wallet',
     qrAlt: 'Código QR de la dirección de {name}',
     notes: {
-      eth: 'Solo la red principal de Ethereum: ni Robinhood Chain, ni Arbitrum, ni Base u otra capa 2.',
-      robinhood: 'Robinhood Chain es una red aparte. No envíes por la red principal de Ethereum.',
+      eth: 'USDC, USDT y otros tokens llegan a la misma dirección en todas. Para Robinhood Chain, usa su propia dirección.',
+      sol: 'USDC, USDT y otros tokens SPL llegan a la misma dirección.',
+      robinhood: 'Los tokens llegan a la misma dirección. Para Ethereum u otra capa 2, usa la dirección de Ethereum.',
     },
   },
 

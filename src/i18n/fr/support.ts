@@ -49,14 +49,20 @@ export const support: Dict['support'] = {
     copied: 'Copié',
     copyFailed: 'Appuyez sur ⌘/Ctrl+C',
     network: 'Envoyez {ticker} uniquement sur le réseau {network}.',
+    networkLines: {
+      eth: 'Envoyez {ticker} ou tout autre jeton sur {network} ou sur un layer 2 comme Base, Arbitrum ou Optimism.',
+      sol: 'Envoyez {ticker} ou tout autre jeton sur le réseau {network}.',
+      robinhood: 'Envoyez {ticker} ou tout autre jeton sur le réseau {network}.',
+    },
     addressLabel: 'Adresse {name}',
     safety: 'Ne copiez les adresses que depuis cette page, et comparez les premiers et derniers caractères après avoir collé.',
     choose: 'Choisissez un réseau',
     scan: 'Scannez avec votre wallet',
     qrAlt: 'QR code de l’adresse {name}',
     notes: {
-      eth: 'Réseau principal Ethereum uniquement : ni Robinhood Chain, ni Arbitrum, Base ou autre layer 2.',
-      robinhood: 'Robinhood Chain est un réseau à part. N’envoyez pas via le réseau principal Ethereum.',
+      eth: 'USDC, USDT et les autres jetons arrivent à la même adresse sur chacun. Pour Robinhood Chain, utilisez plutôt son adresse dédiée.',
+      sol: 'USDC, USDT et les autres jetons SPL arrivent à la même adresse.',
+      robinhood: 'Les jetons arrivent à la même adresse. Pour Ethereum ou un autre layer 2, utilisez plutôt l’adresse Ethereum.',
     },
   },
 

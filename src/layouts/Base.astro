@@ -3,8 +3,7 @@ import '../styles/global.css';
 import themeInline from '../scripts/theme-inline.js?raw';
 import { getRelease } from '../data/release';
 import CookieConsent from '../components/CookieConsent.astro';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import displayLatin from '@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
 import { X_HANDLE } from '../data/platforms';
 import { SITE, alternates, getLang, localeMeta, localePath, useT } from '../i18n';
 
@@ -49,8 +48,8 @@ const revealInline = `try{var d=document.documentElement;if('IntersectionObserve
     <link rel="canonical" href={canonical} />
     {!noindex && hreflangs.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={hreflangs[0].href} />}
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#04050a" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -78,7 +77,6 @@ const revealInline = `try{var d=document.documentElement;if('IntersectionObserve
     <meta name="twitter:image:alt" content={ogAlt} />
 
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
-    {lang !== 'hi' && lang !== 'zh' && <link rel="preload" as="font" type="font/woff2" href={displayLatin} crossorigin />}
     <script is:inline set:html={themeInline}></script>
     <script is:inline set:html={revealInline}></script>
     {[...jsonLd, ...(crumbs ? [crumbs] : [])].map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d)} />)}
@@ -86,6 +84,7 @@ const revealInline = `try{var d=document.documentElement;if('IntersectionObserve
   </head>
   <body class="min-h-screen antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white">{t.common.skipToContent}</a>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <canvas class="candle-city" aria-hidden="true" data-candle-city></canvas>
     <slot name="header" />
     <main id="main"><slot /></main>
@@ -96,8 +95,10 @@ const revealInline = `try{var d=document.documentElement;if('IntersectionObserve
       import { initThemeToggle } from '../scripts/theme';
       import { initDownloads } from '../scripts/platform';
       import { initCandleCity } from '../scripts/candle-city';
+      import { initSpotlight } from '../scripts/spotlight';
       initThemeToggle();
       initDownloads();
+      initSpotlight();
       const cityCanvas = document.querySelector<HTMLCanvasElement>('[data-candle-city]');
       if (cityCanvas) initCandleCity(cityCanvas);
     </script>
