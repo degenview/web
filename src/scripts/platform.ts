@@ -77,19 +77,21 @@ export async function initDownloads() {
     const platform = PLATFORMS.find((p) => p.id === current);
 
     // Per-OS menus: fill links, highlight the detected OS, put the detected arch first and badge it.
+    // An OS with a single file has no menu: its button is the one item (see DownloadButton.astro).
     document.querySelectorAll<HTMLElement>('[data-dl-menu]').forEach((menu) => {
       const isCurrentOs = menu.dataset.dlMenu === platform?.os;
       menu.toggleAttribute('data-selected', isCurrentOs);
-      const panel = menu.querySelector<HTMLElement>('[role=menu]')!;
-      const items = [...panel.querySelectorAll<HTMLAnchorElement>('[data-dl-item]')];
+      const panel = menu.querySelector<HTMLElement>('[role=menu]');
+      const items = [...menu.querySelectorAll<HTMLAnchorElement>('[data-dl-item]')];
       for (const a of items) {
         const p = PLATFORMS.find((x) => x.id === a.dataset.platform)!;
         const f = FORMATS[p.os].find((x) => x.suffix === a.dataset.suffix)!;
         a.href = assetUrl(release.tag, p, f);
         const match = isCurrentOs && p.id === current;
-        a.querySelector<HTMLElement>('[data-dl-rec]')!.hidden = !match || f !== p.formats[0];
+        const rec = a.querySelector<HTMLElement>('[data-dl-rec]');
+        if (rec) rec.hidden = !match || f !== p.formats[0];
       }
-      if (isCurrentOs) {
+      if (isCurrentOs && panel) {
         const rank = (a: HTMLElement) => (a.dataset.platform === current ? 0 : 1);
         items.sort((a, b) => rank(a) - rank(b)).forEach((a) => panel.append(a));
       }
@@ -139,7 +141,7 @@ export async function initDownloads() {
   };
 
   // One menu open at a time; close on outside click, Escape or after picking a file.
-  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-dl-menu]')];
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('details[data-dl-menu]')];
   const closeAll = (except?: Element | null) => menus.forEach((m) => m !== except && m.removeAttribute('open'));
   menus.forEach((m) => {
     m.addEventListener('toggle', () => m.open && closeAll(m));
