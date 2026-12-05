@@ -29,7 +29,11 @@ type Rgb = [number, number, number];
 
 const DEPTH = 150; // length of the looping street
 const BEHIND = 20; // how far behind the camera candles travel before wrapping
-const SPEED = 7; // units per second along the track
+const SPEED = 7; // units per second of scene time along the track
+// Scene time runs at this share of real time, so the flight, the height glide, the light band and the breathing
+// candles all slow down together. The seconds named in the comments below are scene time (30 s there is 37.5 s here).
+// The camera's response to scrolling and to the pointer stays in real time.
+const PACE = 0.8;
 const FLOATS = 7; // offset(3) + scale(3) + isUp(1)
 const TAU = Math.PI * 2;
 
@@ -674,7 +678,7 @@ export function initCandleCity(canvas: HTMLCanvasElement): void {
       focused || now - lastPointer < POINTER_HOLD_MS || now - lastScroll < SCROLL_HOLD_MS || Math.abs(progress - eased) > 0.002;
     if (now - last < (watched ? FRAME_MS_WATCHED : FRAME_MS_AWAY)) return;
     const dt = Math.min((now - last) / 1000, MAX_STEP);
-    time += dt;
+    time += dt * PACE;
     step = dt;
     eased += (progress - eased) * (1 - Math.exp(-dt * SCROLL_EASE));
     const lean = 1 - Math.exp(-dt * POINTER_EASE);
