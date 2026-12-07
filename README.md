@@ -63,7 +63,9 @@ Found a typo, a broken layout or a phone-size glitch? [Open an issue](https://gi
 
 DegenView is free forever. If it earns a spot on your screen, you can [support it](https://degenview.app/support/): buy the maintainer a coffee, send crypto, star the repo or spread the word.
 
-The GitHub Pages build refreshes the recent supporters list from Buy Me a Coffee on each deployment. Generate an access token in the [Buy Me a Coffee developer dashboard](https://developers.buymeacoffee.com/dashboard) and save it as the `BUY_ME_A_COFFEE_API_TOKEN` GitHub Actions repository secret. For a local build, export the same variable before running `npm run build`. The list is hidden when the token or supporter data is unavailable.
+The GitHub Pages build refreshes the recent supporters list from Buy Me a Coffee on each deployment. Generate an access token in the [Buy Me a Coffee developer dashboard](https://developers.buymeacoffee.com/dashboard) and save it as the `BUY_ME_A_COFFEE_API_TOKEN` GitHub Actions repository secret. For a local build, export the same variable before running `npm run build`. Without the token, coffees are left out.
+
+Crypto donations join the same list: the build reads incoming transfers to the `WALLETS` addresses from public chain APIs (`src/data/crypto-tips.ts`), with no setup for Bitcoin, Ethereum and Solana. Robinhood Chain needs a [Blockscout API key](https://dev.blockscout.com/) in the `BLOCKSCOUT_API_KEY` secret. Add your own wallets to `IGNORED_SENDERS` so moving funds doesn't show up as a donation. The section is hidden when there is nothing to list.
 
 ---
 
