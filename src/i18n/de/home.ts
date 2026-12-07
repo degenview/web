@@ -42,9 +42,9 @@ export const home: Dict['home'] = {
       eyebrow: 'Märkte & Live-Daten',
       title: 'Jeder Markt, ein Bildschirm.',
       blurb:
-        'Durchsuche Binance, Coinbase, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo, CoinGecko und DEXScreener nebeneinander, füge US-Aktien hinzu und zeige Polymarket und Kalshi als Wahrscheinlichkeiten im Chart.',
+        'Durchsuche Binance, Coinbase, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo, Bitstamp, CoinGecko und DEXScreener nebeneinander, füge US-Aktien hinzu und zeige Polymarket und Kalshi als Wahrscheinlichkeiten im Chart.',
       bullets: [
-        'Live-Kurse von Binance, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo und Coinbase',
+        'Live-Kurse von Binance, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo, Bitstamp und Coinbase',
         'US-Aktien über Yahoo Finance, ohne Key',
         'Forex, Metalle und Index-CFDs über Tiingo oder Oanda, mit eigenem Token',
         'Für die meisten Quellen kein API-Key nötig',
