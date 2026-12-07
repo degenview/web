@@ -19,6 +19,7 @@ export const common: Dict['common'] = {
     faq: '常见问题',
     docs: '文档',
     github: 'GitHub',
+    codeSigningPolicy: '代码签名政策',
     privacyPolicy: '隐私政策',
     cookieSettings: 'Cookie 设置',
     support: '支持',

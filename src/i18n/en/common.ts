@@ -17,6 +17,7 @@ export const common = {
     faq: 'FAQ',
     docs: 'Docs',
     github: 'GitHub',
+    codeSigningPolicy: 'Code signing policy',
     privacyPolicy: 'Privacy policy',
     cookieSettings: 'Cookie settings',
     support: 'Support',

@@ -42,6 +42,7 @@ const year = new Date().getFullYear();
             <li><a class="inline-block py-1.5 transition-colors hover:text-fg" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord<span class="sr-only"> {t.opensInNewTab}</span></a></li>
             <li><a class="inline-block py-1.5 transition-colors hover:text-fg" href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> {t.opensInNewTab}</span></a></li>
             <li><a class="inline-block py-1.5 transition-colors hover:text-fg" href={X_URL} target="_blank" rel="noopener noreferrer">X<span class="sr-only"> {t.opensInNewTab}</span></a></li>
+            <li><a class="inline-block py-1.5 transition-colors hover:text-fg" href={`${REPO_URL}/blob/main/CODE_SIGNING.md`} target="_blank" rel="noopener noreferrer">{t.nav.codeSigningPolicy}<span class="sr-only"> {t.opensInNewTab}</span></a></li>
             <li><a class="inline-block py-1.5 transition-colors hover:text-fg" href={localePath(lang, '/privacy-policy/')}>{t.nav.privacyPolicy}</a></li>
             <li><button type="button" data-cookie-settings class="inline-block py-1.5 text-left transition-colors hover:text-fg">{t.nav.cookieSettings}</button></li>
           </ul>

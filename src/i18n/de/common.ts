@@ -18,6 +18,7 @@ export const common: Dict['common'] = {
     faq: 'FAQ',
     docs: 'Doku',
     github: 'GitHub',
+    codeSigningPolicy: 'Richtlinie zur Codesignierung',
     privacyPolicy: 'Datenschutzerklärung',
     cookieSettings: 'Cookie-Einstellungen',
     support: 'Unterstützen',
