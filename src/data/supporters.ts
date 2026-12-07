@@ -1,19 +1,25 @@
+import { getCryptoTips, type CryptoTip } from './crypto-tips';
 import { COFFEE_URL } from './platforms';
 
 const SUPPORTERS_API = 'https://developers.buymeacoffee.com/api/v1/supporters';
-// The creator page's public coffee feed provides display names and photos keyed by support_id.
+// The creator page's public coffee feed provides display names, photos and notes keyed by support_id.
 const PUBLIC_COFFEES_API = `https://app.buymeacoffee.com/api/creators/slug${new URL(COFFEE_URL).pathname}/coffees`;
 const SUPPORTER_LIMIT = 12;
 const NOT_REFUNDED: unknown[] = [undefined, null, false, 0, '0', 'false'];
 
 type ApiRow = Record<string, unknown>;
 
-interface Supporter {
+interface CoffeeSupporter {
   name?: string;
   photo?: string;
+  /** What the supporter wrote with their coffee, as plain text. */
+  note?: string;
   amount: number;
   currency: string;
+  created: number;
 }
+
+export type Supporter = CoffeeSupporter | CryptoTip;
 
 function isRecord(value: unknown): value is ApiRow {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -44,6 +50,13 @@ function profilePhoto(row: ApiRow): string | undefined {
   }
 }
 
+/** The public note, unless it was hidden on Buy Me a Coffee. It can carry markup such as <br>; "<3" is not a tag. */
+function publicNote(row: ApiRow): string | undefined {
+  if (readNumber(row.msg_hidden) === 1) return;
+  const note = text(row.support_note).replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\s+/g, ' ').trim();
+  return note || undefined;
+}
+
 async function getPage(url: string, signal: AbortSignal, headers: Record<string, string> = {}) {
   const response = await fetch(url, { headers: { Accept: 'application/json', ...headers }, redirect: 'error', signal });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -68,7 +81,7 @@ async function getPublicCoffees(signal: AbortSignal): Promise<Map<number, ApiRow
   return publicRows;
 }
 
-async function fetchSupporters(token: string): Promise<Supporter[]> {
+async function fetchSupporters(token: string): Promise<CoffeeSupporter[]> {
   const signal = AbortSignal.timeout(12_000);
   const headers = { Authorization: `Bearer ${token}` };
   const [firstPage, publicRows] = await Promise.all([
@@ -77,7 +90,7 @@ async function fetchSupporters(token: string): Promise<Supporter[]> {
   ]);
   if (publicRows.size === 0) return [];
 
-  const supporters = new Map<number, Supporter & { created: number }>();
+  const supporters = new Map<number, CoffeeSupporter>();
   let result = firstPage;
 
   for (let page = 1; ; page += 1) {
@@ -97,6 +110,7 @@ async function fetchSupporters(token: string): Promise<Supporter[]> {
       supporters.set(id, {
         name,
         photo: name ? profilePhoto(publicRow) : undefined,
+        note: publicNote(publicRow),
         amount,
         currency,
         created: Date.parse(text(row.support_created_on)) || 0,
@@ -111,14 +125,14 @@ async function fetchSupporters(token: string): Promise<Supporter[]> {
   return [...supporters.entries()]
     .sort(([leftId, left], [rightId, right]) => right.created - left.created || rightId - leftId)
     .slice(0, SUPPORTER_LIMIT)
-    .map(([, { name, photo, amount, currency }]) => ({ name, photo, amount, currency }));
+    .map(([, supporter]) => supporter);
 }
 
 /**
  * `astro dev` without a token: placeholder rows, so the section can be seen and styled locally.
  * Never part of a build: there the list comes from the API or is left out.
  */
-const DEV_SAMPLE: Supporter[] = [
+const DEV_SAMPLE: Omit<CoffeeSupporter, 'created'>[] = [
   { name: 'Sample supporter', amount: 25, currency: 'USD' },
   { name: 'Local preview', amount: 10, currency: 'EUR' },
   { amount: 5, currency: 'USD' },
@@ -129,14 +143,20 @@ const DEV_SAMPLE: Supporter[] = [
 
 let supporters: Promise<Supporter[]> | undefined;
 
-/** Share one build-time snapshot across all support page locales. */
-export function getSupporters(): Promise<Supporter[]> {
+async function getCoffeeSupporters(): Promise<CoffeeSupporter[]> {
   const token = process.env.BUY_ME_A_COFFEE_API_TOKEN?.trim();
-  if (!token) return Promise.resolve(import.meta.env.DEV ? DEV_SAMPLE : []);
+  if (!token) return import.meta.env.DEV ? DEV_SAMPLE.map((s) => ({ ...s, created: 0 })) : [];
 
-  supporters ??= fetchSupporters(token).catch(() => {
-    console.warn('[supporters] Could not fetch Buy Me a Coffee supporters. The supporter list will be omitted.');
+  return fetchSupporters(token).catch(() => {
+    console.warn('[supporters] Could not fetch Buy Me a Coffee supporters. They will be omitted.');
     return [];
   });
+}
+
+/** Coffees and on-chain tips in one list, newest first. One build-time snapshot shared by all support page locales. */
+export function getSupporters(): Promise<Supporter[]> {
+  supporters ??= Promise.all([getCoffeeSupporters(), getCryptoTips()]).then((lists) =>
+    lists.flat().sort((a, b) => b.created - a.created).slice(0, SUPPORTER_LIMIT),
+  );
   return supporters;
 }

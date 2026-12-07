@@ -41,6 +41,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           BUY_ME_A_COFFEE_API_TOKEN: ${{ secrets.BUY_ME_A_COFFEE_API_TOKEN }}
+          # Optional: without it Robinhood Chain tips are not listed.
+          BLOCKSCOUT_API_KEY: ${{ secrets.BLOCKSCOUT_API_KEY }}
 
       - name: Check i18n output (hreflang, canonical, locale links)
         run: npm run i18n:check
