@@ -41,9 +41,9 @@ export const home = {
       eyebrow: 'Markets & live data',
       title: 'Every market, one screen.',
       blurb:
-        'Search Binance, Coinbase, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo, Bitstamp, CoinGecko and DEXScreener side by side, add US stocks, and chart Polymarket and Kalshi as probabilities.',
+        'Search Binance, Coinbase, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, CoinGecko and DEXScreener side by side, add US stocks, and chart Polymarket and Kalshi as probabilities.',
       bullets: [
-        'Live prices from Binance, OKX, Kraken, Bybit, Bitget, Gate.io, MEXC, Bitvavo, Bitstamp and Coinbase',
+        'Live prices from Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp and Coinbase',
         'US stocks via Yahoo Finance, no key needed',
         'Forex, metals and index CFDs via Tiingo or Oanda, with your own token',
         'No API key for most sources',
