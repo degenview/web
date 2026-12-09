@@ -1,0 +1,45 @@
+---
+// "Join the community": a Discord card (members + online) and a GitHub card (stars). Both numbers are read from the
+// public APIs at build time (src/data/community.ts, src/data/support.ts), so there is no client-side request and no
+// third-party widget; when an API is unreachable the card simply shows no number.
+import SectionHead from './SectionHead.astro';
+import PlatformIcon from './PlatformIcon.astro';
+import { getCommunityCards } from '../data/community';
+import { getLang, useT } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = useT(lang).home.community;
+const opens = useT(lang).common.opensInNewTab;
+const cards = await getCommunityCards(lang);
+---
+
+<section id="community" aria-labelledby="community-h" class="py-16 sm:py-24">
+  <div class="container-x">
+    <SectionHead id="community-h" eyebrow={t.eyebrow} title={t.heading} lead={t.lead} />
+    <ul class="mx-auto mt-10 grid max-w-4xl gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6">
+      {
+        cards.map((c, i) => (
+          <li data-reveal style={`--i:${i}`} class="flex">
+            <a class="card card-hover flex w-full flex-col gap-5 p-5 sm:p-6" href={c.href} target="_blank" rel="noopener noreferrer">
+              <span class="flex items-center gap-3">
+                <PlatformIcon os={c.os} class="size-7 shrink-0 text-fg" />
+                <span class="text-lg font-semibold tracking-tight text-fg">{c.title}</span>
+              </span>
+              {c.stats.some((s) => s.label || s.key) && (
+                <span class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] text-muted">
+                  {c.stats.map((s) => (
+                    <span class="inline-flex items-center gap-2 tabular-nums" hidden={!s.label} data-discord-stat={s.key} data-tpl={s.tpl} data-locale={s.key ? c.locale : undefined}>
+                      {s.live && <span aria-hidden="true" class="size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_1px_color-mix(in_oklab,#10b981_65%,transparent)]" />}
+                      <span data-v>{s.label}</span>
+                    </span>
+                  ))}
+                </span>
+              )}
+              <span class="mono-label mt-auto text-accent-text">{c.cta} →<span class="sr-only"> {opens}</span></span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

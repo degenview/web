@@ -75,6 +75,7 @@ export const privacyPolicy = {
     body: [
       'Analytics, if you accept them, are handled by Google through Google Tag Manager under Google’s own privacy policy, and your data may be processed outside your country.',
       'This site is hosted on GitHub Pages. To serve it, and to show the current version on the download buttons and fetch the download files, your browser talks to GitHub (github.com and api.github.com), which can see technical data such as your IP address under GitHub’s privacy statement. Fonts and images are served from this site itself, not from Google or other third parties.',
+      'The site also asks Discord (discord.com), from your browser, for the current number of members and people online shown in the header and on the home page, so Discord can see technical data such as your IP address under Discord’s privacy policy. Nothing from you is sent to Discord beyond that request, and no cookies are set.',
     ],
   },
 

@@ -77,6 +77,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
     body: [
       '如果你接受分析，分析由 Google 通过 Google Tag Manager 处理，适用 Google 自己的隐私政策，你的数据可能会在你所在国家或地区之外被处理。',
       '本网站托管在 GitHub Pages 上。为了提供网站内容、在下载按钮上显示当前版本并获取下载文件，你的浏览器会与 GitHub（github.com 和 api.github.com）通信，GitHub 可以根据其隐私声明看到你的 IP 地址等技术数据。字体和图片由本站自身提供，不来自 Google 或其他第三方。',
+      '本网站还会通过你的浏览器向 Discord（discord.com）请求当前的成员数和在线人数，用于显示在页眉和首页上，因此 Discord 可以根据其隐私政策看到你的 IP 地址等技术数据。除该请求外，不会向 Discord 发送你的任何信息，也不会设置 cookie。',
     ],
   },
 

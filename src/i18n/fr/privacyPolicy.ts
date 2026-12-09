@@ -74,6 +74,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
     body: [
       'L’analytique, si vous l’acceptez, est gérée par Google via Google Tag Manager, conformément à la politique de confidentialité propre à Google, et vos données peuvent être traitées en dehors de votre pays.',
       'Ce site est hébergé sur GitHub Pages. Pour le servir, afficher la version actuelle sur les boutons de téléchargement et récupérer les fichiers à télécharger, votre navigateur communique avec GitHub (github.com et api.github.com), qui peut voir des données techniques comme votre adresse IP, conformément à la déclaration de confidentialité de GitHub. Les polices et les images sont servies par ce site lui-même, et non par Google ou d’autres tiers.',
+      'Le site demande aussi à Discord (discord.com), depuis votre navigateur, le nombre actuel de membres et de personnes en ligne affiché dans l’en-tête et sur la page d’accueil ; Discord peut donc voir des données techniques comme votre adresse IP, conformément à sa politique de confidentialité. Rien d’autre de votre part n’est envoyé à Discord que cette requête, et aucun cookie n’est déposé.',
     ],
   },
 

@@ -81,7 +81,6 @@ export const common = {
     osDownloads: '{os} downloads',
     recommended: 'Recommended',
     viewSource: 'View source',
-    onGithub: 'On GitHub',
     /** Hero button label once the visitor's OS is detected. */
     downloadFor: 'Download for {os}',
     chooseDownload: 'Choose your download',

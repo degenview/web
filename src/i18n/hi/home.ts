@@ -32,6 +32,15 @@ export const home: Dict['home'] = {
     tags: { debugger: 'Debugger', pine: 'Pine Script', impression: 'पहली छाप', xUser: 'X उपयोगकर्ता', redditUser: 'Reddit उपयोगकर्ता' },
   },
 
+  // Discord and GitHub cards (home section and header popovers). The counts are read from the public APIs at build time; `{count}` is the formatted number.
+  community: {
+    eyebrow: 'कम्युनिटी',
+    heading: '<span class="gradient-text">कम्युनिटी</span> से जुड़ें',
+    lead: 'सवाल पूछें, अपने सेटअप साझा करें और देखें आगे क्या आ रहा है। सब कुछ खुला है।',
+    discord: { title: 'Discord पर DegenView', cta: 'सर्वर से जुड़ें', online: '{count} ऑनलाइन', members: '{count} सदस्य' },
+    github: { title: 'GitHub पर DegenView', cta: 'GitHub पर स्टार करें', stars: '{count} स्टार' },
+  },
+
   sources: {
     heading: 'डेटा उन्हीं सोर्स से, जिन्हें आप पहले से इस्तेमाल करते हैं',
   },

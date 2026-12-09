@@ -30,6 +30,15 @@ export const home = {
     tags: { debugger: 'Debugger', pine: 'Pine Script', impression: 'First impression', xUser: 'X user', redditUser: 'Reddit user' },
   },
 
+  // Discord and GitHub cards (home section and header popovers). The counts are read from the public APIs at build time; `{count}` is the formatted number.
+  community: {
+    eyebrow: 'community',
+    heading: 'Join the <span class="gradient-text">community</span>',
+    lead: 'Ask questions, share your setups and follow what ships next. It is all open.',
+    discord: { title: 'DegenView on Discord', cta: 'Join the server', online: '{count} online', members: '{count} members' },
+    github: { title: 'DegenView on GitHub', cta: 'Star on GitHub', stars: '{count} stars' },
+  },
+
   sources: {
     heading: 'Data from the sources you already use',
   },

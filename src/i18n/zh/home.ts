@@ -32,6 +32,15 @@ export const home: Dict['home'] = {
     tags: { debugger: '调试', pine: 'Pine Script', impression: '第一印象', xUser: 'X 用户', redditUser: 'Reddit 用户' },
   },
 
+  // Discord and GitHub cards (home section and header popovers). The counts are read from the public APIs at build time; `{count}` is the formatted number.
+  community: {
+    eyebrow: '社区',
+    heading: '加入<span class="gradient-text">社区</span>',
+    lead: '提问、分享你的配置，了解接下来会发布什么。一切都是公开的。',
+    discord: { title: 'DegenView 的 Discord', cta: '加入服务器', online: '{count} 人在线', members: '{count} 位成员' },
+    github: { title: 'DegenView 的 GitHub', cta: '在 GitHub 上加星标', stars: '{count} 个星标' },
+  },
+
   sources: {
     heading: '数据来自你常用的数据源',
   },

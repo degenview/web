@@ -77,7 +77,6 @@ export const common: Dict['common'] = {
     osDownloads: 'Téléchargements {os}',
     recommended: 'Recommandé',
     viewSource: 'Voir le code source',
-    onGithub: 'Sur GitHub',
     downloadFor: 'Télécharger pour {os}',
     chooseDownload: 'Choisissez votre téléchargement',
     mobileNote: 'DegenView est une application de bureau : installez-la sur votre ordinateur.',
