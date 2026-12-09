@@ -2,13 +2,20 @@
 import PlatformIcon from './PlatformIcon.astro';
 import { getRelease } from '../data/release';
 import { OS_NAMES, PLATFORMS, REPO_URL, assetUrl, formatName } from '../data/platforms';
-import { fmt, getLang, useT } from '../i18n';
+import { getStars } from '../data/support';
+import { fmt, getLang, localeMeta, useT } from '../i18n';
 interface Props { showNote?: boolean; github?: boolean; /** Buttons centered (default) or flush left. */ align?: 'center' | 'start' }
 const { showNote = false, github = false, align = 'center' } = Astro.props;
 const start = align === 'start';
 
 const release = await getRelease();
-const t = useT(getLang(Astro.url)).common;
+const lang = getLang(Astro.url);
+const t = useT(lang).common;
+// Build-time star count for the "View source" button (the same number as the community cards). Omitted when unreadable.
+const stars = github ? await getStars() : undefined;
+const starsCount = stars ? new Intl.NumberFormat(localeMeta[lang].intl).format(stars) : '';
+const starsLabel = stars ? fmt(useT(lang).home.community.github.stars, { count: starsCount }) : '';
+const star = 'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z';
 // Every file of an OS: its architectures times its formats.
 const files = (os: (typeof OS_NAMES)[number]) => PLATFORMS.filter((p) => p.os === os).flatMap((p) => p.formats.map((f) => ({ p, f })));
 const arrow = 'M12 3v12m0 0l-5-5m5 5l5-5M5 21h14';
@@ -61,8 +68,11 @@ const arrow = 'M12 3v12m0 0l-5-5m5 5l5-5M5 21h14';
       <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="dl-os group sm:w-auto">
         <PlatformIcon os="GitHub" class="size-6 shrink-0" />
         <span class="flex flex-col items-start text-left leading-tight">
-          <span class="dl-os-top font-mono text-[10px] font-medium uppercase tracking-[0.12em]">{t.download.viewSource}</span>
-          <span class="text-[15px] font-semibold">{t.download.onGithub}</span>
+          {/* The small label is the star count; "View source" is the fallback when it couldn't be read at build time. */}
+          <span class="dl-os-top inline-flex items-center gap-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em]">
+            {stars ? (<><svg viewBox="0 0 24 24" class="size-2.5 shrink-0 fill-current" aria-hidden="true"><path d={star} /></svg><span aria-hidden="true">{starsCount}</span><span class="sr-only">{starsLabel}</span></>) : t.download.viewSource}
+          </span>
+          <span class="text-[15px] font-semibold">GitHub</span>
         </span>
       </a>
     )}

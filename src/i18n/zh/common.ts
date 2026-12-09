@@ -83,7 +83,6 @@ export const common: Dict['common'] = {
     osDownloads: '{os} 下载',
     recommended: '推荐',
     viewSource: '查看源码',
-    onGithub: '在 GitHub 上',
     /** Hero button label once the visitor's OS is detected. */
     downloadFor: '下载 {os} 版',
     chooseDownload: '选择下载版本',

@@ -83,7 +83,6 @@ export const common: Dict['common'] = {
     osDownloads: '{os} downloads',
     recommended: 'अनुशंसित',
     viewSource: 'सोर्स देखें',
-    onGithub: 'GitHub पर',
     /** Hero button label once the visitor's OS is detected. */
     downloadFor: '{os} के लिए Download करें',
     chooseDownload: 'अपना download चुनें',

@@ -3,10 +3,15 @@ import { DISCORD_URL, DOCS_URL, REDDIT_URL, REPO_URL, X_URL } from '../data/plat
 import PlatformIcon from './PlatformIcon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from '../assets/brand/logo.svg';
+import { getCommunityCards } from '../data/community';
 import { getLang, useT, localePath, stripLocale } from '../i18n';
 
 const lang = getLang(Astro.url);
 const t = useT(lang).common;
+const [discordCard, githubCard] = await getCommunityCards(lang);
+// Hover/focus card under an icon: title and live numbers, like the server preview in the Discord app.
+const cardOf = { GitHub: githubCard, Discord: discordCard } as const;
+const pop = 'invisible absolute right-0 top-full z-50 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100';
 // /404/ is shared by every language, so nothing is "current" there.
 const here = Astro.url.pathname === '/404/' ? '' : stripLocale(Astro.url.pathname);
 const item = (path: string, label: string) => ({ href: localePath(lang, path), label, current: path === here });
@@ -40,9 +45,33 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
       {/* Community links only where the bar has room for them; below that they live in the footer. */}
       <div class="hidden items-center xl:flex">
         <span class="mx-1.5 h-5 w-px bg-[var(--hair)]" aria-hidden="true"></span>
-        {socials.map((s) => (
-          <a class="nav-link px-2!" href={s.href} target="_blank" rel="noopener noreferrer"><PlatformIcon os={s.os} class="size-4" /><span class="sr-only">{s.os} {t.opensInNewTab}</span></a>
-        ))}
+        {socials.map((s) => {
+          const card = s.os === 'GitHub' || s.os === 'Discord' ? cardOf[s.os] : undefined;
+          return (
+            <div class="group relative">
+              <a class="nav-link relative px-2!" href={s.href} target="_blank" rel="noopener noreferrer">
+                <PlatformIcon os={s.os} class="size-4" />
+                {s.os === 'Discord' && <span aria-hidden="true" data-discord-dot hidden={!card?.stats[0]?.label} class="absolute right-1 top-1.5 size-1.5 rounded-full bg-emerald-500"></span>}
+                <span class="sr-only">{s.os} {t.opensInNewTab}</span>
+              </a>
+              {card && card.stats.length > 0 && (
+                <div class={pop} aria-hidden="true">
+                  <div class="glass flex flex-col gap-1.5 bg-bg! p-3.5 text-sm shadow-2xl">
+                    <span class="flex items-center gap-2 font-semibold text-fg"><PlatformIcon os={s.os} class="size-4" />{card.title}</span>
+                    <span class="flex items-center gap-x-4 whitespace-nowrap tabular-nums text-muted">
+                      {card.stats.map((st) => (
+                        <span class="inline-flex items-center gap-2" hidden={!st.label} data-discord-stat={st.key} data-tpl={st.tpl} data-locale={st.key ? card.locale : undefined}>
+                          {st.live && <span class="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_1px_color-mix(in_oklab,#10b981_65%,transparent)]" />}
+                          <span data-v>{st.label}</span>
+                        </span>
+                      ))}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
       <LanguageSwitcher />
       {/* Support: the one coloured item in the bar, so it is found without looking for it. */}
@@ -121,4 +150,8 @@ const heart = 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4
     document.addEventListener('click', (e) => { if (!menu.hidden && !header.contains(e.target as Node)) set(false); });
     matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) set(false); });
   }
+</script>
+
+<script>
+  import '../scripts/discord';
 </script>
