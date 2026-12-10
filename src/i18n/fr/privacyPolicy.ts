@@ -120,6 +120,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       yahoo: 'Actions et ETF américains, sans clé',
       tiingo: 'Forex, métaux, pétrole et CFD sur indices, avec votre propre jeton API gratuit',
       oanda: 'Forex, métaux et CFD sur indices, avec votre propre compte Oanda',
+      ctrader: 'Forex, métaux, cryptos et CFD sur indices, avec votre propre compte cTrader et jeton Open API',
       bitstamp: 'Historique du prix du bitcoin pour la conversion de devises',
       github: 'Recherche et téléchargement des mises à jour',
       x: 'Aperçus des publications X que vous ajoutez sous forme de cartes',

@@ -54,7 +54,7 @@ export const home = {
       bullets: [
         'Live prices from Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp and Coinbase',
         'US stocks via Yahoo Finance, no key needed',
-        'Forex, metals and index CFDs via Tiingo or Oanda, with your own token',
+        'Forex, metals and index CFDs via Tiingo, Oanda or your cTrader broker, with your own token',
         'No API key for most sources',
       ],
       alt: 'DegenView with BTC, ETH and SOL charts and a Polymarket probability chart in one multi-chart layout',

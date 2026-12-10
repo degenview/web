@@ -56,7 +56,7 @@ export const home: Dict['home'] = {
       bullets: [
         'Precios en vivo de Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp y Coinbase',
         'Acciones de EE. UU. con Yahoo Finance, sin clave',
-        'Forex, metales y CFD sobre índices con Tiingo u Oanda, con tu propio token',
+        'Forex, metales y CFD sobre índices con Tiingo, Oanda o tu bróker de cTrader, con tu propio token',
         'Sin clave de API en casi todas las fuentes',
       ],
       alt: 'DegenView con gráficos de BTC, ETH y SOL y un gráfico de probabilidad de Polymarket en un mismo diseño multigráfico',

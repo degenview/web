@@ -56,7 +56,7 @@ export const home: Dict['home'] = {
       bullets: [
         'Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp और Coinbase की लाइव कीमतें',
         'Yahoo Finance से US स्टॉक, बिना key के',
-        'Tiingo या Oanda से फ़ॉरेक्स, मेटल और इंडेक्स CFD, आपके अपने token के साथ',
+        'Tiingo, Oanda या आपके cTrader ब्रोकर से फ़ॉरेक्स, मेटल और इंडेक्स CFD, आपके अपने token के साथ',
         'ज़्यादातर सोर्स के लिए API key नहीं चाहिए',
       ],
       alt: 'एक multi-chart लेआउट में BTC, ETH और SOL के chart और Polymarket प्रोबेबिलिटी chart के साथ DegenView',
