@@ -55,7 +55,7 @@ export const home: Dict['home'] = {
       bullets: [
         'Live-Kurse von Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp und Coinbase',
         'US-Aktien über Yahoo Finance, ohne Key',
-        'Forex, Metalle und Index-CFDs über Tiingo oder Oanda, mit eigenem Token',
+        'Forex, Metalle und Index-CFDs über Tiingo, Oanda oder deinen cTrader-Broker, mit eigenem Token',
         'Für die meisten Quellen kein API-Key nötig',
       ],
       alt: 'DegenView mit BTC-, ETH- und SOL-Charts und einem Polymarket-Wahrscheinlichkeitschart in einem Multi-Chart-Layout',

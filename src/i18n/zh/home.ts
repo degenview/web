@@ -56,7 +56,7 @@ export const home: Dict['home'] = {
       bullets: [
         '来自 Binance、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp 和 Coinbase 的实时价格',
         '通过 Yahoo Finance 获取美股行情，无需密钥',
-        '通过 Tiingo 或 Oanda 获取外汇、贵金属和指数 CFD 行情，使用你自己的令牌',
+        '通过 Tiingo、Oanda 或你的 cTrader 经纪商获取外汇、贵金属和指数 CFD 行情，使用你自己的令牌',
         '大多数数据源无需 API 密钥',
       ],
       alt: 'DegenView 在同一个多图表布局中显示 BTC、ETH、SOL 图表和一张 Polymarket 概率图',
