@@ -122,6 +122,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       kalshi: 'Prediction market',
       alpaca: 'US स्टॉक, आपकी अपनी फ्री API key के साथ',
       yahoo: 'US स्टॉक और ETF, बिना key के',
+      moex: 'शेयर, डिपॉज़िटरी रिसीट और ETF, 15 मिनट की देरी से, बिना key के',
       tiingo: 'फ़ॉरेक्स, मेटल, तेल और इंडेक्स CFD, आपके अपने फ्री API token के साथ',
       oanda: 'फ़ॉरेक्स, मेटल और इंडेक्स CFD, आपके अपने Oanda अकाउंट के साथ',
       bitstamp: 'मुद्रा रूपांतरण के लिए बिटकॉइन का कीमत इतिहास',

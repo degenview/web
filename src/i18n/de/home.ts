@@ -55,6 +55,7 @@ export const home: Dict['home'] = {
       bullets: [
         'Live-Kurse von Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp und Coinbase',
         'US-Aktien über Yahoo Finance, ohne Key',
+        'Aktien und ETFs der Moskauer Börse, 15 Minuten verzögert, ohne Key',
         'Forex, Metalle und Index-CFDs über Tiingo oder Oanda, mit eigenem Token',
         'Für die meisten Quellen kein API-Key nötig',
       ],

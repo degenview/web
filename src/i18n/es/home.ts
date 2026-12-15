@@ -56,6 +56,7 @@ export const home: Dict['home'] = {
       bullets: [
         'Precios en vivo de Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp y Coinbase',
         'Acciones de EE. UU. con Yahoo Finance, sin clave',
+        'Acciones y ETF de la Bolsa de Moscú, con 15 minutos de retraso, sin clave',
         'Forex, metales y CFD sobre índices con Tiingo u Oanda, con tu propio token',
         'Sin clave de API en casi todas las fuentes',
       ],
