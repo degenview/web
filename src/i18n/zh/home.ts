@@ -56,6 +56,7 @@ export const home: Dict['home'] = {
       bullets: [
         '来自 Binance、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp 和 Coinbase 的实时价格',
         '通过 Yahoo Finance 获取美股行情，无需密钥',
+        '莫斯科交易所的股票和 ETF，延迟 15 分钟，无需密钥',
         '通过 Tiingo 或 Oanda 获取外汇、贵金属和指数 CFD 行情，使用你自己的令牌',
         '大多数数据源无需 API 密钥',
       ],

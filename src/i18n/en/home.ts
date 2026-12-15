@@ -54,6 +54,7 @@ export const home = {
       bullets: [
         'Live prices from Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp and Coinbase',
         'US stocks via Yahoo Finance, no key needed',
+        'Moscow Exchange shares and ETFs, 15 minutes delayed, no key needed',
         'Forex, metals and index CFDs via Tiingo or Oanda, with your own token',
         'No API key for most sources',
       ],

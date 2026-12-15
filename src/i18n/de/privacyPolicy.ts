@@ -118,6 +118,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       kalshi: 'Prognosemärkte',
       alpaca: 'US-Aktien, mit deinen eigenen kostenlosen API-Keys',
       yahoo: 'US-Aktien und ETFs, ohne Key',
+      moex: 'Aktien, Hinterlegungsscheine und ETFs, 15 Minuten verzögert, ohne Key',
       tiingo: 'Forex, Metalle, Öl und Index-CFDs, mit deinem eigenen kostenlosen API-Token',
       oanda: 'Forex, Metalle und Index-CFDs, mit deinem eigenen Oanda-Konto',
       bitstamp: 'Bitcoin-Kursverlauf für die Währungsumrechnung',

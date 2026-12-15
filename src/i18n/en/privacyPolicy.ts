@@ -120,6 +120,7 @@ export const privacyPolicy = {
       kalshi: 'Prediction markets',
       alpaca: 'US stocks, with your own free API keys',
       yahoo: 'US stocks and ETFs, no key needed',
+      moex: 'Shares, depositary receipts and ETFs, 15 minutes delayed, no key needed',
       tiingo: 'Forex, metals, oil and index CFDs, with your own free API token',
       oanda: 'Forex, metals and index CFDs, with your own Oanda account',
       bitstamp: 'Bitcoin price history for currency conversion',
