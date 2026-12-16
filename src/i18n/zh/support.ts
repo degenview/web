@@ -49,7 +49,7 @@ export const support: Dict['support'] = {
     copyFailed: '请按 ⌘/Ctrl+C',
     network: '仅通过 {network} 网络发送 {ticker}。',
     networkLines: {
-      eth: '通过 {network} 或 Base、Arbitrum、Optimism 等二层网络发送 {ticker} 或其他任意代币。',
+      eth: '通过 {network} 或二层网络发送 {ticker} 或任意代币。',
       sol: '通过 {network} 网络发送 {ticker} 或其他任意代币。',
       robinhood: '通过 {network} 网络发送 {ticker} 或其他任意代币。',
     },
@@ -63,7 +63,7 @@ export const support: Dict['support'] = {
     scan: '用钱包应用扫码',
     qrAlt: '{name} 地址二维码',
     notes: {
-      eth: 'USDC、USDT 等代币在这些网络上都会到达同一地址。Robinhood Chain 请使用它自己的地址。',
+      eth: 'Base、Arbitrum、Optimism 等二层网络同样可用。USDC、USDT 等代币在这些网络上都会到达同一地址。Robinhood Chain 请使用它自己的地址。',
       sol: 'USDC、USDT 等 SPL 代币都会到达同一地址。',
       robinhood: '代币都会到达同一地址。Ethereum 或其他二层网络请使用 Ethereum 地址。',
     },

@@ -52,7 +52,7 @@ export const support = {
     network: 'Send {ticker} on the {network} network only.',
     /** Replaces `network` for a wallet whose address takes more than one network or asset (same placeholders). */
     networkLines: {
-      eth: 'Send {ticker} or any other token on {network} or a layer 2 such as Base, Arbitrum or Optimism.',
+      eth: 'Send {ticker} or any token on {network} or a layer 2.',
       sol: 'Send {ticker} or any other token on the {network} network.',
       robinhood: 'Send {ticker} or any other token on the {network} network.',
     },
@@ -70,7 +70,7 @@ export const support = {
     qrAlt: 'QR code of the {name} address',
     /** Optional second line per wallet: what else the address takes, and which of the two ETH addresses is for what. */
     notes: {
-      eth: 'USDC, USDT and other tokens arrive at the same address on each of them. For Robinhood Chain, use its own address instead.',
+      eth: 'Layer 2s such as Base, Arbitrum and Optimism work too. USDC, USDT and other tokens arrive at the same address on each of them. For Robinhood Chain, use its own address instead.',
       sol: 'USDC, USDT and other SPL tokens arrive at the same address.',
       robinhood: 'Tokens arrive at the same address. For Ethereum or another layer 2, use the Ethereum address instead.',
     },

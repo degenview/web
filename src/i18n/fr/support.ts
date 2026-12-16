@@ -50,7 +50,7 @@ export const support: Dict['support'] = {
     copyFailed: 'Appuyez sur ⌘/Ctrl+C',
     network: 'Envoyez {ticker} uniquement sur le réseau {network}.',
     networkLines: {
-      eth: 'Envoyez {ticker} ou tout autre jeton sur {network} ou sur un layer 2 comme Base, Arbitrum ou Optimism.',
+      eth: 'Envoyez {ticker} ou tout jeton sur {network} ou un layer 2.',
       sol: 'Envoyez {ticker} ou tout autre jeton sur le réseau {network}.',
       robinhood: 'Envoyez {ticker} ou tout autre jeton sur le réseau {network}.',
     },
@@ -64,7 +64,7 @@ export const support: Dict['support'] = {
     scan: 'Scannez avec votre wallet',
     qrAlt: 'QR code de l’adresse {name}',
     notes: {
-      eth: 'USDC, USDT et les autres jetons arrivent à la même adresse sur chacun. Pour Robinhood Chain, utilisez plutôt son adresse dédiée.',
+      eth: 'Les layers 2 comme Base, Arbitrum et Optimism fonctionnent aussi. USDC, USDT et les autres jetons arrivent à la même adresse sur chacun. Pour Robinhood Chain, utilisez plutôt son adresse dédiée.',
       sol: 'USDC, USDT et les autres jetons SPL arrivent à la même adresse.',
       robinhood: 'Les jetons arrivent à la même adresse. Pour Ethereum ou un autre layer 2, utilisez plutôt l’adresse Ethereum.',
     },

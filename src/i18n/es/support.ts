@@ -50,7 +50,7 @@ export const support: Dict['support'] = {
     copyFailed: 'Pulsa ⌘/Ctrl+C',
     network: 'Envía {ticker} solo por la red {network}.',
     networkLines: {
-      eth: 'Envía {ticker} o cualquier otro token por {network} o por una capa 2 como Base, Arbitrum u Optimism.',
+      eth: 'Envía {ticker} o cualquier token por {network} o una capa 2.',
       sol: 'Envía {ticker} o cualquier otro token por la red {network}.',
       robinhood: 'Envía {ticker} o cualquier otro token por la red {network}.',
     },
@@ -64,7 +64,7 @@ export const support: Dict['support'] = {
     scan: 'Escanéalo con tu wallet',
     qrAlt: 'Código QR de la dirección de {name}',
     notes: {
-      eth: 'USDC, USDT y otros tokens llegan a la misma dirección en todas. Para Robinhood Chain, usa su propia dirección.',
+      eth: 'También sirven capas 2 como Base, Arbitrum u Optimism. USDC, USDT y otros tokens llegan a la misma dirección en todas. Para Robinhood Chain, usa su propia dirección.',
       sol: 'USDC, USDT y otros tokens SPL llegan a la misma dirección.',
       robinhood: 'Los tokens llegan a la misma dirección. Para Ethereum u otra capa 2, usa la dirección de Ethereum.',
     },
