@@ -120,6 +120,8 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       yahoo: 'Actions et ETF américains, sans clé',
       moex: 'Actions, certificats de dépôt et ETF, avec 15 minutes de retard, sans clé',
       tiingo: 'Forex, métaux, pétrole et CFD sur indices, avec votre propre jeton API gratuit',
+      biquote: 'Forex, métaux, pétrole, indices, actions américaines, crypto et or turc, sans clé',
+      vietcap: 'Actions et indices vietnamiens, sans clé',
       oanda: 'Forex, métaux et CFD sur indices, avec votre propre compte Oanda',
       bitstamp: 'Historique du prix du bitcoin pour la conversion de devises',
       github: 'Recherche et téléchargement des mises à jour',

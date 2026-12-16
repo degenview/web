@@ -120,6 +120,8 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       yahoo: 'US-Aktien und ETFs, ohne Key',
       moex: 'Aktien, Hinterlegungsscheine und ETFs, 15 Minuten verzögert, ohne Key',
       tiingo: 'Forex, Metalle, Öl und Index-CFDs, mit deinem eigenen kostenlosen API-Token',
+      biquote: 'Forex, Metalle, Öl, Indizes, US-Aktien, Krypto und türkisches Gold, ohne Key',
+      vietcap: 'Vietnamesische Aktien und Indizes, ohne Key',
       oanda: 'Forex, Metalle und Index-CFDs, mit deinem eigenen Oanda-Konto',
       bitstamp: 'Bitcoin-Kursverlauf für die Währungsumrechnung',
       github: 'Suche nach und Download von Updates',

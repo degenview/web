@@ -124,6 +124,8 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       yahoo: '美股和 ETF，无需密钥',
       moex: '股票、存托凭证和 ETF，延迟 15 分钟，无需密钥',
       tiingo: '外汇、贵金属、原油和指数 CFD，使用你自己的免费 API 令牌',
+      biquote: '外汇、贵金属、原油、指数、美股、加密货币和土耳其黄金，无需密钥',
+      vietcap: '越南股票和指数，无需密钥',
       oanda: '外汇、贵金属和指数 CFD，使用你自己的 Oanda 账户',
       bitstamp: '用于货币换算的比特币价格历史',
       github: '检查和下载更新',
