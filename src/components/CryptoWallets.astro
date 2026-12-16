@@ -1,7 +1,8 @@
 ---
 // Wallets on /support/: one bordered box with a tab per network, the matching address panel and a safety note.
 // The tabs are a plain radio group and CSS (:has) shows the matching panel, so it works without JavaScript and with
-// arrow keys. Only one QR code is on screen at a time, so a phone camera can't pick up a neighbour's.
+// arrow keys. Only one QR code is on screen at a time, so a phone camera can't pick up a neighbour's. The panels share
+// the height of the tallest and each grid fills its panel (md:h-full), so the QR code stays put when switching tabs.
 // Colours are the site's own (accent blue to purple); the network marks are single-colour like the OS icons.
 // Copy buttons need initCopy() and [data-copy-labels] on the page.
 import CoinMark from './CoinMark.astro';
@@ -51,7 +52,7 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
         const parts = groups(w.address);
         return (
           <li class="wallet-panel min-w-0 p-5 sm:p-8 lg:p-10" data-wallet={w.id}>
-            <div class="grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
+            <div class="grid items-center gap-8 md:h-full md:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
               <div class="min-w-0 md:order-last">
                 <div class="flex items-center gap-3">
                   <CoinMark id={w.id} class="size-8 text-accent-text sm:size-9" />
