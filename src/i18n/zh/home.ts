@@ -52,12 +52,13 @@ export const home: Dict['home'] = {
       eyebrow: '市场与实时数据',
       title: '所有市场，一个屏幕。',
       blurb:
-        '并排搜索 Binance、Coinbase、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp、CoinGecko 和 DEXScreener，添加美股，还能把 Polymarket 和 Kalshi 当作概率来画图。',
+        '并排搜索 Binance、Coinbase、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp、Hyperliquid、CoinGecko 和 DEXScreener，添加美股，还能把 Polymarket 和 Kalshi 当作概率来画图。',
       bullets: [
-        '来自 Binance、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp 和 Coinbase 的实时价格',
+        '来自 Binance、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp、Hyperliquid 和 Coinbase 的实时价格',
         '通过 Yahoo Finance 获取美股行情，无需密钥',
         '莫斯科交易所的股票和 ETF，延迟 15 分钟，无需密钥',
-        '通过 Tiingo 或 Oanda 获取外汇、贵金属和指数 CFD 行情，使用你自己的令牌',
+        '来自 Vietcap 的越南股票和指数，无需密钥',
+        '通过 biquote（无需密钥）、Tiingo 或 Oanda（使用你自己的令牌）获取外汇、贵金属和指数 CFD 行情',
         '大多数数据源无需 API 密钥',
       ],
       alt: 'DegenView 在同一个多图表布局中显示 BTC、ETH、SOL 图表和一张 Polymarket 概率图',

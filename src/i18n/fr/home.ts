@@ -50,12 +50,13 @@ export const home: Dict['home'] = {
       eyebrow: 'Marchés et données en direct',
       title: 'Tous les marchés, un seul écran.',
       blurb:
-        'Cherchez sur Binance, Coinbase, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, CoinGecko et DEXScreener côte à côte, ajoutez des actions américaines et affichez Polymarket et Kalshi sous forme de probabilités.',
+        'Cherchez sur Binance, Coinbase, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, Hyperliquid, CoinGecko et DEXScreener côte à côte, ajoutez des actions américaines et affichez Polymarket et Kalshi sous forme de probabilités.',
       bullets: [
-        'Prix en direct de Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp et Coinbase',
+        'Prix en direct de Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, Hyperliquid et Coinbase',
         'Actions américaines via Yahoo Finance, sans clé',
         'Actions et ETF de la Bourse de Moscou, avec 15 minutes de retard, sans clé',
-        'Forex, métaux et CFD sur indices via Tiingo ou Oanda, avec votre propre jeton',
+        'Actions et indices vietnamiens de Vietcap, sans clé',
+        'Forex, métaux et CFD sur indices via biquote (sans clé), Tiingo ou Oanda (avec votre propre jeton)',
         'Pas de clé API pour la plupart des sources',
       ],
       alt: 'DegenView avec des graphiques BTC, ETH et SOL et un graphique de probabilité Polymarket dans une même mise en page multigraphique',
