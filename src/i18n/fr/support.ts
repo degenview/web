@@ -55,6 +55,10 @@ export const support: Dict['support'] = {
       robinhood: 'Envoyez {ticker} ou tout autre jeton sur le réseau {network}.',
     },
     addressLabel: 'Adresse {name}',
+    /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
+    recipientLabel: 'Destinataire',
+    /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
+    recipientNote: 'Les plateformes d’échange demandent à qui est destiné un retrait. Saisissez ce nom exactement comme affiché.',
     safety: 'Ne copiez les adresses que depuis cette page, et comparez les premiers et derniers caractères après avoir collé.',
     choose: 'Choisissez un réseau',
     scan: 'Scannez avec votre wallet',

@@ -6,7 +6,7 @@
 // Copy buttons need initCopy() and [data-copy-labels] on the page.
 import CoinMark from './CoinMark.astro';
 import QrCode from './QrCode.astro';
-import { WALLETS, type Wallet } from '../data/support';
+import { RECIPIENT, WALLETS, type Wallet } from '../data/support';
 import { fmt, getLang, useT } from '../i18n';
 
 const t = useT(getLang(Astro.url)).support.crypto;
@@ -64,7 +64,10 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
                 <div class="mt-6 overflow-hidden rounded-lg border border-[var(--hair)] bg-bg">
                   <p class="mono-label border-b border-[var(--hair)] bg-[var(--tile)] px-4 py-2.5">{fmt(t.addressLabel, { name: w.name })}</p>
                   <p class="px-4 py-3.5"><code id={`addr-${w.id}`} translate="no" class="address block select-all font-mono text-sm leading-relaxed [-webkit-user-select:all] sm:text-base">{parts.map((part, i) => <><span class:list={['chunk', (i === 0 || i === parts.length - 1) && 'edge']}>{part}</span><wbr /></>)}</code></p>
+                  <p class="mono-label border-y border-[var(--hair)] bg-[var(--tile)] px-4 py-2.5">{t.recipientLabel}</p>
+                  <p translate="no" class="px-4 py-3.5 font-medium sm:text-base">{RECIPIENT}</p>
                 </div>
+                <p class="mt-2 text-sm text-muted">{t.recipientNote}</p>
 
                 <button
                   type="button"
