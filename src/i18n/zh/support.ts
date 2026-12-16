@@ -56,6 +56,9 @@ export const support: Dict['support'] = {
     addressLabel: '{name} 地址',
     /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
     recipientLabel: '收款人',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: '显示',
+    recipientHide: '隐藏',
     /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
     recipientNote: '交易所会询问提现的收款人。请按此处显示的内容原样填写这个姓名。',
     safety: '只从本页面复制地址，粘贴后请核对开头和结尾的几个字符。',

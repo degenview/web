@@ -57,6 +57,9 @@ export const support: Dict['support'] = {
     addressLabel: 'Dirección de {name}',
     /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
     recipientLabel: 'Destinatario',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: 'Mostrar',
+    recipientHide: 'Ocultar',
     /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
     recipientNote: 'Los exchanges preguntan a nombre de quién va el envío. Escribe este nombre tal como aparece.',
     safety: 'Copia las direcciones solo de esta página y compara los primeros y los últimos caracteres después de pegar.',

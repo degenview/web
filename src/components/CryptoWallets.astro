@@ -64,8 +64,16 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
                 <div class="mt-6 overflow-hidden rounded-lg border border-[var(--hair)] bg-bg">
                   <p class="mono-label border-b border-[var(--hair)] bg-[var(--tile)] px-4 py-2.5">{fmt(t.addressLabel, { name: w.name })}</p>
                   <p class="px-4 py-3.5"><code id={`addr-${w.id}`} translate="no" class="address block select-all font-mono text-sm leading-relaxed [-webkit-user-select:all] sm:text-base">{parts.map((part, i) => <><span class:list={['chunk', (i === 0 || i === parts.length - 1) && 'edge']}>{part}</span><wbr /></>)}</code></p>
-                  <p class="mono-label border-y border-[var(--hair)] bg-[var(--tile)] px-4 py-2.5">{t.recipientLabel}</p>
-                  <p translate="no" class="px-4 py-3.5 font-medium sm:text-base">{RECIPIENT}</p>
+                  <details class="recipient border-t border-[var(--hair)]">
+                    <summary class="mono-label flex cursor-pointer list-none items-center justify-between gap-3 bg-[var(--tile)] px-4 py-2.5">
+                      <span>{t.recipientLabel}</span>
+                      <span class="flex items-center gap-1.5">
+                        <span class="when-closed">{t.recipientShow}</span><span class="when-open">{t.recipientHide}</span>
+                        <svg viewBox="0 0 24 24" class="chevron size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      </span>
+                    </summary>
+                    <p translate="no" class="border-t border-[var(--hair)] px-4 py-3.5 font-medium sm:text-base">{RECIPIENT}</p>
+                  </details>
                 </div>
                 <p class="mt-2 text-sm text-muted">{t.recipientNote}</p>
 
@@ -109,6 +117,16 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
 <style>
   /* Network names and addresses are safety text: never auto-hyphenate them ("Ro-binhood"). */
   .wallets :is(p, h3, span) { hyphens: manual; }
+
+  /* The recipient's name is folded away until asked for: a native <details>, so it needs no script. */
+  .recipient summary::-webkit-details-marker { display: none; }
+  .recipient summary:hover { color: var(--fg); }
+  .recipient summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+  .recipient .when-open { display: none; }
+  .recipient[open] .when-closed { display: none; }
+  .recipient[open] .when-open { display: inline; }
+  .chevron { transition: transform .2s; }
+  .recipient[open] .chevron { transform: rotate(180deg); }
 
   .box { overflow: hidden; border: 1px solid var(--hair); border-radius: .75rem; background-color: var(--tile); }
 

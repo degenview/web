@@ -60,6 +60,9 @@ export const support = {
     addressLabel: '{name} address',
     /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
     recipientLabel: 'Recipient',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: 'Show',
+    recipientHide: 'Hide',
     /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
     recipientNote: 'Exchanges ask who a withdrawal is for. Enter this name exactly as shown.',
     safety: 'Only copy addresses from this page, and compare the first and last characters after you paste.',

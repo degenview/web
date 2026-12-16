@@ -7,11 +7,11 @@ export const DOCS_REPO_URL = 'https://github.com/degenview/docs';
 export const ISSUES_URL = `${REPO_URL}/issues`;
 
 /**
- * Who the wallets belong to. Shown beside every address: an exchange must ask its customer for the beneficiary's name
+ * Who the wallets belong to. Shown (folded away until clicked) beside every address: an exchange must ask its customer for the beneficiary's name
  * when they withdraw to a wallet (EU Transfer of Funds Regulation, in force since 30 Dec 2024), and a blank answer can
  * block the withdrawal. Must be the person who controls the wallets.
  */
-export const RECIPIENT = 'Nico Oelgart';
+export const RECIPIENT = 'Nicolas Oelgart';
 
 /** One address people can send crypto to. */
 export interface Wallet {
