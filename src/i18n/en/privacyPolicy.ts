@@ -124,6 +124,7 @@ export const privacyPolicy = {
       tiingo: 'Forex, metals, oil and index CFDs, with your own free API token',
       biquote: 'Forex, metals, oil, indices, US shares, crypto and Turkish gold, no key needed',
       vietcap: 'Vietnamese shares and indices, no key needed',
+      deriv: 'Synthetic indices, no key needed',
       oanda: 'Forex, metals and index CFDs, with your own Oanda account',
       bitstamp: 'Bitcoin price history for currency conversion',
       github: 'Checking for and downloading updates',
