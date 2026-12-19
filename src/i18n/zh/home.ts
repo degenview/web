@@ -52,7 +52,7 @@ export const home: Dict['home'] = {
       eyebrow: '市场与实时数据',
       title: '所有市场，一个屏幕。',
       blurb:
-        '并排搜索 Binance、Coinbase、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp、Hyperliquid、CoinGecko 和 DEXScreener，添加美股，还能把 Polymarket 和 Kalshi 当作概率来画图。',
+        '并排搜索 Binance、Coinbase、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp、Robinhood、Hyperliquid、CoinGecko 和 DEXScreener，添加美股，还能把 Polymarket 和 Kalshi 当作概率来画图。',
       bullets: [
         '来自 Binance、OKX、Kraken、Bybit、Bitget、KuCoin、Gate.io、MEXC、Bitvavo、Bitstamp、Hyperliquid 和 Coinbase 的实时价格',
         '通过 Yahoo Finance 获取美股行情，无需密钥',
