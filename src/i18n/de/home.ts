@@ -58,6 +58,7 @@ export const home: Dict['home'] = {
         'Aktien und ETFs der Moskauer Börse, 15 Minuten verzögert, ohne Key',
         'Vietnamesische Aktien und Indizes von Vietcap, ohne Key',
         'Forex, Metalle und Index-CFDs über biquote (ohne Key), Tiingo oder Oanda (mit eigenem Token)',
+        'Die Kurse deines MetaTrader-5-Brokers über die kostenlose DegenView MT5 Bridge für Windows',
         'Für die meisten Quellen kein API-Key nötig',
       ],
       alt: 'DegenView mit BTC-, ETH- und SOL-Charts und einem Polymarket-Wahrscheinlichkeitschart in einem Multi-Chart-Layout',

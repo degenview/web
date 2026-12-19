@@ -57,6 +57,7 @@ export const home = {
         'Moscow Exchange shares and ETFs, 15 minutes delayed, no key needed',
         'Vietnamese shares and indices from Vietcap, no key needed',
         'Forex, metals and index CFDs via biquote (no key), Tiingo or Oanda (with your own token)',
+        'Your MetaTrader 5 broker’s prices, through the free DegenView MT5 Bridge for Windows',
         'No API key for most sources',
       ],
       alt: 'DegenView with BTC, ETH and SOL charts and a Polymarket probability chart in one multi-chart layout',
