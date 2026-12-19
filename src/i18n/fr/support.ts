@@ -50,17 +50,24 @@ export const support: Dict['support'] = {
     copyFailed: 'Appuyez sur ⌘/Ctrl+C',
     network: 'Envoyez {ticker} uniquement sur le réseau {network}.',
     networkLines: {
-      eth: 'Envoyez {ticker} ou tout autre jeton sur {network} ou sur un layer 2 comme Base, Arbitrum ou Optimism.',
+      eth: 'Envoyez {ticker} ou tout jeton sur {network} ou un layer 2.',
       sol: 'Envoyez {ticker} ou tout autre jeton sur le réseau {network}.',
       robinhood: 'Envoyez {ticker} ou tout autre jeton sur le réseau {network}.',
     },
     addressLabel: 'Adresse {name}',
+    /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
+    recipientLabel: 'Destinataire',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: 'Afficher',
+    recipientHide: 'Masquer',
+    /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
+    recipientNote: 'Les plateformes d’échange demandent à qui est destiné un retrait. Saisissez ce nom exactement comme affiché.',
     safety: 'Ne copiez les adresses que depuis cette page, et comparez les premiers et derniers caractères après avoir collé.',
     choose: 'Choisissez un réseau',
     scan: 'Scannez avec votre wallet',
     qrAlt: 'QR code de l’adresse {name}',
     notes: {
-      eth: 'USDC, USDT et les autres jetons arrivent à la même adresse sur chacun. Pour Robinhood Chain, utilisez plutôt son adresse dédiée.',
+      eth: 'Les layers 2 comme Base, Arbitrum et Optimism fonctionnent aussi. USDC, USDT et les autres jetons arrivent à la même adresse sur chacun. Pour Robinhood Chain, utilisez plutôt son adresse dédiée.',
       sol: 'USDC, USDT et les autres jetons SPL arrivent à la même adresse.',
       robinhood: 'Les jetons arrivent à la même adresse. Pour Ethereum ou un autre layer 2, utilisez plutôt l’adresse Ethereum.',
     },

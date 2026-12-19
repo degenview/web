@@ -50,17 +50,24 @@ export const support: Dict['support'] = {
     copyFailed: 'Pulsa ⌘/Ctrl+C',
     network: 'Envía {ticker} solo por la red {network}.',
     networkLines: {
-      eth: 'Envía {ticker} o cualquier otro token por {network} o por una capa 2 como Base, Arbitrum u Optimism.',
+      eth: 'Envía {ticker} o cualquier token por {network} o una capa 2.',
       sol: 'Envía {ticker} o cualquier otro token por la red {network}.',
       robinhood: 'Envía {ticker} o cualquier otro token por la red {network}.',
     },
     addressLabel: 'Dirección de {name}',
+    /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
+    recipientLabel: 'Destinatario',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: 'Mostrar',
+    recipientHide: 'Ocultar',
+    /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
+    recipientNote: 'Los exchanges preguntan a nombre de quién va el envío. Escribe este nombre tal como aparece.',
     safety: 'Copia las direcciones solo de esta página y compara los primeros y los últimos caracteres después de pegar.',
     choose: 'Elige una red',
     scan: 'Escanéalo con tu wallet',
     qrAlt: 'Código QR de la dirección de {name}',
     notes: {
-      eth: 'USDC, USDT y otros tokens llegan a la misma dirección en todas. Para Robinhood Chain, usa su propia dirección.',
+      eth: 'También sirven capas 2 como Base, Arbitrum u Optimism. USDC, USDT y otros tokens llegan a la misma dirección en todas. Para Robinhood Chain, usa su propia dirección.',
       sol: 'USDC, USDT y otros tokens SPL llegan a la misma dirección.',
       robinhood: 'Los tokens llegan a la misma dirección. Para Ethereum u otra capa 2, usa la dirección de Ethereum.',
     },

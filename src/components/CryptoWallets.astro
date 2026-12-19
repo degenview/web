@@ -1,12 +1,13 @@
 ---
 // Wallets on /support/: one bordered box with a tab per network, the matching address panel and a safety note.
 // The tabs are a plain radio group and CSS (:has) shows the matching panel, so it works without JavaScript and with
-// arrow keys. Only one QR code is on screen at a time, so a phone camera can't pick up a neighbour's.
+// arrow keys. Only one QR code is on screen at a time, so a phone camera can't pick up a neighbour's. The panels share
+// the height of the tallest and each grid fills its panel (md:h-full), so the QR code stays put when switching tabs.
 // Colours are the site's own (accent blue to purple); the network marks are single-colour like the OS icons.
 // Copy buttons need initCopy() and [data-copy-labels] on the page.
 import CoinMark from './CoinMark.astro';
 import QrCode from './QrCode.astro';
-import { WALLETS, type Wallet } from '../data/support';
+import { RECIPIENT, WALLETS, type Wallet } from '../data/support';
 import { fmt, getLang, useT } from '../i18n';
 
 const t = useT(getLang(Astro.url)).support.crypto;
@@ -51,7 +52,7 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
         const parts = groups(w.address);
         return (
           <li class="wallet-panel min-w-0 p-5 sm:p-8 lg:p-10" data-wallet={w.id}>
-            <div class="grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
+            <div class="grid items-center gap-8 md:h-full md:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
               <div class="min-w-0 md:order-last">
                 <div class="flex items-center gap-3">
                   <CoinMark id={w.id} class="size-8 text-accent-text sm:size-9" />
@@ -64,7 +65,18 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
                 <div class="mt-6 overflow-hidden rounded-lg border border-[var(--hair)] bg-bg">
                   <p class="mono-label border-b border-[var(--hair)] bg-[var(--tile)] px-4 py-2.5">{fmt(t.addressLabel, { name: w.name })}</p>
                   <p class="px-4 py-3.5"><code id={`addr-${w.id}`} translate="no" class="address block select-all font-mono text-sm leading-relaxed [-webkit-user-select:all] sm:text-base">{parts.map((part, i) => <><span class:list={['chunk', (i === 0 || i === parts.length - 1) && 'edge']}>{part}</span><wbr /></>)}</code></p>
+                  <details class="recipient border-t border-[var(--hair)]">
+                    <summary class="mono-label flex cursor-pointer list-none items-center justify-between gap-3 bg-[var(--tile)] px-4 py-2.5">
+                      <span>{t.recipientLabel}</span>
+                      <span class="flex items-center gap-1.5">
+                        <span class="when-closed">{t.recipientShow}</span><span class="when-open">{t.recipientHide}</span>
+                        <svg viewBox="0 0 24 24" class="chevron size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      </span>
+                    </summary>
+                    <p translate="no" class="border-t border-[var(--hair)] px-4 py-3.5 font-medium sm:text-base">{RECIPIENT}</p>
+                  </details>
                 </div>
+                <p class="mt-2 text-sm text-muted">{t.recipientNote}</p>
 
                 <button
                   type="button"
@@ -106,6 +118,16 @@ const showChecked = WALLETS.map((w) => `.wallets:has(input[value="${w.id}"]:chec
 <style>
   /* Network names and addresses are safety text: never auto-hyphenate them ("Ro-binhood"). */
   .wallets :is(p, h3, span) { hyphens: manual; }
+
+  /* The recipient's name is folded away until asked for: a native <details>, so it needs no script. */
+  .recipient summary::-webkit-details-marker { display: none; }
+  .recipient summary:hover { color: var(--fg); }
+  .recipient summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+  .recipient .when-open { display: none; }
+  .recipient[open] .when-closed { display: none; }
+  .recipient[open] .when-open { display: inline; }
+  .chevron { transition: transform .2s; }
+  .recipient[open] .chevron { transform: rotate(180deg); }
 
   .box { overflow: hidden; border: 1px solid var(--hair); border-radius: .75rem; background-color: var(--tile); }
 
