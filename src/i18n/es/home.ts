@@ -58,6 +58,7 @@ export const home: Dict['home'] = {
         'Acciones de EE. UU. con Yahoo Finance, sin clave',
         'Acciones y ETF de la Bolsa de Moscú, con 15 minutos de retraso, sin clave',
         'Acciones e índices de Vietnam desde Vietcap, sin clave',
+        'Índices sintéticos de Deriv con precios en vivo, sin clave',
         'Forex, metales y CFD sobre índices con biquote (sin clave), Tiingo u Oanda (con tu propio token)',
         'Sin clave de API en casi todas las fuentes',
       ],
