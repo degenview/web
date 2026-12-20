@@ -126,6 +126,7 @@ export const privacyPolicy = {
       vietcap: 'Vietnamese shares and indices, no key needed',
       oanda: 'Forex, metals and index CFDs, with your own Oanda account',
       bitstamp: 'Bitcoin price history for currency conversion',
+      bitpanda: 'Crypto prices and charts, and trading if you connect it, with your own API key',
       github: 'Checking for and downloading updates',
       x: 'Previews of X posts you add as cards',
       openai: 'AI assistant, only if you add your own API key',

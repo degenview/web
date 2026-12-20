@@ -128,6 +128,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       vietcap: '越南股票和指数，无需密钥',
       oanda: '外汇、贵金属和指数 CFD，使用你自己的 Oanda 账户',
       bitstamp: '用于货币换算的比特币价格历史',
+      bitpanda: '加密货币价格和图表，以及连接后的交易，使用你自己的 API 密钥',
       github: '检查和下载更新',
       x: '你添加为卡片的 X 帖子的预览',
       openai: 'AI 助手，仅在你添加自己的 API 密钥时使用',
