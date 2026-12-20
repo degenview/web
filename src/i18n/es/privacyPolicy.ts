@@ -126,6 +126,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       tiingo: 'Forex, metales, petróleo y CFD sobre índices, con tu propio token de API gratuito',
       biquote: 'Forex, metales, petróleo, índices, acciones de EE. UU., cripto y oro turco, sin clave',
       vietcap: 'Acciones e índices de Vietnam, sin clave',
+      deriv: 'Índices sintéticos, sin clave',
       oanda: 'Forex, metales y CFD sobre índices, con tu propia cuenta de Oanda',
       bitstamp: 'Historial de precios de bitcoin para la conversión de divisas',
       bitpanda: 'Precios y gráficos de cripto, y operaciones si lo conectas, con tu propia clave de API',

@@ -57,6 +57,7 @@ export const home: Dict['home'] = {
         'US-Aktien über Yahoo Finance, ohne Key',
         'Aktien und ETFs der Moskauer Börse, 15 Minuten verzögert, ohne Key',
         'Vietnamesische Aktien und Indizes von Vietcap, ohne Key',
+        'Synthetische Indizes von Deriv mit Live-Kursen, ohne Key',
         'Forex, Metalle und Index-CFDs über biquote (ohne Key), Tiingo oder Oanda (mit eigenem Token)',
         'Die Kurse deines MetaTrader-5-Brokers über die kostenlose DegenView MT5 Bridge für Windows',
         'Für die meisten Quellen kein API-Key nötig',

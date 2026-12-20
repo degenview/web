@@ -58,6 +58,7 @@ export const home: Dict['home'] = {
         '通过 Yahoo Finance 获取美股行情，无需密钥',
         '莫斯科交易所的股票和 ETF，延迟 15 分钟，无需密钥',
         '来自 Vietcap 的越南股票和指数，无需密钥',
+        'Deriv 合成指数，实时价格，无需密钥',
         '通过 biquote（无需密钥）、Tiingo 或 Oanda（使用你自己的令牌）获取外汇、贵金属和指数 CFD 行情',
         '通过免费的 Windows 版 DegenView MT5 Bridge 获取你的 MetaTrader 5 券商报价',
         '大多数数据源无需 API 密钥',

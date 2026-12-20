@@ -58,6 +58,7 @@ export const home: Dict['home'] = {
         'Yahoo Finance से US स्टॉक, बिना key के',
         'मॉस्को एक्सचेंज के शेयर और ETF, 15 मिनट की देरी से, बिना key के',
         'Vietcap से वियतनाम के शेयर और इंडेक्स, बिना key के',
+        'Deriv के सिंथेटिक इंडेक्स, लाइव कीमतों के साथ, बिना key के',
         'biquote (बिना key के), Tiingo या Oanda (आपके अपने token के साथ) से फ़ॉरेक्स, मेटल और इंडेक्स CFD',
         'आपके MetaTrader 5 ब्रोकर की कीमतें, Windows के लिए मुफ़्त DegenView MT5 Bridge से',
         'ज़्यादातर सोर्स के लिए API key नहीं चाहिए',

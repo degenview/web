@@ -126,6 +126,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       tiingo: '外汇、贵金属、原油和指数 CFD，使用你自己的免费 API 令牌',
       biquote: '外汇、贵金属、原油、指数、美股、加密货币和土耳其黄金，无需密钥',
       vietcap: '越南股票和指数，无需密钥',
+      deriv: '合成指数，无需密钥',
       oanda: '外汇、贵金属和指数 CFD，使用你自己的 Oanda 账户',
       bitstamp: '用于货币换算的比特币价格历史',
       bitpanda: '加密货币价格和图表，以及连接后的交易，使用你自己的 API 密钥',
