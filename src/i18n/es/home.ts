@@ -60,6 +60,7 @@ export const home: Dict['home'] = {
         'Acciones e índices de Vietnam desde Vietcap, sin clave',
         'Forex, metales y CFD sobre índices con biquote (sin clave), Tiingo u Oanda (con tu propio token)',
         'Los precios de tu bróker de MetaTrader 5, con DegenView MT5 Bridge, gratis y para Windows',
+        'Los precios de tu bróker de cTrader, con DegenView cTrader Bridge, gratis',
         'Sin clave de API en casi todas las fuentes',
       ],
       alt: 'DegenView con gráficos de BTC, ETH y SOL y un gráfico de probabilidad de Polymarket en un mismo diseño multigráfico',

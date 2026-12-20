@@ -125,6 +125,7 @@ export const privacyPolicy = {
       biquote: 'Forex, metals, oil, indices, US shares, crypto and Turkish gold, no key needed',
       vietcap: 'Vietnamese shares and indices, no key needed',
       oanda: 'Forex, metals and index CFDs, with your own Oanda account',
+      ctrader: 'Forex, metals, crypto and index CFDs from your own cTrader broker. DegenView reads them from the DegenView cTrader Bridge on your computer. The bridge connects to cTrader with your own keys, which DegenView never sees',
       bitstamp: 'Bitcoin price history for currency conversion',
       bitpanda: 'Crypto prices and charts, and trading if you connect it, with your own API key',
       github: 'Checking for and downloading updates',

@@ -127,6 +127,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       biquote: 'फ़ॉरेक्स, मेटल, तेल, इंडेक्स, अमेरिकी शेयर, क्रिप्टो और तुर्की सोना, बिना key के',
       vietcap: 'वियतनाम के शेयर और इंडेक्स, बिना key के',
       oanda: 'फ़ॉरेक्स, मेटल और इंडेक्स CFD, आपके अपने Oanda अकाउंट के साथ',
+      ctrader: 'आपके अपने cTrader ब्रोकर के फ़ॉरेक्स, मेटल, क्रिप्टो और इंडेक्स CFD। DegenView इन्हें आपके कंप्यूटर पर चल रहे DegenView cTrader Bridge से पढ़ता है। Bridge आपकी अपनी keys से cTrader से जुड़ता है, जिन्हें DegenView कभी नहीं देखता',
       bitstamp: 'मुद्रा रूपांतरण के लिए बिटकॉइन का कीमत इतिहास',
       bitpanda: 'क्रिप्टो कीमतें और chart, और कनेक्ट करने पर ट्रेडिंग, आपकी अपनी API key के साथ',
       github: 'अपडेट जाँचना और download करना',
