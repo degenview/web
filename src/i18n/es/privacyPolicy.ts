@@ -127,6 +127,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       biquote: 'Forex, metales, petróleo, índices, acciones de EE. UU., cripto y oro turco, sin clave',
       vietcap: 'Acciones e índices de Vietnam, sin clave',
       oanda: 'Forex, metales y CFD sobre índices, con tu propia cuenta de Oanda',
+      ctrader: 'Forex, metales, criptomonedas y CFD sobre índices de tu propio bróker de cTrader. DegenView los lee de DegenView cTrader Bridge, en tu equipo. El puente se conecta a cTrader con tus propias claves, que DegenView nunca ve',
       bitstamp: 'Historial de precios de bitcoin para la conversión de divisas',
       bitpanda: 'Precios y gráficos de cripto, y operaciones si lo conectas, con tu propia clave de API',
       github: 'Buscar y descargar actualizaciones',

@@ -58,6 +58,7 @@ export const home: Dict['home'] = {
         'Actions et indices vietnamiens de Vietcap, sans clé',
         'Forex, métaux et CFD sur indices via biquote (sans clé), Tiingo ou Oanda (avec votre propre jeton)',
         'Les prix de votre courtier MetaTrader 5, via DegenView MT5 Bridge, gratuit pour Windows',
+        'Les prix de votre courtier cTrader, via DegenView cTrader Bridge, gratuit',
         'Pas de clé API pour la plupart des sources',
       ],
       alt: 'DegenView avec des graphiques BTC, ETH et SOL et un graphique de probabilité Polymarket dans une même mise en page multigraphique',

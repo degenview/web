@@ -60,6 +60,7 @@ export const home: Dict['home'] = {
         'Vietcap से वियतनाम के शेयर और इंडेक्स, बिना key के',
         'biquote (बिना key के), Tiingo या Oanda (आपके अपने token के साथ) से फ़ॉरेक्स, मेटल और इंडेक्स CFD',
         'आपके MetaTrader 5 ब्रोकर की कीमतें, Windows के लिए मुफ़्त DegenView MT5 Bridge से',
+        'आपके cTrader ब्रोकर की कीमतें, मुफ़्त DegenView cTrader Bridge से',
         'ज़्यादातर सोर्स के लिए API key नहीं चाहिए',
       ],
       alt: 'एक multi-chart लेआउट में BTC, ETH और SOL के chart और Polymarket प्रोबेबिलिटी chart के साथ DegenView',
