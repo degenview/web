@@ -124,6 +124,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       vietcap: 'Vietnamesische Aktien und Indizes, ohne Key',
       oanda: 'Forex, Metalle und Index-CFDs, mit deinem eigenen Oanda-Konto',
       bitstamp: 'Bitcoin-Kursverlauf für die Währungsumrechnung',
+      bitpanda: 'Krypto-Kurse und Charts, und Handel, wenn du es verbindest, mit deinem eigenen API-Key',
       github: 'Suche nach und Download von Updates',
       x: 'Vorschauen von X-Beiträgen, die du als Karten hinzufügst',
       openai: 'KI-Assistent, nur wenn du deinen eigenen API-Key hinzufügst',
