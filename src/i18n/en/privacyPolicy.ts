@@ -122,6 +122,7 @@ export const privacyPolicy = {
       yahoo: 'US stocks and ETFs, no key needed',
       moex: 'Shares, depositary receipts and ETFs, 15 minutes delayed, no key needed',
       tiingo: 'Forex, metals, oil and index CFDs, with your own free API token',
+      twelvedata: 'US stocks and ETFs, forex, metals and crypto prices and charts, with your own free API key',
       biquote: 'Forex, metals, oil, indices, US shares, crypto and Turkish gold, no key needed',
       vietcap: 'Vietnamese shares and indices, no key needed',
       oanda: 'Forex, metals and index CFDs, with your own Oanda account',
