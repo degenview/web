@@ -26,9 +26,11 @@ import moex from '../assets/sources/moex.svg';
 import tiingo from '../assets/sources/tiingo.svg';
 import twelvedata from '../assets/sources/twelvedata.svg';
 import oanda from '../assets/sources/oanda.svg';
-import { getLang, useT } from '../i18n';
+import { getLang, localePath, useT } from '../i18n';
 
-const t = useT(getLang(Astro.url)).home.sources;
+const lang = getLang(Astro.url);
+const t = useT(lang).home.sources;
+const setup = useT(lang).dataSetup.homeLink;
 
 const sources = [
   { name: 'Binance', img: binance }, { name: 'Coinbase', img: coinbase }, { name: 'OKX', img: okx },
@@ -63,6 +65,7 @@ const sources = [
           }
         </div>
       </div>
+      <a class="halo py-1 text-sm font-medium text-accent-text underline underline-offset-4" href={localePath(lang, '/data-setup/')}>{setup}</a>
     </div>
   </div>
 </section>

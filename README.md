@@ -26,6 +26,7 @@
 | :-- | :-- |
 | [**Home**](https://degenview.app) | The pitch: multi-chart layouts, local Pine Script, MCP, portfolios, paper trading, replay and 18 chart types |
 | [**Pine Studio**](https://degenview.app/pine-studio/) | The Pine Script v6 editor with a real step debugger, profiler and AI help |
+| [**Data setup**](https://degenview.app/data-setup/) | Connecting MetaTrader 5, Interactive Brokers and Twelve Data |
 | [**Download**](https://degenview.app/download/) | Installers for macOS, Windows and Linux, with checksums and install steps |
 | [**TradingView alternative**](https://degenview.app/tradingview-alternative/) | An honest free-vs-free comparison |
 | [**FAQ**](https://degenview.app/faq/) | Searchable answers, grouped by topic |
