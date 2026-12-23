@@ -50,17 +50,24 @@ export const support: Dict['support'] = {
     copyFailed: 'Strg+C drücken',
     network: 'Sende {ticker} nur über das Netzwerk {network}.',
     networkLines: {
-      eth: 'Sende {ticker} oder jeden anderen Token über {network} oder ein Layer 2 wie Base, Arbitrum oder Optimism.',
+      eth: 'Sende {ticker} oder jeden Token über {network} oder Layer 2.',
       sol: 'Sende {ticker} oder jeden anderen Token über das Netzwerk {network}.',
       robinhood: 'Sende {ticker} oder jeden anderen Token über das Netzwerk {network}.',
     },
     addressLabel: '{name}-Adresse',
+    /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
+    recipientLabel: 'Empfänger',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: 'Anzeigen',
+    recipientHide: 'Ausblenden',
+    /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
+    recipientNote: 'Börsen fragen, an wen eine Auszahlung geht. Gib diesen Namen genau so ein, wie er hier steht.',
     safety: 'Kopiere Adressen nur von dieser Seite und vergleiche nach dem Einfügen die ersten und letzten Zeichen.',
     choose: 'Netzwerk wählen',
     scan: 'Mit deiner Wallet-App scannen',
     qrAlt: 'QR-Code der {name}-Adresse',
     notes: {
-      eth: 'USDC, USDT und andere Token kommen auf allen an derselben Adresse an. Für Robinhood Chain nimm stattdessen die eigene Adresse.',
+      eth: 'Auch Layer 2 wie Base, Arbitrum und Optimism funktionieren. USDC, USDT und andere Token kommen auf allen an derselben Adresse an. Für Robinhood Chain nimm stattdessen die eigene Adresse.',
       sol: 'USDC, USDT und andere SPL-Token kommen an derselben Adresse an.',
       robinhood: 'Token kommen an derselben Adresse an. Für Ethereum oder ein anderes Layer 2 nimm stattdessen die Ethereum-Adresse.',
     },

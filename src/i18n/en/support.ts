@@ -52,12 +52,19 @@ export const support = {
     network: 'Send {ticker} on the {network} network only.',
     /** Replaces `network` for a wallet whose address takes more than one network or asset (same placeholders). */
     networkLines: {
-      eth: 'Send {ticker} or any other token on {network} or a layer 2 such as Base, Arbitrum or Optimism.',
+      eth: 'Send {ticker} or any token on {network} or a layer 2.',
       sol: 'Send {ticker} or any other token on the {network} network.',
       robinhood: 'Send {ticker} or any other token on the {network} network.',
     },
     /** `{name}` = asset name. Screen-reader label of the address text. */
     addressLabel: '{name} address',
+    /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
+    recipientLabel: 'Recipient',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: 'Show',
+    recipientHide: 'Hide',
+    /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
+    recipientNote: 'Exchanges ask who a withdrawal is for. Enter this name exactly as shown.',
     safety: 'Only copy addresses from this page, and compare the first and last characters after you paste.',
     /** Legend of the network picker. */
     choose: 'Choose a network',
@@ -66,7 +73,7 @@ export const support = {
     qrAlt: 'QR code of the {name} address',
     /** Optional second line per wallet: what else the address takes, and which of the two ETH addresses is for what. */
     notes: {
-      eth: 'USDC, USDT and other tokens arrive at the same address on each of them. For Robinhood Chain, use its own address instead.',
+      eth: 'Layer 2s such as Base, Arbitrum and Optimism work too. USDC, USDT and other tokens arrive at the same address on each of them. For Robinhood Chain, use its own address instead.',
       sol: 'USDC, USDT and other SPL tokens arrive at the same address.',
       robinhood: 'Tokens arrive at the same address. For Ethereum or another layer 2, use the Ethereum address instead.',
     },

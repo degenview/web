@@ -50,17 +50,24 @@ export const support: Dict['support'] = {
     copyFailed: '⌘/Ctrl+C दबाएँ',
     network: '{ticker} सिर्फ़ {network} नेटवर्क पर भेजें।',
     networkLines: {
-      eth: '{ticker} या कोई भी दूसरा token {network} या Base, Arbitrum, Optimism जैसे layer 2 पर भेजें।',
+      eth: '{ticker} या कोई भी token {network} या layer 2 पर भेजें।',
       sol: '{ticker} या कोई भी दूसरा token {network} नेटवर्क पर भेजें।',
       robinhood: '{ticker} या कोई भी दूसरा token {network} नेटवर्क पर भेजें।',
     },
     addressLabel: '{name} एड्रेस',
+    /** Label of the name an exchange asks for when the donor withdraws to the address. The name itself is `RECIPIENT`. */
+    recipientLabel: 'प्राप्तकर्ता',
+    /** The name is folded away: these label the toggle in its closed and open state. */
+    recipientShow: 'दिखाएँ',
+    recipientHide: 'छिपाएँ',
+    /** Why the name is shown: exchanges (EU travel rule) ask the donor for the beneficiary's name. */
+    recipientNote: 'एक्सचेंज पूछते हैं कि निकासी किसके लिए है। यह नाम ठीक वैसे ही दर्ज करें जैसा यहाँ दिखता है।',
     safety: 'एड्रेस सिर्फ़ इसी पेज से कॉपी करें, और पेस्ट करने के बाद पहले और आख़िरी अक्षर मिलाकर देखें।',
     choose: 'नेटवर्क चुनें',
     scan: 'अपने वॉलेट ऐप से स्कैन करें',
     qrAlt: '{name} एड्रेस का QR कोड',
     notes: {
-      eth: 'USDC, USDT और दूसरे token इन सभी पर इसी एड्रेस पर पहुँचते हैं। Robinhood Chain के लिए उसका अपना एड्रेस इस्तेमाल करें।',
+      eth: 'Base, Arbitrum, Optimism जैसे layer 2 भी चलते हैं। USDC, USDT और दूसरे token इन सभी पर इसी एड्रेस पर पहुँचते हैं। Robinhood Chain के लिए उसका अपना एड्रेस इस्तेमाल करें।',
       sol: 'USDC, USDT और दूसरे SPL token इसी एड्रेस पर पहुँचते हैं।',
       robinhood: 'token इसी एड्रेस पर पहुँचते हैं। Ethereum या किसी और layer 2 के लिए Ethereum एड्रेस इस्तेमाल करें।',
     },
