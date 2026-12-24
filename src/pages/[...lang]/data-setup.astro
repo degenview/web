@@ -1,0 +1,76 @@
+---
+import { getStaticPaths as paths } from '../../i18n/paths';
+export const getStaticPaths = paths;
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import twelvedataLogo from '../../assets/sources/twelvedata.svg';
+import { getLang, useT } from '../../i18n';
+
+const lang = getLang(Astro.url);
+const t = useT(lang).dataSetup;
+
+const DOCS = 'https://docs.degenview.app';
+// Product names are not translated. The docs site has no Interactive Brokers page yet.
+const guides = [
+  { id: 'metatrader-5', name: 'MetaTrader 5', copy: t.metatrader, docs: `${DOCS}/markets/metatrader`, logo: undefined },
+  { id: 'interactive-brokers', name: 'Interactive Brokers', copy: t.ibkr, docs: undefined, logo: undefined },
+  { id: 'twelve-data', name: 'Twelve Data', copy: t.twelveData, docs: `${DOCS}/markets/twelve-data`, logo: twelvedataLogo },
+];
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+<Base
+  title={t.meta.title}
+  description={t.meta.description}
+  path="/data-setup/"
+  breadcrumbs={[[t.meta.breadcrumbHome, '/'], [t.meta.breadcrumbName, '/data-setup/']]}
+>
+  <Header slot="header" />
+
+  <PageHero eyebrow={t.hero.eyebrow} title={t.hero.title} lead={t.hero.lead} width="wide" align="left">
+    <ul class="mt-8 flex flex-wrap gap-2">
+      {guides.map((g) => <li><a class="tag !text-fg" href={`#${g.id}`}>{g.name}</a></li>)}
+    </ul>
+  </PageHero>
+
+  {guides.map((g) => (
+    <section id={g.id} aria-labelledby={`${g.id}-h`} class="scroll-mt-24 py-12 sm:py-16">
+      <div class="container-x">
+        <SectionHead id={`${g.id}-h`} align="left" title={g.name} lead={g.copy.lead} />
+        <div class="glass mt-10 grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:p-10" data-reveal="fade">
+          <dl class="grid min-w-0 content-start gap-6">
+            {g.logo && <Image src={g.logo} alt="" width={40} height={40} class="size-10 rounded object-contain" />}
+            <div>
+              <dt class="mono-label">{t.labels.need}</dt>
+              <dd class="mt-2 text-muted">{g.copy.need}</dd>
+            </div>
+            <div>
+              <dt class="mono-label">{t.labels.get}</dt>
+              <dd class="mt-2 text-muted">{g.copy.get}</dd>
+            </div>
+          </dl>
+          <div class="min-w-0">
+            <ol class="grid gap-6">
+              {g.copy.steps.map((step, i) => (
+                <li class="grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4">
+                  <span class="big-num text-[2.75rem]!" aria-hidden="true">{two(i + 1)}</span>
+                  <span class="min-w-0 pt-1 text-muted" set:html={step} />
+                </li>
+              ))}
+            </ol>
+            <p class="mt-8 border-t border-[var(--hair)] pt-6 text-sm text-muted" set:html={g.copy.note} />
+            {g.docs && (
+              <a class="mt-4 inline-flex items-center py-1 font-mono text-xs font-medium uppercase tracking-[0.12em] text-accent-text underline-offset-4 hover:underline" href={g.docs}>{t.labels.docs}</a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <Footer slot="footer" />
+</Base>
