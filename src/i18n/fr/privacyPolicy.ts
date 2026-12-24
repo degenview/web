@@ -123,6 +123,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       twelvedata: 'Cours et graphiques des actions et ETF américains, du forex, des métaux et des cryptos, avec votre propre clé API gratuite',
       biquote: 'Forex, métaux, pétrole, indices, actions américaines, crypto et or turc, sans clé',
       vietcap: 'Actions et indices vietnamiens, sans clé',
+      dxfeed: 'Cours et graphiques des actions, des indices, du forex et des contrats à terme, avec la démo publique gratuite (quelques instruments, environ 15 minutes de retard) ou votre propre compte dxFeed',
       oanda: 'Forex, métaux et CFD sur indices, avec votre propre compte Oanda',
       bitstamp: 'Historique du prix du bitcoin pour la conversion de devises',
       bitpanda: 'Prix et graphiques crypto, et trading si vous le connectez, avec votre propre clé API',
