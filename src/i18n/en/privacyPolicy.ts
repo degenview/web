@@ -125,6 +125,7 @@ export const privacyPolicy = {
       twelvedata: 'US stocks and ETFs, forex, metals and crypto prices and charts, with your own free API key',
       biquote: 'Forex, metals, oil, indices, US shares, crypto and Turkish gold, no key needed',
       vietcap: 'Vietnamese shares and indices, no key needed',
+      dxfeed: 'Stocks, indices, forex and futures prices and charts, with the free public demo (a few instruments, about 15 minutes delayed) or your own dxFeed account',
       oanda: 'Forex, metals and index CFDs, with your own Oanda account',
       bitstamp: 'Bitcoin price history for currency conversion',
       bitpanda: 'Crypto prices and charts, and trading if you connect it, with your own API key',

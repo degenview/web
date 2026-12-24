@@ -123,6 +123,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       twelvedata: 'US-Aktien und ETFs, Forex, Metalle und Krypto: Kurse und Charts, mit deinem eigenen kostenlosen API-Schlüssel',
       biquote: 'Forex, Metalle, Öl, Indizes, US-Aktien, Krypto und türkisches Gold, ohne Key',
       vietcap: 'Vietnamesische Aktien und Indizes, ohne Key',
+      dxfeed: 'Kurse und Charts für Aktien, Indizes, Forex und Futures, mit der kostenlosen öffentlichen Demo (wenige Instrumente, etwa 15 Minuten verzögert) oder deinem eigenen dxFeed-Konto',
       oanda: 'Forex, Metalle und Index-CFDs, mit deinem eigenen Oanda-Konto',
       bitstamp: 'Bitcoin-Kursverlauf für die Währungsumrechnung',
       bitpanda: 'Krypto-Kurse und Charts, und Handel, wenn du es verbindest, mit deinem eigenen API-Key',
