@@ -99,7 +99,7 @@ export const faq: Dict['faq'] = {
     },
     smartscreen: {
       q: 'Windows affiche un avertissement SmartScreen. Est-ce sûr ?',
-      a: 'Le build Windows n’est pas encore signé : SmartScreen peut donc avertir au premier lancement. Le code source et le workflow de build sont publics sur GitHub, et chaque version liste une somme de contrôle SHA-256 que vous pouvez comparer. Choisissez « Informations complémentaires », puis « Exécuter quand même ». L’app macOS, elle, est signée.',
+      a: 'L’installeur et l’application Windows sont signés, mais SmartScreen peut tout de même avertir au premier lancement. Le code source et le workflow de build sont publics sur GitHub, et chaque version liste une somme de contrôle SHA-256 que vous pouvez comparer. Choisissez « Informations complémentaires », puis « Exécuter quand même ».',
       links: ['Vérifier votre téléchargement'],
     },
     autoUpdate: {

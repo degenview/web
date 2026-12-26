@@ -103,7 +103,7 @@ export const faq: Dict['faq'] = {
     },
     smartscreen: {
       q: 'Windows muestra una advertencia de SmartScreen. ¿Es seguro?',
-      a: 'La compilación de Windows aún no está firmada, por lo que SmartScreen puede avisar en el primer inicio. El código fuente y el flujo de compilación son públicos en GitHub, y cada versión incluye un checksum SHA-256 que puedes comparar. Elige “Más información” y luego “Ejecutar de todas formas”. La app de macOS sí está firmada.',
+      a: 'El instalador y la aplicación para Windows llevan firma de código, pero SmartScreen todavía puede avisar en el primer inicio. El código fuente y el flujo de compilación son públicos en GitHub, y cada versión incluye un checksum SHA-256 que puedes comparar. Elige “Más información” y luego “Ejecutar de todas formas”.',
       links: ['Verifica tu descarga'],
     },
     autoUpdate: {

@@ -110,7 +110,7 @@ export const faq = {
     }),
     smartscreen: entry({
       q: 'Windows shows a SmartScreen warning. Is it safe?',
-      a: 'The Windows build is not code-signed yet, so SmartScreen may warn on first launch. The source and the build workflow are public on GitHub, and every release lists a SHA-256 checksum you can compare. Choose “More info”, then “Run anyway”. The macOS app is signed.',
+      a: 'The Windows installer and app are code-signed, but SmartScreen may still warn on first launch. The source and the build workflow are public on GitHub, and every release lists a SHA-256 checksum you can compare. Choose “More info”, then “Run anyway”.',
       links: ['Verify your download'],
     }),
     autoUpdate: entry({

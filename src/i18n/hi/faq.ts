@@ -112,7 +112,7 @@ export const faq: Dict['faq'] = {
     }),
     smartscreen: entry({
       q: 'Windows में SmartScreen की चेतावनी दिख रही है। क्या यह सुरक्षित है?',
-      a: 'Windows बिल्ड अभी code-signed नहीं है, इसलिए SmartScreen पहली बार चलाने पर चेतावनी दे सकता है। सोर्स और बिल्ड workflow GitHub पर सार्वजनिक हैं, और हर रिलीज़ में एक SHA-256 checksum दिया जाता है जिसे आप मिला सकते हैं। “More info” चुनें, फिर “Run anyway”। macOS ऐप साइन किया हुआ है।',
+      a: 'Windows installer और ऐप code-signed हैं, फिर भी SmartScreen पहली बार चलाने पर चेतावनी दे सकता है। सोर्स और बिल्ड workflow GitHub पर सार्वजनिक हैं, और हर रिलीज़ में एक SHA-256 checksum दिया जाता है जिसे आप मिला सकते हैं। “More info” चुनें, फिर “Run anyway”।',
       links: ['अपना download verify करें'],
     }),
     autoUpdate: entry({

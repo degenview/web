@@ -102,7 +102,7 @@ export const faq: Dict['faq'] = {
     },
     smartscreen: {
       q: 'Windows 显示 SmartScreen 警告，安全吗？',
-      a: 'Windows 版本暂未做代码签名，所以首次启动时 SmartScreen 可能会发出警告。源代码和构建工作流都公开在 GitHub 上，每个版本也都列出了可供你比对的 SHA-256 校验和。请选择“更多信息”，然后选择“仍要运行”。macOS 版应用已签名。',
+      a: 'Windows 安装程序和应用已做代码签名，但首次启动时 SmartScreen 仍可能发出警告。源代码和构建工作流都公开在 GitHub 上，每个版本也都列出了可供你比对的 SHA-256 校验和。请选择“更多信息”，然后选择“仍要运行”。',
       links: ['验证你的下载'],
     },
     autoUpdate: {
