@@ -67,7 +67,7 @@ export const download: Dict['download'] = {
       steps: [
         '下载适合你电脑的 <code class="font-mono text-fg">-setup.exe</code>。',
         '运行它。它只为当前用户安装，不需要管理员权限，会添加开始菜单项和卸载程序，卸载时会保留你的数据。',
-        '如果出现 SmartScreen，请选择<b class="text-fg">更多信息 → 仍要运行</b>。该版本暂未做代码签名。',
+        '如果出现 SmartScreen，请选择<b class="text-fg">更多信息 → 仍要运行</b>。',
       ],
     },
     linux: {

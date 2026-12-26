@@ -98,7 +98,7 @@ export const faq: Dict['faq'] = {
     },
     smartscreen: {
       q: 'Windows zeigt eine SmartScreen-Warnung. Ist das sicher?',
-      a: 'Der Windows-Build ist noch nicht codesigniert, daher kann SmartScreen beim ersten Start warnen. Der Quellcode und der Build-Workflow sind auf GitHub öffentlich, und jedes Release listet eine SHA-256-Prüfsumme, die du vergleichen kannst. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. Die macOS-App ist signiert.',
+      a: 'Das Windows-Installationsprogramm und die App sind code-signiert, trotzdem kann SmartScreen beim ersten Start warnen. Der Quellcode und der Build-Workflow sind auf GitHub öffentlich, und jedes Release listet eine SHA-256-Prüfsumme, die du vergleichen kannst. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.',
       links: ['Download prüfen'],
     },
     autoUpdate: {
