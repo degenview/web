@@ -65,7 +65,7 @@ export const download = {
       steps: [
         'Download the <code class="font-mono text-fg">-setup.exe</code> for your PC.',
         'Run it. It installs for your user only, with no admin rights, adds a Start menu entry and an uninstaller, and keeps your data if you remove it.',
-        'If SmartScreen appears, choose <b class="text-fg">More info → Run anyway</b>. The build isn’t code-signed yet.',
+        'If SmartScreen appears, choose <b class="text-fg">More info → Run anyway</b>.',
       ],
     },
     linux: {

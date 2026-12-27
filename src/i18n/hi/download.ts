@@ -67,7 +67,7 @@ export const download: Dict['download'] = {
       steps: [
         'अपने PC के लिए <code class="font-mono text-fg">-setup.exe</code> download करें।',
         'इसे चलाएँ। यह सिर्फ़ आपके यूज़र के लिए install होता है, एडमिन अधिकार नहीं चाहिए, Start मेन्यू में एंट्री और अनइंस्टॉलर जुड़ जाता है, और हटाने पर भी आपका डेटा बना रहता है।',
-        'अगर SmartScreen दिखे, तो <b class="text-fg">More info → Run anyway</b> चुनें। यह बिल्ड अभी code-signed नहीं है।',
+        'अगर SmartScreen दिखे, तो <b class="text-fg">More info → Run anyway</b> चुनें।',
       ],
     },
     linux: {
