@@ -129,6 +129,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       bitpanda: 'Krypto-Kurse und Charts, und Handel, wenn du es verbindest, mit deinem eigenen API-Key',
       github: 'Suche nach und Download von Updates',
       x: 'Vorschauen von X-Beiträgen, die du als Karten hinzufügst',
+      unavatar: 'Avatare von Unavatar: die Autorenbilder auf X-Post-Karten',
       openai: 'KI-Assistent, nur wenn du deinen eigenen API-Key hinzufügst',
       anthropic: 'KI-Assistent, nur wenn du deinen eigenen API-Key hinzufügst',
       openrouter: 'KI-Assistent, nur wenn du deinen eigenen API-Key hinzufügst',

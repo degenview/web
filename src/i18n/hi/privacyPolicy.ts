@@ -133,6 +133,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       bitpanda: 'क्रिप्टो कीमतें और chart, और कनेक्ट करने पर ट्रेडिंग, आपकी अपनी API key के साथ',
       github: 'अपडेट जाँचना और download करना',
       x: 'आपके कार्ड के रूप में जोड़े गए X पोस्ट के प्रीव्यू',
+      unavatar: 'अवतार Unavatar की ओर से: X पोस्ट कार्ड पर लेखकों की तस्वीरें',
       openai: 'AI असिस्टेंट, सिर्फ़ तभी जब आप अपनी API key जोड़ें',
       anthropic: 'AI असिस्टेंट, सिर्फ़ तभी जब आप अपनी API key जोड़ें',
       openrouter: 'AI असिस्टेंट, सिर्फ़ तभी जब आप अपनी API key जोड़ें',

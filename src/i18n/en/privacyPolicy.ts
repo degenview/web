@@ -131,6 +131,7 @@ export const privacyPolicy = {
       bitpanda: 'Crypto prices and charts, and trading if you connect it, with your own API key',
       github: 'Checking for and downloading updates',
       x: 'Previews of X posts you add as cards',
+      unavatar: 'Avatars provided by Unavatar: the authors’ pictures on X post cards',
       openai: 'AI assistant, only if you add your own API key',
       anthropic: 'AI assistant, only if you add your own API key',
       openrouter: 'AI assistant, only if you add your own API key',
