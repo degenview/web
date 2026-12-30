@@ -133,6 +133,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       bitpanda: 'Precios y gráficos de cripto, y operaciones si lo conectas, con tu propia clave de API',
       github: 'Buscar y descargar actualizaciones',
       x: 'Vistas previas de publicaciones de X que añades como tarjetas',
+      unavatar: 'Avatares proporcionados por Unavatar: las fotos de los autores en las tarjetas de publicaciones de X',
       openai: 'Asistente de IA, solo si añades tu propia clave de API',
       anthropic: 'Asistente de IA, solo si añades tu propia clave de API',
       openrouter: 'Asistente de IA, solo si añades tu propia clave de API',

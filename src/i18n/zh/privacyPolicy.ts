@@ -133,6 +133,7 @@ export const privacyPolicy: Dict['privacyPolicy'] = {
       bitpanda: '加密货币价格和图表，以及连接后的交易，使用你自己的 API 密钥',
       github: '检查和下载更新',
       x: '你添加为卡片的 X 帖子的预览',
+      unavatar: '头像由 Unavatar 提供：X 帖子卡片上的作者头像',
       openai: 'AI 助手，仅在你添加自己的 API 密钥时使用',
       anthropic: 'AI 助手，仅在你添加自己的 API 密钥时使用',
       openrouter: 'AI 助手，仅在你添加自己的 API 密钥时使用',

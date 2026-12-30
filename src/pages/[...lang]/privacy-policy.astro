@@ -12,7 +12,7 @@ import { getLang, useT, localeMeta, fmt } from '../../i18n';
 const lang = getLang(Astro.url);
 const t = useT(lang).privacyPolicy;
 
-const UPDATED = new Intl.DateTimeFormat(localeMeta[lang].intl, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 10, 1)));
+const UPDATED = new Intl.DateTimeFormat(localeMeta[lang].intl, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 11, 1)));
 
 // Storage keys stay as-is; the Google row's name is translatable.
 const storage: [string, string, string][] = [
@@ -66,6 +66,7 @@ const marketData: Provider[] = [
 const otherServices: Provider[] = [
   { name: 'GitHub', use: t.app.uses.github, terms: 'https://docs.github.com/en/site-policy/github-terms/github-terms-of-service', privacy: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' },
   { name: 'X', use: t.app.uses.x, terms: 'https://x.com/en/tos', privacy: 'https://x.com/en/privacy' },
+  { name: 'Unavatar', use: t.app.uses.unavatar, site: 'https://unavatar.io' },
   { name: 'OpenAI', use: t.app.uses.openai, terms: 'https://openai.com/policies/terms-of-use', privacy: 'https://openai.com/policies/privacy-policy' },
   { name: 'Anthropic', use: t.app.uses.anthropic, terms: 'https://www.anthropic.com/legal/commercial-terms', privacy: 'https://www.anthropic.com/legal/privacy' },
   { name: 'OpenRouter', use: t.app.uses.openrouter, terms: 'https://openrouter.ai/terms', privacy: 'https://openrouter.ai/privacy' },
