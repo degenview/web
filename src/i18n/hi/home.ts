@@ -52,9 +52,9 @@ export const home: Dict['home'] = {
       eyebrow: 'मार्केट और लाइव डेटा',
       title: 'हर मार्केट, एक ही स्क्रीन पर।',
       blurb:
-        'Binance, Coinbase, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, Bitpanda, Robinhood, Hyperliquid, CoinGecko और DEXScreener को साथ-साथ खोजें, US स्टॉक जोड़ें, और Polymarket व Kalshi को प्रोबेबिलिटी के रूप में chart करें।',
+        'Binance, Coinbase, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Pionex, Bitvavo, Bitstamp, Bitpanda, Robinhood, Hyperliquid, CoinGecko और DEXScreener को साथ-साथ खोजें, US स्टॉक जोड़ें, और Polymarket व Kalshi को प्रोबेबिलिटी के रूप में chart करें।',
       bullets: [
-        'Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, Hyperliquid और Coinbase की लाइव कीमतें',
+        'Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Pionex, Bitvavo, Bitstamp, Hyperliquid और Coinbase की लाइव कीमतें',
         'Yahoo Finance से US स्टॉक, बिना key के',
         'मॉस्को एक्सचेंज के शेयर और ETF, 15 मिनट की देरी से, बिना key के',
         'Vietcap से वियतनाम के शेयर और इंडेक्स, बिना key के',

@@ -50,9 +50,9 @@ export const home: Dict['home'] = {
       eyebrow: 'Marchés et données en direct',
       title: 'Tous les marchés, un seul écran.',
       blurb:
-        'Cherchez sur Binance, Coinbase, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, Bitpanda, Robinhood, Hyperliquid, CoinGecko et DEXScreener côte à côte, ajoutez des actions américaines et affichez Polymarket et Kalshi sous forme de probabilités.',
+        'Cherchez sur Binance, Coinbase, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Pionex, Bitvavo, Bitstamp, Bitpanda, Robinhood, Hyperliquid, CoinGecko et DEXScreener côte à côte, ajoutez des actions américaines et affichez Polymarket et Kalshi sous forme de probabilités.',
       bullets: [
-        'Prix en direct de Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Bitvavo, Bitstamp, Hyperliquid et Coinbase',
+        'Prix en direct de Binance, OKX, Kraken, Bybit, Bitget, KuCoin, Gate.io, MEXC, Pionex, Bitvavo, Bitstamp, Hyperliquid et Coinbase',
         'Actions américaines via Yahoo Finance, sans clé',
         'Actions et ETF de la Bourse de Moscou, avec 15 minutes de retard, sans clé',
         'Actions et indices vietnamiens de Vietcap, sans clé',
